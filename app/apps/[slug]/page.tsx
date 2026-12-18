@@ -120,7 +120,7 @@ export default async function AppStorefrontPage({ params }: AppStorefrontPagePro
                   href={`/news/${app.launchArticleSlug}`}
                   className="inline-flex items-center gap-1.5 px-2 py-2 text-xs font-medium text-[#A8A8B2] transition-colors hover:text-[#F3F3F5]"
                 >
-                  <span>Read Launch Article</span>
+                  <span>Read v{app.latestVersion} Release Notes</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </div>
@@ -344,7 +344,8 @@ export default async function AppStorefrontPage({ params }: AppStorefrontPagePro
               </h2>
             </div>
             <p className="font-mono text-xs text-[#8E8E98]">
-              Non-destructive release record · {app.versionHistory.length} Release Archived
+              Non-destructive release record · {app.versionHistory.length}{' '}
+              {app.versionHistory.length === 1 ? 'Release' : 'Releases'} Archived
             </p>
           </div>
 

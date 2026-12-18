@@ -37,7 +37,13 @@ export default function VersionHistoryAccordion({ versions }: VersionHistoryAcco
                   <History className="h-4 w-4 text-[#4C8BF5]" aria-hidden="true" />
                   v{entry.version}
                 </span>
-                <span className="font-mono text-xs text-[#34A853]">{entry.status}</span>
+                <span
+                  className={`font-mono text-xs ${
+                    entry.status === 'Latest Release' ? 'text-[#34A853]' : 'text-[#8E8E98]'
+                  }`}
+                >
+                  {entry.status}
+                </span>
                 <span className="text-sm font-medium text-[#E4E4E7]">{entry.headline}</span>
               </div>
 

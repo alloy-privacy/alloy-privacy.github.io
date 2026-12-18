@@ -106,7 +106,7 @@ export const STUDIO_IDENTITY = {
   telegramHandle: '@alloy_v1',
   telegramUrl: 'https://t.me/alloy_v1',
   foundedYear: '2026',
-  defaultBaseUrl: 'https://alloy.studio',
+  defaultBaseUrl: 'https://alloy-privacy.github.io',
 } as const;
 
 export const STUDIO_PRINCIPLES: StudioPrinciple[] = [
@@ -147,7 +147,7 @@ export const STUDIO_PRINCIPLES: StudioPrinciple[] = [
 export const MONETIZATION_MODELS = [
   {
     model: 'Free & Air-Gapped Releases',
-    scope: 'e.g., Zema Music Player v1.0',
+    scope: 'e.g., Zema Music Player v1.1',
     disclosure:
       'Distributed free of charge with zero advertisements, zero tracking SDKs, and zero network permission. Operates completely offline.',
   },
@@ -177,37 +177,37 @@ export const STUDIO_APPS: StudioApp[] = [
     name: 'Zema Music Player',
     tagline: '100% air-gapped offline audio studio for Android phones, tablets, and foldables.',
     shortDescription:
-      'Zero-internet local music player with zero-copy video-as-audio playback, M4A/WAV/Stream-Copy converter, native TagLib batch cover art & tag editor, and a 5-band hardware equalizer with a live 24-band spectrum visualizer.',
+      'Zero-internet local music player featuring Smart 2.5s Track Crossfade, Gentle Sleep Timer fade-out & End of Track, Bluetooth AVRCP & headset controls, two-tier HD artwork loading, Ethiopic/Amharic diacritic-safe typography, zero-copy video-as-audio playback, M4A/WAV/Stream-Copy converter, native batch cover art & tag editor, and a 5-band hardware equalizer.',
     longDescription:
-      'Zema Music Player is engineered from the ground up as a silent, local-first audio workstation. With zero INTERNET permission in its manifest and OS cloud backup explicitly disabled, Zema is structurally incapable of sending telemetry, listening habits, or file metadata off your device. It unifies gapless playback, zero-copy video-audio listening, lossless/AAC audio extraction, atomic tag editing, and a desktop-class adaptive workspace for foldables and tablets.',
+      'Zema Music Player is engineered from the ground up as a silent, local-first audio workstation. With zero INTERNET permission in its manifest, modern Android 10–15+ Scoped Storage compliance, and OS cloud backup explicitly disabled, Zema is structurally incapable of sending telemetry, listening habits, or file metadata off your device. Version 1.1 elevates everyday listening with Smart 2.5s Track Crossfade, a gentle 3-second Sleep Timer fade-out with End of Track support, Bluetooth AVRCP & headset automation, two-tier HD artwork decoding, and Ethiopic/Amharic diacritic-safe typography.',
     category: 'Music & Audio',
-    operatingSystem: 'Android 8.0 and above (Phones, Tablets & Foldables)',
-    latestVersion: '1.0',
+    operatingSystem: 'Android 8.0 – 15+ (Phones, Tablets & Foldables)',
+    latestVersion: '1.1',
     releaseDate: '2026-12-18',
     priceModel: 'Free · Zero Ads · Offline',
     networkPosture: '100% Air-Gapped (Zero INTERNET Permission)',
     privacySummary:
-      'Zero INTERNET permission, zero ads, zero analytics, zero third-party trackers, and automatic cloud backup disabled. All libraries, playlists, and conversions stay strictly on-device.',
+      'Zero INTERNET permission, zero ads, zero analytics, modern Scoped Storage compliance (Android 10–15+), and automatic cloud backup disabled. All libraries, playlists, and conversions stay strictly on-device.',
     reviewerSummary:
-      'App Store Reviewer Notice: Zema Music Player declares NO network or internet permission, collects NO personal or device data, disables cloud backup/device-transfer extraction, and requests RECORD_AUDIO strictly on-demand solely to render the real-time audio spectrum visualizer from the active music session without microphone recording.',
+      'App Store Reviewer Notice: Zema Music Player v1.1 declares NO network or internet permission, collects NO personal or device data, complies with Android 10–15+ Scoped Storage without legacy external storage flags, disables cloud backup/device-transfer extraction, and requests RECORD_AUDIO strictly on-demand solely to render the real-time audio spectrum visualizer from the active music session without microphone recording.',
     cloudBackupStatus: 'Disabled (OS cloud backup and device-transfer extraction explicitly turned off)',
     supportedAudioFormats: ['MP3', 'FLAC', 'WAV', 'OGG', 'Opus', 'M4A', 'AAC', 'ALAC', 'WebM'],
     supportedVideoFormats: ['MP4', 'MKV', 'WebM', 'MOV', '3GP', 'M4V'],
     keyMetrics: [
       { label: 'Network Permission', value: '0 (Air-Gapped)' },
       { label: 'Hardware EQ', value: '5-Band + 24-Band FFT' },
-      { label: 'Video-to-Audio', value: 'M4A / WAV / Copy' },
+      { label: 'Smart Playback', value: 'Crossfade · Sleep Fade' },
       { label: 'Workspace', value: 'Portrait & 3-Pane Split' },
     ],
     features: [
       {
         id: 'air-gapped',
         index: '01',
-        title: '100% Air-Gapped Offline Architecture',
+        title: '100% Air-Gapped & Scoped Storage Compliant',
         subtitle: 'Structurally incapable of network transmission',
         description:
-          'Zema Music Player omits the Android INTERNET permission entirely. There are no ads, no analytics SDKs, no remote crash reporters, and OS cloud backup is disabled so playlists, favorites, and listening history never leave your hardware.',
-        specs: ['Zero INTERNET Permission', 'Zero Ads & Trackers', 'Cloud Backup Disabled', 'Private On-Device Vault'],
+          'Zema Music Player omits the Android INTERNET permission entirely and adheres strictly to modern Android 10–15+ Scoped Storage standards. There are no ads, no analytics SDKs, no remote crash reporters, and OS cloud backup is disabled so playlists, favorites, and listening history stay strictly on your hardware.',
+        specs: ['Zero INTERNET Permission', 'Android 10–15+ Scoped Storage', 'Cloud Backup Disabled', 'Protected Non-Destructive Playlists'],
         span: 'wide',
       },
       {
@@ -234,30 +234,30 @@ export const STUDIO_APPS: StudioApp[] = [
         id: 'taglib-editor',
         index: '04',
         title: 'Native TagLib Batch Cover Art & Metadata Editor',
-        subtitle: 'Atomic staged writes with rollback integrity',
+        subtitle: 'Atomic staged writes with keyboard-aware layout',
         description:
-          'Inspect and edit single tracks or sequential batches across MP3, FLAC, OGG, Opus, M4A, WAV, AIFF, WMA, Matroska, and DSD. Update Title, Artist, Album, Album Artist, Genre, Year, Track/Disc numbers, Composer, BPM, Copyright, Lyrics, custom tags (such as ISRC), and embedded artwork with corruption-safe atomic replacement.',
-        specs: ['Single & Sequential Batch Edit', 'Embedded Artwork Add/Replace/Remove', 'Extended & Custom Tags', 'Atomic Rollback Safety'],
+          'Inspect and edit single tracks or sequential batches across MP3, FLAC, OGG, Opus, M4A, WAV, AIFF, WMA, Matroska, and DSD. Update core and extended tags, embedded cover art, and custom fields (such as ISRC) with corruption-safe atomic replacement and keyboard-aware inputs that keep Save buttons visible.',
+        specs: ['Single & Sequential Batch Edit', 'Embedded Artwork Add/Replace/Remove', 'Keyboard-Aware Inputs', 'Atomic Rollback Safety'],
         span: 'wide',
       },
       {
         id: 'dsp-visualizer',
         index: '05',
         title: '5-Band Hardware Equalizer & Live 24-Band Spectrum',
-        subtitle: 'Studio-calibrated acoustics and 60fps real-time visuals',
+        subtitle: 'Studio-calibrated acoustics and smooth 60fps visuals',
         description:
-          'Shape sound in real time across 60Hz, 230Hz, 910Hz, 3.6kHz, and 14kHz with a smooth frequency curve, 6 calibrated presets (Flat, Warm Bass, Acoustic, Studio Vocal, Electronic, Late Night) plus Custom, Bass Boost (0–100%), Stereo Virtualizer (0–100%), and a 60fps 24-band spectrum visualizer.',
-        specs: ['5-Band Hardware EQ', '6 Calibrated Presets + Custom', 'Bass Boost & Virtualizer', '60fps 24-Band Visualizer'],
+          'Shape sound in real time across 60Hz, 230Hz, 910Hz, 3.6kHz, and 14kHz with a smooth frequency curve, 6 calibrated presets (Flat, Warm Bass, Acoustic, Studio Vocal, Electronic, Late Night) plus Custom, Bass Boost (0–100%), Stereo Virtualizer (0–100%), and a zero-jitter 60fps 24-band spectrum visualizer.',
+        specs: ['5-Band Hardware EQ', '6 Calibrated Presets + Custom', 'Bass Boost & Virtualizer', 'Smooth 60fps 24-Band Visualizer'],
         span: 'wide',
       },
       {
         id: 'playback-engine',
         index: '06',
-        title: 'Gapless Playback & Adaptive Desktop Workspace',
-        subtitle: 'Built for pocket listening and unfolded tablets',
+        title: 'Smart Crossfade, Sleep Fade-Out, Bluetooth & Typography',
+        subtitle: 'Upgraded in v1.1 for effortless everyday listening',
         description:
-          'Includes gapless transitions, crossfade (Off to 8.0s), ReplayGain Track/Album normalization, 0.5x–2.0x speed, 0.75x–1.5x pitch, A–B section looping, sleep timer, and automatic transformation from a focused portrait player into a 3-pane landscape studio on tablets and foldables.',
-        specs: ['Gapless & Crossfade', 'ReplayGain & A–B Loop', '0.5x–2.0x Speed / Pitch', '3-Pane Foldable Layout'],
+          'Features gapless playback, optional 2.5s Smart Track Crossfade (with a 30s short-track safeguard), Gentle 3s Sleep Timer fade-out (15m/30m/45m/60m & End of Track), Smart Headset & Bluetooth AVRCP controls (Pause on disconnect & optional Auto-resume), two-tier HD artwork loading, Ethiopic/Amharic diacritic-safe typography with marquee titles, tactile haptics, and 48dp accessible touch targets.',
+        specs: ['2.5s Smart Crossfade', '3s Sleep Fade & End of Track', 'Bluetooth AVRCP & Auto-Resume', 'Ethiopic-Safe Type & Two-Tier HD Art'],
         span: 'standard',
       },
     ],
@@ -275,7 +275,7 @@ export const STUDIO_APPS: StudioApp[] = [
       {
         surface: 'Cover Art',
         gesture: 'Double-Tap Center',
-        action: 'Toggle Play / Pause immediately',
+        action: 'Toggle Play / Pause immediately with tactile haptic feedback',
       },
       {
         surface: 'Cover Art',
@@ -326,7 +326,7 @@ export const STUDIO_APPS: StudioApp[] = [
         scope: 'Android 13+ (Audio) · Android 12 and below (Storage)',
         requirement: 'Required',
         purpose: 'Scans and indexes local audio files, folders, album artwork, and embedded track metadata on your device.',
-        safeguard: 'All scanned catalog entries stay exclusively inside private local device storage and are never uploaded.',
+        safeguard: 'Fully compliant with Android 10–15+ Scoped Storage; all scanned catalog entries stay exclusively inside private local device storage and are never uploaded.',
       },
       {
         permission: 'READ_MEDIA_VIDEO',
@@ -340,13 +340,13 @@ export const STUDIO_APPS: StudioApp[] = [
         scope: 'Android 10 and below only',
         requirement: 'Legacy Android Only',
         purpose: 'Saves extracted audio files and updated metadata tags back to local storage on legacy Android operating systems.',
-        safeguard: 'Strictly scoped to legacy OS versions; modern Android versions rely on scoped storage and atomic file replacement.',
+        safeguard: 'Strictly scoped to legacy OS versions; Android 10–15+ relies exclusively on modern MediaStore and Storage Access Framework (SAF) with atomic file replacement.',
       },
       {
         permission: 'FOREGROUND_SERVICE & FOREGROUND_SERVICE_MEDIA_PLAYBACK',
         scope: 'All Android Versions',
         requirement: 'Required',
-        purpose: 'Maintains uninterrupted audio and video-audio playback while the screen is locked or while using other apps.',
+        purpose: 'Maintains uninterrupted audio, video-audio, and Bluetooth AVRCP playback while the screen is locked or while using other apps.',
         safeguard: 'Background media service is strictly isolated from external third-party app binding.',
       },
       {
@@ -380,8 +380,10 @@ export const STUDIO_APPS: StudioApp[] = [
     ],
     securitySafeguards: [
       'Zero network permission: OS-level air-gapped boundary prevents any outbound connection.',
+      'Full Android 10–15+ Scoped Storage compliance using modern MediaStore and Storage Access Framework (SAF) without legacy broad-storage flags.',
       'Cloud backup & device-transfer extraction explicitly disabled so listening history and playlists remain hardware-bound.',
-      'Strict incoming file validation and path confinement protect the local Zema Vault during audio imports and conversions.',
+      'Non-destructive local library upgrades protect user playlists, favorites, and custom metadata across every update.',
+      'Strict incoming file validation, asynchronous background disk I/O, and path confinement protect the local Zema Vault during audio imports and conversions.',
       'Atomic staged writes with integrity verification and rollback protection prevent audio file corruption during batch metadata edits.',
       'Background playback service is isolated from external third-party app binding, and track sharing uses scoped system permissions only when explicitly initiated by the user.',
     ],
@@ -424,14 +426,38 @@ export const STUDIO_APPS: StudioApp[] = [
     ],
     versionHistory: [
       {
-        version: '1.0',
+        version: '1.1',
         releaseDate: 'December 18, 2026',
         status: 'Latest Release',
+        headline: 'Smart Crossfade, Gentle Sleep Fade-Out, Bluetooth AVRCP & HD Artwork (13 Improvements)',
+        compatibility: 'Android 8.0 – 15+ · Phones, Tablets & Foldables',
+        highlights: [
+          'Two-Tier Album Artwork Loading: Fast downsampled thumbnails (~160×160px) for fluid list scrolling paired with uncompressed full-resolution original cover art in Now Playing.',
+          'Strict Background Disk I/O: All storage and file-system checks execute asynchronously off the main thread for consistently lag-free navigation.',
+          'Protected User Playlists & Favorites: Non-destructive local database upgrades guarantee custom playlists, favorites, and track metadata stay intact across app updates.',
+          'Google Play Scoped Storage Compliance: Full modern MediaStore and Storage Access Framework (SAF) handling across Android 10–15+ with legacy storage flags removed.',
+          'Smoother 60fps Live Spectrum: Eliminated redundant per-frame spectrum memory allocations for fluid, low-overhead audio visualization.',
+          'Smart Track Crossfade: Optional 2.5s smooth crossfade on automatic track transitions with a 30-second short-track safeguard, manual-skip bypass, and fast ease-out fade-in curve.',
+          'Gentle Sleep Timer Fade-Out & End of Track: Expanded presets (15m, 30m, 45m, 60m, and End of Track) with a smooth 3-second volume fade-out before pausing.',
+          'Smart Headset & Bluetooth AVRCP Controls: Automatic Pause on disconnect, optional Auto-resume on connect for wired/Bluetooth audio, and full hardware media button support.',
+          'Dynamic Mini-Player & System Bar Bottom Clearance: Smart inset padding keeps bottom list tracks, queues, and tool options clear of the mini-player, keyboard, and navigation bar.',
+          'Amharic / Ethiopic Diacritic Safety & Marquee Titles: Generous vertical line-height prevents Ethiopic ascenders and diacritics from clipping, plus smooth marquee scrolling for long titles.',
+          'Keyboard-Aware Dialogs, Search & Tag Editor: Responsive keyboard padding keeps text inputs and Save actions visible while typing.',
+          'Tactile Haptic Feedback & 48dp Touch Targets: Refined haptic responses on playback, favorite, and multi-select actions alongside accessible 48dp minimum touch targets.',
+          'Clean Empty States & Scanning Indicators: Centered icons, active loading spinners, and helpful messages across empty folders, playlists, video views, and searches.',
+        ],
+        privacyChanges:
+          'Maintains 100% air-gapped zero-INTERNET privacy posture with zero ads/trackers while removing legacy external storage flags for full Android 10–15+ Scoped Storage compliance.',
+      },
+      {
+        version: '1.0',
+        releaseDate: 'December 18, 2026',
+        status: 'Archived',
         headline: 'Initial Flagship Air-Gapped Release',
         compatibility: 'Android 8.0+ · Phones, Tablets & Foldables',
         highlights: [
           '100% air-gapped offline architecture with zero INTERNET permission, zero ads, and cloud backup disabled.',
-          'Gapless playback engine with crossfade (Off–8.0s), ReplayGain, speed/pitch controls, A–B looping, and sleep timer.',
+          'Gapless playback engine with ReplayGain, speed/pitch controls, A–B looping, and sleep timer.',
           'Zero-copy Video-as-Audio background playback across MP4, MKV, WebM, MOV, 3GP, and M4V folders.',
           'Built-in sequential Video-to-Audio converter with inline preview, trimming, and M4A / Lossless WAV / Stream Copy export.',
           'Native TagLib single and batch metadata & cover art editor with atomic corruption-safe writes.',
@@ -442,11 +468,66 @@ export const STUDIO_APPS: StudioApp[] = [
           'Initial privacy baseline established: zero network permission, strictly local-first database, and on-demand RECORD_AUDIO solely for FFT audio visualization.',
       },
     ],
-    launchArticleSlug: 'zema-music-player-launch',
+    launchArticleSlug: 'zema-music-player-v1-1-update',
   },
 ];
 
 export const NEWS_ARTICLES: NewsArticle[] = [
+  {
+    slug: 'zema-music-player-v1-1-update',
+    title:
+      'Zema Music Player v1.1: Smart Crossfade, Gentle Sleep Fade-Out, Bluetooth AVRCP & HD Artwork',
+    subtitle:
+      'Thirteen focused upgrades covering smart audio transitions, headset and Bluetooth automation, two-tier HD artwork loading, Android 10–15+ Scoped Storage compliance, and Ethiopic/Amharic diacritic-safe typography.',
+    category: 'Version Updates',
+    publishedAt: '2026-12-18',
+    publishedLabel: 'December 18, 2026',
+    readTime: '4 min read',
+    relatedAppSlug: 'zema',
+    summary:
+      'Zema Music Player v1.1 delivers 13 audio, performance, compliance, and typography refinements—including Smart 2.5s Track Crossfade, 3-second Gentle Sleep Timer fade-out & End of Track, Bluetooth AVRCP controls, two-tier HD cover art, and Ethiopic/Amharic diacritic safety.',
+    keyTakeaways: [
+      'Smart 2.5s Track Crossfade on automatic transitions with a 30s short-track safeguard and punchy ease-out fade-in.',
+      'Gentle Sleep Timer 3-second fade-out before pausing, plus 15m, 30m, 45m, 60m, and End of Track modes.',
+      'Smart Headset & Bluetooth AVRCP controls with Pause on disconnect, optional Auto-resume on connect, and hardware media buttons.',
+      'Two-tier HD artwork loading, strict background disk I/O, non-destructive playlist protection, Android 10–15+ Scoped Storage compliance, and Ethiopic/Amharic diacritic-safe typography.',
+    ],
+    sections: [
+      {
+        heading: 'Smart Track Crossfade & Gentle Sleep Timer Fade-Out',
+        paragraphs: [
+          'Version 1.1 introduces an optional 2.5-second Smart Track Crossfade engineered for real-world music libraries. Crossfade activates strictly on automatic track transitions, automatically skips tracks shorter than 30 seconds, bypasses manual Next/Previous taps so skips remain instantaneous, and uses a fast ease-out fade-in curve so punchy song intros never lose their opening beat.',
+          'The Sleep Timer now offers 15m, 30m, 45m, 60m, and End of Track options. When your timer completes, Zema gently fades audio volume down to silence over the final 3 seconds before pausing and restoring your baseline listening volume cleanly.',
+        ],
+      },
+      {
+        heading: 'Smart Headset & Bluetooth AVRCP Controls',
+        paragraphs: [
+          'Wired headphones and Bluetooth audio setups now integrate seamlessly with Zema’s playback service. Pause on disconnect remains enabled by default for instant privacy when headphones unplug, while a new optional Auto-resume on connect toggle lets listeners automatically continue playback when reconnecting wired or Bluetooth audio.',
+          'Full hardware media-button and Bluetooth AVRCP support ensures Play, Pause, Next, and Previous controls work reliably from earbuds, steering wheels, and lock-screen media sessions.',
+        ],
+      },
+      {
+        heading: 'Two-Tier HD Artwork, Background Performance & Scoped Storage Compliance',
+        paragraphs: [
+          'Scrolling large local music libraries is now dramatically lighter on memory thanks to Two-Tier Album Artwork Loading: library lists render crisp downsampled thumbnails (~160×160px), while opening Now Playing decodes full uncompressed original-resolution cover art asynchronously in the background. Combined with strict background disk I/O and eliminated per-frame spectrum allocations, scrolling and 60fps audio visualization stay effortlessly smooth.',
+          'Under the hood, v1.1 strengthens local data durability and platform compliance: non-destructive database upgrades safeguard user playlists, favorites, and custom metadata across releases, and legacy external storage flags have been removed for full Google Play Scoped Storage compliance across Android 10–15+.',
+        ],
+      },
+      {
+        heading: 'Ethiopic / Amharic Typography Safety, Ergonomics & Keyboard Polish',
+        paragraphs: [
+          'Zema v1.1 introduces generous vertical typography metrics designed specifically so Ethiopic and Amharic ascenders and diacritics never clip, paired with smooth marquee scrolling for long track and artist titles across Now Playing and Mini-Player bars.',
+        ],
+        bullets: [
+          'Dynamic bottom clearance automatically accounts for the active Mini-Player, system navigation bar, and soft keyboard so bottom list items are never covered.',
+          'Keyboard-aware dialogs, search views, and the Audio Tag Editor keep text inputs and Save actions clearly visible while typing.',
+          'Tactile haptic feedback across playback, favorite, and multi-select controls paired with accessible 48dp minimum touch targets.',
+          'Clean empty states and active scanning indicators across empty folders, playlists, video libraries, and search results.',
+        ],
+      },
+    ],
+  },
   {
     slug: 'zema-music-player-launch',
     title: 'Introducing Zema Music Player v1.0: Air-Gapped Audio Engineering for Android',
@@ -489,40 +570,6 @@ export const NEWS_ARTICLES: NewsArticle[] = [
         bullets: [
           'Verify official store releases exclusively through this website or our only official Telegram channel: @alloy_v1.',
           'Review every declared Android permission on Zema’s dedicated App Store compliance page (/apps/zema/privacy).',
-        ],
-      },
-    ],
-  },
-  {
-    slug: 'zema-v1-offline-dsp-and-tag-architecture',
-    title: 'Inside Zema v1.0: Hardware Equalizer, Gesture Ergonomics & Atomic Tag Safety',
-    subtitle:
-      'How we engineered low-latency audio tuning, corruption-safe metadata writes, and seamless portrait-to-landscape continuity without external services.',
-    category: 'Version Updates',
-    publishedAt: '2026-12-18',
-    publishedLabel: 'December 18, 2026',
-    readTime: '3 min read',
-    relatedAppSlug: 'zema',
-    summary:
-      'A closer look at the user-facing acoustic controls, cover-art gesture grammar, and atomic file safety guarantees shipping in Zema Music Player v1.0.',
-    keyTakeaways: [
-      '6 calibrated equalizer presets plus real-time 5-band tuning, Bass Boost, and Stereo Virtualizer.',
-      'Full gesture support across Cover Art, Portrait Mini-Player, and Landscape Minimized Orb.',
-      'Atomic staged writes protect local audio files from corruption if a batch tag edit is interrupted.',
-    ],
-    sections: [
-      {
-        heading: 'Precision Acoustics Without Microphone Access',
-        paragraphs: [
-          'Zema attaches its 5-band hardware equalizer (60Hz, 230Hz, 910Hz, 3.6kHz, 14kHz), Bass Boost, and Stereo Virtualizer directly to the active playback session. Listeners can switch between Flat, Warm Bass, Acoustic, Studio Vocal, Electronic, Late Night, or Custom curves on the fly.',
-          'If you choose to enable the 60fps 24-band Live Audio Spectrum Visualizer, Android requires an on-demand RECORD_AUDIO permission purely to read FFT frequency bands from the active playback session. Zema never accesses your microphone, never records voice, and leaves every other feature fully functional if declined.',
-        ],
-      },
-      {
-        heading: 'Adaptive Multi-Device Ergonomics',
-        paragraphs: [
-          'In portrait orientation, Zema stays focused and one-handed: swipe cover art left or right to switch tracks, double-tap thirds to seek ±10s or play/pause, drag vertically for volume, and swipe the mini-player up or down to expand or dismiss.',
-          'Rotate to landscape or unfold a tablet/foldable and the interface transforms automatically into a 3-pane desktop workspace—docking a collapsible navigation rail, wide library/tools stage, and a bottom-right Studio Player console that collapses into an unobtrusive orb.',
         ],
       },
     ],

@@ -9,7 +9,7 @@ import { STUDIO_IDENTITY } from '@/lib/studio-data';
 const NAV_LINKS = [
   { href: '/', label: 'Storefront' },
   { href: '/apps/zema', label: 'Zema' },
-  { href: '/news/zema-music-player-launch', label: 'Newsroom' },
+  { href: '/news/zema-music-player-v1-1-update', label: 'Newsroom' },
   { href: '/privacy', label: 'Privacy' },
 ] as const;
 

@@ -51,10 +51,18 @@ export default function SiteFooter() {
                 </li>
                 <li>
                   <Link
+                    href="/news/zema-music-player-v1-1-update"
+                    className="transition-colors hover:text-[#F3F3F5]"
+                  >
+                    Zema v1.1 Release
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     href="/news/zema-music-player-launch"
                     className="transition-colors hover:text-[#F3F3F5]"
                   >
-                    Launch News
+                    v1.0 Launch News
                   </Link>
                 </li>
               </ul>

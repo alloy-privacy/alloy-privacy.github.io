@@ -189,7 +189,7 @@ export default function MasterPrivacyPage() {
             <div className="mt-4 space-y-4 text-sm leading-relaxed text-[#A8A8B2]">
               <p>
                 <strong className="font-semibold text-[#F3F3F5]">Air-Gapped Apps:</strong>{' '}
-                Applications designated as 100% Air-Gapped (such as Zema Music Player v1.0) declare
+                Applications designated as 100% Air-Gapped (such as Zema Music Player v1.1) declare
                 zero network permissions and integrate zero third-party analytics, advertising, or
                 crash-reporting SDKs.
               </p>

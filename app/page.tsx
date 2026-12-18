@@ -26,11 +26,11 @@ import {
 export const metadata: Metadata = {
   title: '@alloy — Privacy-First Software Studio & Official Storefront',
   description:
-    'Official @alloy storefront, newsroom, and compliance hub. Explore Zema Music Player (v1.0) — 100% air-gapped offline Android music player with zero INTERNET permission, video-to-audio extraction, and batch tag editing.',
+    'Official @alloy storefront, newsroom, and compliance hub. Explore Zema Music Player (v1.1) — 100% air-gapped offline Android music player with Smart Crossfade, Gentle Sleep Fade-Out, Bluetooth AVRCP, HD artwork, video-to-audio extraction, and batch tag editing.',
   openGraph: {
     title: '@alloy — Privacy-First Software Studio & Official Storefront',
     description:
-      'Independent, local-first software published exclusively under official @alloy store accounts. Discover Zema Music Player v1.0.',
+      'Independent, local-first software published exclusively under official @alloy store accounts. Discover Zema Music Player v1.1.',
     type: 'website',
   },
 };
