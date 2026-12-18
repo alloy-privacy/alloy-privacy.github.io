@@ -1,3 +1,5 @@
+export const dynamic = 'force-static';
+
 import type { MetadataRoute } from 'next';
 import { buildAbsoluteUrl } from '@/lib/seo';
 import { NEWS_ARTICLES, STUDIO_APPS } from '@/lib/studio-data';
