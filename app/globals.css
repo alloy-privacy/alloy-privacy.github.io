@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-advent-pro), var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #161618;
+  --color-surface: #1e1e21;
+  --color-surface-elevated: #252529;
+  --color-surface-recessed: #111113;
+  --color-ink: #f3f3f5;
+  --color-ink-secondary: #a8a8b2;
+  --color-ink-muted: #7c7c86;
+  --color-accent: #4c8bf5;
+  --color-verified: #34a853;
+}
+
+@layer base {
+  html {
+    background-color: #161618;
+    color: #f3f3f5;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #161618;
+    color: #f3f3f5;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(76, 139, 245, 0.28);
+    color: #ffffff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
