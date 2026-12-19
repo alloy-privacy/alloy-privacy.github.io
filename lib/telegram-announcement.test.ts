@@ -71,7 +71,7 @@ test('formatTelegramMarkdownV2 produces the exact requested layout with zero une
   const lines = message.split('\n');
 
   assert.match(lines[0], /^🚀 \*Zema Music Player — v1\\\.1 Released\*$/);
-  assert.equal(lines[1], '_@alloy Independent Software Studio_');
+  assert.equal(lines[1], '_By @alloy • alloy store_');
   assert.equal(lines[2], '');
   assertNoUnescapedReservedChars(lines[3], 'summary line');
   assert.equal(lines[4], '');

@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   CheckCircle2,
   Lock,
+  Mail,
   MicOff,
   Send,
   ShieldCheck,
@@ -34,9 +35,9 @@ export async function generateMetadata({
 
   return {
     title: `${app.name} Privacy Policy & Permissions Compliance`,
-    description: `Official App Store reviewer privacy and permissions disclosure for ${app.name} (v${app.latestVersion}) by @alloy. Zero INTERNET permission, zero data collection, cloud backup disabled, and full permission transparency.`,
+    description: `Official App Store reviewer privacy and permissions disclosure for ${app.name} (v${app.latestVersion}) by ${STUDIO_IDENTITY.signature} on ${STUDIO_IDENTITY.brand}. Zero INTERNET permission, zero data collection, cloud backup disabled, and full permission transparency.`,
     openGraph: {
-      title: `${app.name} Privacy & Permissions Compliance | @alloy`,
+      title: `${app.name} Privacy & Permissions Compliance | ${STUDIO_IDENTITY.brand}`,
       description: app.privacySummary,
       type: 'article',
     },
@@ -66,7 +67,7 @@ export default async function AppPrivacyPage({ params }: AppPrivacyPageProps) {
           href="/privacy"
           className="font-mono text-xs text-[#A8A8B2] transition-colors hover:text-[#F3F3F5]"
         >
-          @alloy Master Privacy Policy
+          {STUDIO_IDENTITY.brand} Master Privacy Policy
         </Link>
       </div>
 
@@ -87,7 +88,9 @@ export default async function AppPrivacyPage({ params }: AppPrivacyPageProps) {
           <span aria-hidden="true">·</span>
           <span>Effective Date: December 18, 2026</span>
           <span aria-hidden="true">·</span>
-          <span>Publisher: {STUDIO_IDENTITY.brand}</span>
+          <span>
+            Publisher: {STUDIO_IDENTITY.brand} (By {STUDIO_IDENTITY.signature})
+          </span>
         </div>
       </header>
 
@@ -119,9 +122,23 @@ export default async function AppPrivacyPage({ params }: AppPrivacyPageProps) {
                   <dt className="font-mono text-[#8E8E98]">Cloud Backup &amp; Transfer</dt>
                   <dd className="mt-1 font-medium text-[#F3F3F5]">Explicitly Disabled</dd>
                 </div>
-                <div>
+                <div className="border-b border-white/[0.06] pb-3">
                   <dt className="font-mono text-[#8E8E98]">Advertising &amp; Analytics</dt>
                   <dd className="mt-1 font-medium text-[#F3F3F5]">Zero Ads · Zero Trackers</dd>
+                </div>
+                <div>
+                  <dt className="font-mono text-[#8E8E98]">
+                    Data Protection &amp; Developer Contact
+                  </dt>
+                  <dd className="mt-1">
+                    <a
+                      href={`mailto:${STUDIO_IDENTITY.supportEmail}`}
+                      className="inline-flex items-center gap-1.5 font-mono text-[#F3F3F5] underline decoration-white/25 underline-offset-4 transition-colors hover:text-[#4C8BF5]"
+                    >
+                      <Mail className="h-3 w-3 text-[#4C8BF5]" aria-hidden="true" />
+                      <span>{STUDIO_IDENTITY.supportEmail}</span>
+                    </a>
+                  </dd>
                 </div>
               </dl>
             </div>
@@ -302,9 +319,15 @@ export default async function AppPrivacyPage({ params }: AppPrivacyPageProps) {
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#A8A8B2]">
               Store reviewers (Samsung Galaxy Store, Amazon Appstore, Huawei AppGallery, Google
-              Play) and users with privacy questions can contact the {STUDIO_IDENTITY.brand}{' '}
-              developer team directly using our bot-protected address below, or verify official
-              updates at{' '}
+              Play) and users with privacy questions can contact the official Data Protection &amp;
+              Developer Contact directly at{' '}
+              <a
+                href={`mailto:${STUDIO_IDENTITY.supportEmail}`}
+                className="font-mono text-[#F3F3F5] underline decoration-white/30 underline-offset-4 hover:text-[#4C8BF5]"
+              >
+                {STUDIO_IDENTITY.supportEmail}
+              </a>
+              , use the quick copy/compose control below, or verify official updates at{' '}
               <a
                 href={STUDIO_IDENTITY.telegramUrl}
                 target="_blank"

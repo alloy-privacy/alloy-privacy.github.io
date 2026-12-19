@@ -29,10 +29,15 @@ export default function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="font-display text-2xl font-semibold tracking-tight text-[#F3F3F5] transition-opacity hover:opacity-85 whitespace-nowrap"
-          aria-label="@alloy Official Storefront Home"
+          className="inline-flex items-baseline gap-2 whitespace-nowrap transition-opacity hover:opacity-85"
+          aria-label="alloy store Official Storefront Home"
         >
-          {STUDIO_IDENTITY.brand}
+          <span className="font-display text-2xl font-semibold tracking-tight text-[#F3F3F5]">
+            {STUDIO_IDENTITY.brand}
+          </span>
+          <span className="hidden font-mono text-[11px] font-medium text-[#8E8E98] sm:inline">
+            by {STUDIO_IDENTITY.signature}
+          </span>
         </Link>
 
         <nav
@@ -64,7 +69,7 @@ export default function SiteHeader() {
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-[#F3F3F5] px-3.5 py-2 text-xs font-semibold text-[#111113] transition-colors hover:bg-white"
-            aria-label="Open Official @alloy Telegram Channel @alloy_v1"
+            aria-label="Open Official alloy store Telegram Channel @alloy_v1"
           >
             <Send className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Telegram {STUDIO_IDENTITY.telegramHandle}</span>

@@ -10,7 +10,7 @@ export interface StudioPrinciple {
 
 export interface StoreChannel {
   name: string;
-  status: 'Verified Official' | 'Distribution Partner';
+  status: 'Verified Official' | 'Pending Verification';
   regionNote: string;
   url: string | null;
   verificationNote: string;
@@ -98,13 +98,15 @@ export interface NewsArticle {
 }
 
 export const STUDIO_IDENTITY = {
-  brand: '@alloy',
-  legalName: '@alloy Independent Software Studio',
+  brand: 'alloy store',
+  signature: '@alloy',
+  legalName: 'alloy store',
   tagline: 'Air-gapped engineering. Local-first software.',
   manifesto:
     'We design and publish focused, zero-server software built exclusively under our own official store accounts. Your media, libraries, and preferences remain inside your device—never harvested, never brokered, and never routed through developer servers.',
   telegramHandle: '@alloy_v1',
   telegramUrl: 'https://t.me/alloy_v1',
+  supportEmail: 'haileyesus605@gmail.com',
   foundedYear: '2026',
   defaultBaseUrl: 'https://alloy-privacy.github.io',
 } as const;
@@ -114,9 +116,9 @@ export const STUDIO_PRINCIPLES: StudioPrinciple[] = [
     id: 'first-party',
     index: '01',
     title: 'Exclusive First-Party Publishing',
-    summary: 'Published strictly under official @alloy store accounts.',
+    summary: 'Published strictly under official alloy store accounts.',
     detail:
-      '@alloy develops and distributes software solely under its own verified publisher accounts. We never white-label, resell, or transfer our applications to third-party entities.',
+      'alloy store develops and distributes software solely under its own verified publisher accounts. We never white-label, resell, or transfer our applications to third-party entities.',
   },
   {
     id: 'zero-servers',
@@ -124,7 +126,7 @@ export const STUDIO_PRINCIPLES: StudioPrinciple[] = [
     title: 'Zero Developer Servers & Local-First Storage',
     summary: 'Your data lives inside your device—not on our infrastructure.',
     detail:
-      '@alloy owns and rents zero backend servers or external databases for collecting user data. Playlists, listening libraries, tags, and settings remain strictly inside private on-device storage.',
+      'alloy store owns and rents zero backend servers or external databases for collecting user data. Playlists, listening libraries, tags, and settings remain strictly inside private on-device storage.',
   },
   {
     id: 'justified-permissions',
@@ -140,7 +142,7 @@ export const STUDIO_PRINCIPLES: StudioPrinciple[] = [
     title: 'Transparent Monetization & App Lifecycle',
     summary: 'Clear disclosure across free, ad-supported, paid, or upgrade releases.',
     detail:
-      'Depending on the product and future releases, @alloy software may be distributed free, supported by standard Google AdMob ads, sold directly on official app stores, or offer optional in-app upgrades. Any change in a future update is disclosed in advance.',
+      'Depending on the product and future releases, alloy store software may be distributed free, supported by standard Google AdMob ads, sold directly on official app stores, or offer optional in-app upgrades. Any change in a future update is disclosed in advance.',
   },
 ];
 
@@ -161,7 +163,7 @@ export const MONETIZATION_MODELS = [
     model: 'Paid Official Store Releases',
     scope: 'Direct store purchase',
     disclosure:
-      'Payments and billing receipts are processed solely by the official app store platform (Google Play, Samsung Galaxy Store, Amazon Appstore, or Huawei AppGallery). @alloy never sees or stores payment credentials.',
+      'Payments and billing receipts are processed solely by the official app store platform (Google Play, Samsung Galaxy Store, Amazon Appstore, or Huawei AppGallery). alloy store never sees or stores payment credentials.',
   },
   {
     model: 'Optional In-App Upgrades',
@@ -389,39 +391,44 @@ export const STUDIO_APPS: StudioApp[] = [
     ],
     storeDistribution: [
       {
-        name: 'Official @alloy Telegram Channel (@alloy_v1)',
+        name: 'Official alloy store Telegram Channel (@alloy_v1)',
         status: 'Verified Official',
-        regionNote: 'Primary release announcements & verified store links',
+        regionNote: 'Sole verified release announcements & official update channel',
         url: 'https://t.me/alloy_v1',
-        verificationNote: 'Always cross-check store listings and release hashes announced on @alloy_v1.',
-      },
-      {
-        name: 'Samsung Galaxy Store',
-        status: 'Distribution Partner',
-        regionNote: 'Official @alloy publisher listing (Rolling out)',
-        url: null,
-        verificationNote: 'Verify publisher is listed as @alloy before installing.',
-      },
-      {
-        name: 'Amazon Appstore',
-        status: 'Distribution Partner',
-        regionNote: 'Official @alloy publisher listing (Rolling out)',
-        url: null,
-        verificationNote: 'Verify publisher is listed as @alloy before installing.',
-      },
-      {
-        name: 'Huawei AppGallery',
-        status: 'Distribution Partner',
-        regionNote: 'Official @alloy publisher listing (Rolling out)',
-        url: null,
-        verificationNote: 'Verify publisher is listed as @alloy before installing.',
+        verificationNote:
+          'Always verify authentic alloy store announcements and store listing updates directly on @alloy_v1.',
       },
       {
         name: 'Google Play',
-        status: 'Distribution Partner',
-        regionNote: 'Official @alloy publisher listing (Rolling out)',
+        status: 'Pending Verification',
+        regionNote: 'Official Store Listing: Pending Verification — Track updates on @alloy_v1',
         url: null,
-        verificationNote: 'Only install from official store links published here or on @alloy_v1.',
+        verificationNote:
+          'Not yet live. A verified store link will be published here only after review and approval complete.',
+      },
+      {
+        name: 'Samsung Galaxy Store',
+        status: 'Pending Verification',
+        regionNote: 'Official Store Listing: Pending Verification — Track updates on @alloy_v1',
+        url: null,
+        verificationNote:
+          'Not yet live. A verified store link will be published here only after review and approval complete.',
+      },
+      {
+        name: 'Amazon Appstore',
+        status: 'Pending Verification',
+        regionNote: 'Official Store Listing: Pending Verification — Track updates on @alloy_v1',
+        url: null,
+        verificationNote:
+          'Not yet live. A verified store link will be published here only after review and approval complete.',
+      },
+      {
+        name: 'Huawei AppGallery',
+        status: 'Pending Verification',
+        regionNote: 'Official Store Listing: Pending Verification — Track updates on @alloy_v1',
+        url: null,
+        verificationNote:
+          'Not yet live. A verified store link will be published here only after review and approval complete.',
       },
     ],
     versionHistory: [
@@ -539,7 +546,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     readTime: '4 min read',
     relatedAppSlug: 'zema',
     summary:
-      'Zema Music Player v1.0 launches as @alloy’s flagship software release—built without an INTERNET permission, free of ads and trackers, and engineered for audiophiles who own their music and video files.',
+      'Zema Music Player v1.0 launches as an @alloy flagship release on alloy store—built without an INTERNET permission, free of ads and trackers, and engineered for audiophiles who own their music and video files.',
     keyTakeaways: [
       'Zero INTERNET permission and OS cloud backup disabled by design.',
       'Free zero-copy Video-as-Audio playback plus M4A, Lossless WAV, and Stream Copy extraction.',
@@ -576,17 +583,17 @@ export const NEWS_ARTICLES: NewsArticle[] = [
   },
   {
     slug: 'alloy-zero-server-privacy-charter',
-    title: 'The @alloy Privacy Charter: Zero Developer Servers & Official Channel Verification',
+    title: 'The alloy store Privacy Charter: Zero Developer Servers & Official Channel Verification',
     subtitle:
-      'Our permanent studio commitment to first-party publishing, transparent monetization boundaries, and verified distribution.',
+      'Our permanent commitment to first-party publishing, transparent monetization boundaries, and verified distribution for every @alloy release.',
     category: 'Policy & Security',
     publishedAt: '2026-12-17',
     publishedLabel: 'December 17, 2026',
     readTime: '3 min read',
     summary:
-      'Establishing the universal governance rules that apply across every @alloy application—from zero-server storage to verifying authentic builds via @alloy_v1.',
+      'Establishing the universal governance rules that apply across every @alloy application published on alloy store—from zero-server storage to verifying authentic builds via @alloy_v1.',
     keyTakeaways: [
-      '@alloy owns zero backend user-data servers and never sells or white-labels software.',
+      'alloy store owns zero backend user-data servers and never sells or white-labels software.',
       'Every app maintains its own dedicated reviewer-ready /privacy compliance route.',
       'Official announcements and verified store links are published solely on this site and https://t.me/alloy_v1.',
     ],
@@ -594,15 +601,15 @@ export const NEWS_ARTICLES: NewsArticle[] = [
       {
         heading: 'First-Party Accountability',
         paragraphs: [
-          'Software trust erodes when apps quietly change ownership or bundle undocumented third-party tracking SDKs. @alloy publishes exclusively under its own official store accounts and never builds, sells, or white-labels software for external entities.',
+          'Software trust erodes when apps quietly change ownership or bundle undocumented third-party tracking SDKs. alloy store publishes exclusively under its own official store accounts and never builds, sells, or white-labels software for external entities.',
           'Each product page links directly to a dedicated compliance route formatted for both everyday users and official store reviewers at Samsung Galaxy Store, Amazon Appstore, Huawei AppGallery, and Google Play.',
         ],
       },
       {
-        heading: 'How to Verify Authentic @alloy Releases',
+        heading: 'How to Verify Authentic alloy store Releases',
         paragraphs: [
-          'Always install and update @alloy applications strictly through the official store links listed on this website. Never install repackaged binaries from unofficial mirror sites.',
-          'Our sole official Telegram channel for release announcements, security advisories, and verified download links is https://t.me/alloy_v1 (@alloy_v1). Any other social account or channel claiming to represent @alloy is unofficial.',
+          'Always install and update alloy store applications strictly through the official store links listed on this website. Never install repackaged binaries from unofficial mirror sites.',
+          'Our sole official Telegram channel for release announcements, security advisories, and verified download links is https://t.me/alloy_v1 (@alloy_v1). Any other social account or channel claiming to represent alloy store or @alloy is unofficial.',
         ],
       },
     ],

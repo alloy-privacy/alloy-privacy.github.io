@@ -25,20 +25,21 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
-const SITE_TITLE = '@alloy — Privacy-First Software Studio & Official Storefront';
+const SITE_TITLE = 'alloy store — Privacy-First Software Studio & Official Storefront';
 const SITE_DESCRIPTION =
-  'Independent, privacy-first software studio and official digital storefront. Zero developer servers, local-first software, transparent permissions, and verified first-party releases including Zema Music Player.';
+  'Official alloy store platform and digital storefront. Zero developer servers, local-first software by @alloy, transparent permissions, and verified first-party releases including Zema Music Player.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(getCanonicalBaseUrl()),
   title: {
     default: SITE_TITLE,
-    template: '%s | @alloy',
+    template: '%s | alloy store',
   },
   description: SITE_DESCRIPTION,
   applicationName: STUDIO_IDENTITY.brand,
   referrer: 'strict-origin-when-cross-origin',
   keywords: [
+    'alloy store',
     '@alloy',
     'Zema Music Player',
     'offline music player Android',

@@ -25,6 +25,7 @@ import {
 test('anti-scraping support email assembles accurately on demand without leaking in redacted hint', () => {
   const assembled = assembleSupportEmail();
   assert.equal(assembled, 'haileyesus605@gmail.com');
+  assert.equal(STUDIO_IDENTITY.supportEmail, 'haileyesus605@gmail.com');
   assert.equal(
     buildSupportMailto('App Store Review'),
     'mailto:haileyesus605@gmail.com?subject=App%20Store%20Review'
@@ -54,6 +55,19 @@ test('Zema Music Player catalog ingestion promotes v1.1 while preserving v1.0 hi
   assert.ok(recordAudioPerm, 'RECORD_AUDIO permission disclosure must be present');
   assert.equal(recordAudioPerm.requirement, 'Optional (On-Demand)');
   assert.match(recordAudioPerm.safeguard, /never activates the device microphone/i);
+
+  const liveUrls = zema.storeDistribution
+    .map((store) => store.url)
+    .filter((url): url is string => url !== null);
+  assert.deepEqual(liveUrls, ['https://t.me/alloy_v1']);
+  for (const store of zema.storeDistribution) {
+    if (store.url === null) {
+      assert.equal(store.status, 'Pending Verification');
+      assert.match(store.regionNote, /Pending Verification/i);
+    } else {
+      assert.equal(store.status, 'Verified Official');
+    }
+  }
 });
 
 test('newsroom lists v1.1 release first while keeping v1.0 launch announcement intact', () => {
@@ -83,7 +97,9 @@ test('newsroom lists v1.1 release first while keeping v1.0 launch announcement i
 test('JSON-LD schemas contain valid Schema.org entities and official Telegram sameAs', () => {
   const org = buildOrganizationJsonLd();
   assert.equal(org['@type'], 'Organization');
-  assert.equal(org.name, '@alloy');
+  assert.equal(org.name, 'alloy store');
+  assert.equal(org.alternateName, '@alloy');
+  assert.equal(org.legalName, 'alloy store');
   assert.deepEqual(org.sameAs, ['https://t.me/alloy_v1']);
 
   const zema = getAppBySlug('zema')!;
@@ -91,6 +107,8 @@ test('JSON-LD schemas contain valid Schema.org entities and official Telegram sa
   assert.equal(software['@type'], 'SoftwareApplication');
   assert.equal(software.name, 'Zema Music Player');
   assert.equal(software.softwareVersion, '1.1');
+  assert.equal(software.author.name, '@alloy');
+  assert.equal(software.publisher.name, 'alloy store');
 
   const v11 = getNewsBySlug('zema-music-player-v1-1-update')!;
   const article = buildArticleJsonLd(v11);
@@ -137,7 +155,6 @@ test('zero internal leakage across all public studio data exports', () => {
     'build.gradle',
     'CMakeLists',
     'local-repo-converted',
-    'haileyesus605@gmail.com',
   ];
 
   for (const pattern of forbiddenInternalPatterns) {

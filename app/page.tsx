@@ -24,13 +24,13 @@ import {
 } from '@/lib/studio-data';
 
 export const metadata: Metadata = {
-  title: '@alloy — Privacy-First Software Studio & Official Storefront',
+  title: 'alloy store — Privacy-First Software Studio & Official Storefront',
   description:
-    'Official @alloy storefront, newsroom, and compliance hub. Explore Zema Music Player (v1.1) — 100% air-gapped offline Android music player with Smart Crossfade, Gentle Sleep Fade-Out, Bluetooth AVRCP, HD artwork, video-to-audio extraction, and batch tag editing.',
+    'Official alloy store storefront, newsroom, and compliance hub. Explore Zema Music Player (v1.1) — an @alloy 100% air-gapped offline Android music player with Smart Crossfade, Gentle Sleep Fade-Out, Bluetooth AVRCP, HD artwork, video-to-audio extraction, and batch tag editing.',
   openGraph: {
-    title: '@alloy — Privacy-First Software Studio & Official Storefront',
+    title: 'alloy store — Privacy-First Software Studio & Official Storefront',
     description:
-      'Independent, local-first software published exclusively under official @alloy store accounts. Discover Zema Music Player v1.1.',
+      'Independent, local-first software published exclusively on alloy store under official accounts. Discover Zema Music Player v1.1 by @alloy.',
     type: 'website',
   },
 };
@@ -48,9 +48,14 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-7">
-              <p className="font-mono text-xs uppercase tracking-wider text-[#A8A8B2]">
-                Independent Software Studio · First-Party Storefront
-              </p>
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span className="font-display text-xl font-semibold tracking-tight text-[#4C8BF5]">
+                  {STUDIO_IDENTITY.signature}
+                </span>
+                <p className="font-mono text-xs uppercase tracking-wider text-[#A8A8B2]">
+                  Official Platform · {STUDIO_IDENTITY.brand}
+                </p>
+              </div>
 
               <h1 className="mt-4 text-[clamp(2.25rem,4.4vw,3.75rem)] font-semibold leading-[1.08] tracking-tight text-[#F3F3F5]">
                 Local-first software built with zero developer servers.
@@ -104,7 +109,8 @@ export default function HomePage() {
                     </div>
                     <div>
                       <p className="font-mono text-xs text-[#4C8BF5]">
-                        Flagship Release · v{flagshipApp.latestVersion}
+                        Flagship Release · v{flagshipApp.latestVersion} · By{' '}
+                        {STUDIO_IDENTITY.signature}
                       </p>
                       <h2 className="text-lg font-semibold tracking-tight text-[#F3F3F5]">
                         {flagshipApp.name}
@@ -139,7 +145,7 @@ export default function HomePage() {
                     href={`/apps/${flagshipApp.slug}`}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F3F3F5] transition-colors hover:text-[#4C8BF5]"
                   >
-                    <span>Open Storefront &amp; Preview</span>
+                    <span>Open App Storefront</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
 
@@ -168,7 +174,7 @@ export default function HomePage() {
                 id="storefront-apps-heading"
                 className="mt-2 text-2xl font-semibold tracking-tight text-[#F3F3F5] sm:text-3xl"
               >
-                First-party releases by {STUDIO_IDENTITY.brand}
+                First-party releases on {STUDIO_IDENTITY.brand}
               </h2>
             </div>
             <p className="font-mono text-xs text-[#8E8E98]">
@@ -186,6 +192,10 @@ export default function HomePage() {
                   <div className="lg:col-span-7">
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-[#A8A8B2]">
                       <span className="text-[#34A853]">Latest Release · v{app.latestVersion}</span>
+                      <span aria-hidden="true">·</span>
+                      <span className="text-[#4C8BF5]">
+                        An {STUDIO_IDENTITY.signature} release on {STUDIO_IDENTITY.brand}
+                      </span>
                       <span aria-hidden="true">·</span>
                       <span>{app.category}</span>
                       <span aria-hidden="true">·</span>
@@ -382,7 +392,7 @@ export default function HomePage() {
             </div>
 
             <div className="lg:col-span-5">
-              <ProtectedSupportContact subject="@alloy Official Verification & Support Inquiry" />
+              <ProtectedSupportContact subject="alloy store Official Verification & Support Inquiry" />
             </div>
           </div>
         </div>

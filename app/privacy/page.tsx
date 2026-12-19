@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Lock, Send, ShieldCheck } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Lock, Mail, Send, ShieldCheck } from 'lucide-react';
 import ProtectedSupportContact from '@/components/ProtectedSupportContact';
 import {
   MONETIZATION_MODELS,
@@ -12,11 +12,11 @@ import {
 export const metadata: Metadata = {
   title: 'Master Privacy & Data Governance Policy',
   description:
-    'Universal privacy architecture for @alloy software: zero developer servers, local-first device storage, transparent monetization disclosures (free, AdMob, paid, upgrades), and app-specific compliance pages.',
+    'Universal privacy architecture for alloy store software: zero developer servers, local-first device storage, transparent monetization disclosures (free, AdMob, paid, upgrades), and app-specific compliance pages.',
   openGraph: {
-    title: '@alloy Master Privacy & Data Governance Policy',
+    title: 'alloy store Master Privacy & Data Governance Policy',
     description:
-      'Universal zero-server privacy charter, monetization transparency, and third-party API boundaries across all @alloy software.',
+      'Universal zero-server privacy charter, monetization transparency, and third-party API boundaries across all @alloy software published on alloy store.',
     type: 'article',
   },
 };
@@ -30,7 +30,8 @@ export default function MasterPrivacyPage() {
           Master Policy · Universal Data Governance
         </p>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[#F3F3F5] sm:text-4xl lg:text-5xl">
-          @alloy Master Privacy &amp; Data Governance Policy
+          <span className="font-display">alloy store</span> Master Privacy &amp; Data Governance
+          Policy
         </h1>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#A8A8B2]">
           This master policy defines the baseline privacy architecture, local-first storage model,
@@ -71,7 +72,7 @@ export default function MasterPrivacyPage() {
                     First-Party Official Stores Only
                   </dd>
                 </div>
-                <div>
+                <div className="border-b border-white/[0.06] pb-3">
                   <dt className="font-mono text-[#8E8E98]">Official Announcement Channel</dt>
                   <dd className="mt-1">
                     <a
@@ -83,6 +84,20 @@ export default function MasterPrivacyPage() {
                       <Send className="h-3 w-3" aria-hidden="true" />
                       <span>{STUDIO_IDENTITY.telegramHandle}</span>
                       <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-mono text-[#8E8E98]">
+                    Data Protection &amp; Developer Contact
+                  </dt>
+                  <dd className="mt-1">
+                    <a
+                      href={`mailto:${STUDIO_IDENTITY.supportEmail}`}
+                      className="inline-flex items-center gap-1.5 font-mono text-[#F3F3F5] underline decoration-white/25 underline-offset-4 transition-colors hover:text-[#4C8BF5]"
+                    >
+                      <Mail className="h-3 w-3 text-[#4C8BF5]" aria-hidden="true" />
+                      <span>{STUDIO_IDENTITY.supportEmail}</span>
                     </a>
                   </dd>
                 </div>
@@ -232,7 +247,15 @@ export default function MasterPrivacyPage() {
             </p>
             <p className="mt-3 text-sm leading-relaxed text-[#A8A8B2]">
               For App Store reviewer inquiries, compliance verification, or user support, contact
-              our studio directly below or verify notices on our official Telegram channel (
+              our studio directly at{' '}
+              <a
+                href={`mailto:${STUDIO_IDENTITY.supportEmail}`}
+                className="font-mono text-[#F3F3F5] underline decoration-white/30 underline-offset-4 hover:text-[#4C8BF5]"
+              >
+                {STUDIO_IDENTITY.supportEmail}
+              </a>{' '}
+              (Official Data Protection &amp; Developer Contact) or verify notices on our official
+              Telegram channel (
               <a
                 href={STUDIO_IDENTITY.telegramUrl}
                 target="_blank"
@@ -245,7 +268,7 @@ export default function MasterPrivacyPage() {
             </p>
 
             <div className="mt-6">
-              <ProtectedSupportContact subject="@alloy Master Privacy Policy Inquiry" />
+              <ProtectedSupportContact subject="alloy store Master Privacy Policy Inquiry" />
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-4 rounded-xl border border-white/[0.08] bg-[#111113] p-5">

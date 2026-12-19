@@ -20,6 +20,7 @@ export function buildOrganizationJsonLd() {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: STUDIO_IDENTITY.brand,
+    alternateName: STUDIO_IDENTITY.signature,
     legalName: STUDIO_IDENTITY.legalName,
     url: baseUrl,
     description: STUDIO_IDENTITY.manifesto,
@@ -40,7 +41,7 @@ export function buildSoftwareApplicationJsonLd(app: StudioApp) {
     url: buildAbsoluteUrl(`/apps/${app.slug}`),
     author: {
       '@type': 'Organization',
-      name: STUDIO_IDENTITY.brand,
+      name: STUDIO_IDENTITY.signature,
       sameAs: [STUDIO_IDENTITY.telegramUrl],
     },
     publisher: {

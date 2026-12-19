@@ -77,7 +77,7 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
           className="inline-flex items-center gap-2 text-xs font-medium text-[#A8A8B2] transition-colors hover:text-[#F3F3F5]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Back to @alloy Storefront &amp; Newsroom</span>
+          <span>Back to {STUDIO_IDENTITY.brand} Newsroom</span>
         </Link>
 
         <header className="mt-6 border-b border-white/[0.08] pb-10">
@@ -159,7 +159,7 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
               {relatedApp && (
                 <div className="rounded-xl border border-white/[0.1] bg-[#1E1E21] p-6">
                   <p className="font-mono text-xs text-[#34A853]">
-                    Featured Release · v{relatedApp.latestVersion}
+                    Featured Release · v{relatedApp.latestVersion} · By {STUDIO_IDENTITY.signature}
                   </p>
                   <h2 className="mt-1.5 text-lg font-semibold text-[#F3F3F5]">
                     {relatedApp.name}

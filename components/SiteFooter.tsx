@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight, Send, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Mail, Send, ShieldCheck } from 'lucide-react';
 import { STUDIO_IDENTITY } from '@/lib/studio-data';
 import ProtectedSupportContact from './ProtectedSupportContact';
 
@@ -11,9 +11,14 @@ export default function SiteFooter() {
           <div className="lg:col-span-5">
             <Link
               href="/"
-              className="font-display text-2xl font-semibold tracking-tight text-[#F3F3F5]"
+              className="inline-flex items-baseline gap-2.5 transition-opacity hover:opacity-85"
             >
-              {STUDIO_IDENTITY.brand}
+              <span className="font-display text-2xl font-semibold tracking-tight text-[#F3F3F5]">
+                {STUDIO_IDENTITY.brand}
+              </span>
+              <span className="font-mono text-xs text-[#8E8E98]">
+                by {STUDIO_IDENTITY.signature}
+              </span>
             </Link>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-[#A8A8B2]">
               Independent, privacy-first software studio. Zero developer user-data servers,
@@ -105,6 +110,18 @@ export default function SiteFooter() {
             <div className="mt-3">
               <ProtectedSupportContact compact />
             </div>
+            <div className="mt-3 border-t border-white/[0.06] pt-3">
+              <p className="text-[11px] font-medium uppercase tracking-wider text-[#8E8E98]">
+                Direct Developer Contact
+              </p>
+              <a
+                href={`mailto:${STUDIO_IDENTITY.supportEmail}`}
+                className="mt-1 inline-flex items-center gap-1.5 font-mono text-xs text-[#F3F3F5] underline decoration-white/25 underline-offset-4 transition-colors hover:text-[#4C8BF5]"
+              >
+                <Mail className="h-3.5 w-3.5 text-[#4C8BF5]" aria-hidden="true" />
+                <span>{STUDIO_IDENTITY.supportEmail}</span>
+              </a>
+            </div>
           </div>
         </div>
 
@@ -112,7 +129,7 @@ export default function SiteFooter() {
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-4 w-4 text-[#34A853]" aria-hidden="true" />
             <span>
-              © {STUDIO_IDENTITY.foundedYear} {STUDIO_IDENTITY.legalName}. Exclusively first-party
+              © {STUDIO_IDENTITY.foundedYear} {STUDIO_IDENTITY.brand}. Exclusively first-party
               published.
             </span>
           </div>

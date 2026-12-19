@@ -6,6 +6,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
+  Clock,
   Hand,
   Lock,
   Send,
@@ -14,7 +15,6 @@ import {
 } from 'lucide-react';
 import JsonLdScript from '@/components/JsonLdScript';
 import VersionHistoryAccordion from '@/components/VersionHistoryAccordion';
-import ZemaInteractivePreview from '@/components/ZemaInteractivePreview';
 import { buildSoftwareApplicationJsonLd } from '@/lib/seo';
 import { getAppBySlug, STUDIO_APPS, STUDIO_IDENTITY } from '@/lib/studio-data';
 
@@ -40,13 +40,13 @@ export async function generateMetadata({
     title: `${app.name} (v${app.latestVersion}) — Official Storefront`,
     description: app.shortDescription,
     openGraph: {
-      title: `${app.name} by @alloy — Official Storefront`,
+      title: `${app.name} on ${STUDIO_IDENTITY.brand} — Official Storefront`,
       description: app.shortDescription,
       type: 'website',
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${app.name} by @alloy`,
+      title: `${app.name} — By ${STUDIO_IDENTITY.signature} | ${STUDIO_IDENTITY.brand}`,
       description: app.shortDescription,
     },
   };
@@ -73,7 +73,7 @@ export default async function AppStorefrontPage({ params }: AppStorefrontPagePro
           className="inline-flex items-center gap-2 text-xs font-medium text-[#A8A8B2] transition-colors hover:text-[#F3F3F5]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Back to @alloy Storefront</span>
+          <span>Back to {STUDIO_IDENTITY.brand}</span>
         </Link>
 
         {/* Hero Showcase */}
@@ -82,6 +82,10 @@ export default async function AppStorefrontPage({ params }: AppStorefrontPagePro
             <div className="lg:col-span-8">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-[#A8A8B2]">
                 <span className="text-[#34A853]">Latest Release · v{app.latestVersion}</span>
+                <span aria-hidden="true">·</span>
+                <span className="text-[#4C8BF5]">
+                  By {STUDIO_IDENTITY.signature} on {STUDIO_IDENTITY.brand}
+                </span>
                 <span aria-hidden="true">·</span>
                 <span>{app.category}</span>
                 <span aria-hidden="true">·</span>
@@ -159,12 +163,35 @@ export default async function AppStorefrontPage({ params }: AppStorefrontPagePro
           </div>
         </header>
 
-        {/* Interactive Portrait vs Landscape Adaptive Preview */}
-        <section aria-labelledby="adaptive-preview-heading" className="py-14">
-          <h2 id="adaptive-preview-heading" className="sr-only">
-            Adaptive Screen Preview
+        {/* Factual Release Metrics & Platform Summary */}
+        <section
+          aria-labelledby="release-specs-heading"
+          className="border-b border-white/[0.08] py-12"
+        >
+          <p className="font-mono text-xs uppercase tracking-wider text-[#A8A8B2]">
+            Release Overview
+          </p>
+          <h2
+            id="release-specs-heading"
+            className="mt-2 text-2xl font-semibold tracking-tight text-[#F3F3F5]"
+          >
+            Factual specifications &amp; architectural summary
           </h2>
-          <ZemaInteractivePreview />
+          <dl className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {app.keyMetrics.map((metric) => (
+              <div
+                key={metric.label}
+                className="rounded-xl border border-white/[0.08] bg-[#1E1E21] p-5"
+              >
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-[#8E8E98]">
+                  {metric.label}
+                </dt>
+                <dd className="mt-2 font-mono text-sm font-semibold text-[#F3F3F5]">
+                  {metric.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
         {/* Feature Architecture Bento Grid */}
@@ -285,44 +312,63 @@ export default async function AppStorefrontPage({ params }: AppStorefrontPagePro
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {app.storeDistribution.map((store, idx) => (
-              <div
-                key={store.name}
-                className={`flex flex-col justify-between rounded-xl border p-5 ${
-                  idx === 0
-                    ? 'border-white/[0.16] bg-[#222226] md:col-span-2 lg:col-span-2'
-                    : 'border-white/[0.08] bg-[#1E1E21]'
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] text-[#34A853]">{store.status}</span>
-                    <ShieldCheck className="h-4 w-4 text-[#34A853]" aria-hidden="true" />
+            {app.storeDistribution.map((store, idx) => {
+              const isVerified = store.status === 'Verified Official';
+              return (
+                <div
+                  key={store.name}
+                  className={`flex flex-col justify-between rounded-xl border p-5 ${
+                    idx === 0
+                      ? 'border-[#34A853]/30 bg-[#222226] md:col-span-2 lg:col-span-2'
+                      : 'border-white/[0.08] bg-[#1E1E21]'
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`font-mono text-[11px] ${
+                          isVerified ? 'text-[#34A853]' : 'text-[#A8A8B2]'
+                        }`}
+                      >
+                        {store.status}
+                      </span>
+                      {isVerified ? (
+                        <ShieldCheck className="h-4 w-4 text-[#34A853]" aria-hidden="true" />
+                      ) : (
+                        <Clock className="h-4 w-4 text-[#8E8E98]" aria-hidden="true" />
+                      )}
+                    </div>
+                    <h3 className="mt-2 text-sm font-semibold text-[#F3F3F5]">{store.name}</h3>
+                    <p className="mt-1 font-mono text-[11px] text-[#8E8E98]">{store.regionNote}</p>
+                    <p className="mt-2.5 text-xs leading-relaxed text-[#A8A8B2]">
+                      {store.verificationNote}
+                    </p>
                   </div>
-                  <h3 className="mt-2 text-sm font-semibold text-[#F3F3F5]">{store.name}</h3>
-                  <p className="mt-1 font-mono text-[11px] text-[#8E8E98]">{store.regionNote}</p>
-                  <p className="mt-2.5 text-xs leading-relaxed text-[#A8A8B2]">
-                    {store.verificationNote}
-                  </p>
-                </div>
 
-                {store.url ? (
-                  <a
-                    href={store.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#F3F3F5] transition-colors hover:text-[#4C8BF5]"
-                  >
-                    <span>Open Official Channel</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                ) : (
-                  <p className="mt-4 font-mono text-[11px] text-[#8E8E98]">
-                    Official links announced via {STUDIO_IDENTITY.telegramHandle}
-                  </p>
-                )}
-              </div>
-            ))}
+                  {store.url ? (
+                    <a
+                      href={store.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#F3F3F5] transition-colors hover:text-[#4C8BF5]"
+                    >
+                      <span>Open Official Channel</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <a
+                      href={STUDIO_IDENTITY.telegramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] text-[#A8A8B2] transition-colors hover:text-[#4C8BF5]"
+                    >
+                      <span>Track updates on {STUDIO_IDENTITY.telegramHandle}</span>
+                      <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </section>
 

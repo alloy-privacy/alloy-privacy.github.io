@@ -14,6 +14,7 @@ export interface ReleaseHighlight {
 export interface ReleaseAnnouncementData {
   appName: string;
   version: string;
+  signature: string;
   studioName: string;
   summary: string;
   highlights: ReleaseHighlight[];
@@ -211,6 +212,7 @@ export function extractLatestReleaseData(options?: {
   return {
     appName: app.name,
     version,
+    signature: STUDIO_IDENTITY.signature,
     studioName,
     summary,
     highlights,
@@ -225,7 +227,7 @@ export function extractLatestReleaseData(options?: {
 export function formatTelegramMarkdownV2(data: ReleaseAnnouncementData): string {
   const safeAppName = escapeMarkdownV2(data.appName);
   const safeVersion = escapeMarkdownV2(data.version);
-  const safeStudioName = escapeMarkdownV2(data.studioName);
+  const safeAttribution = escapeMarkdownV2(`By ${data.signature} • ${data.studioName}`);
   const safeSummary = escapeMarkdownV2(data.summary);
   const safeLinkLabel = escapeMarkdownV2('Read Full Release Notes & Changelog');
   const safeArticleUrl = escapeMarkdownV2Url(data.articleUrl);
@@ -238,7 +240,7 @@ export function formatTelegramMarkdownV2(data: ReleaseAnnouncementData): string 
 
   return [
     `🚀 *${safeAppName} — ${safeVersion} Released*`,
-    `_${safeStudioName}_`,
+    `_${safeAttribution}_`,
     '',
     safeSummary,
     '',

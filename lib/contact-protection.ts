@@ -13,7 +13,7 @@ function decodeCodes(codes: readonly number[]): string {
 }
 
 /**
- * Dynamically assembles the official @alloy developer support address
+ * Dynamically assembles the official alloy store developer support address
  * strictly on explicit user interaction in the browser.
  */
 export function assembleSupportEmail(): string {

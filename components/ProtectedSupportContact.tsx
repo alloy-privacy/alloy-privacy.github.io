@@ -14,7 +14,7 @@ interface ProtectedSupportContactProps {
 }
 
 export default function ProtectedSupportContact({
-  subject = '@alloy Support & Privacy Inquiry',
+  subject = 'alloy store Support & Privacy Inquiry',
   compact = false,
 }: ProtectedSupportContactProps) {
   const [revealedEmail, setRevealedEmail] = useState<string | null>(null);
@@ -50,7 +50,7 @@ export default function ProtectedSupportContact({
             type="button"
             onClick={handleRevealAndCopy}
             className="inline-flex items-center gap-2 rounded-lg border border-white/[0.12] bg-[#1E1E21] px-3.5 py-2 text-xs font-medium text-[#F3F3F5] transition-colors hover:border-white/25 hover:bg-[#252529] cursor-pointer"
-            aria-label="Reveal and copy official @alloy developer support email"
+            aria-label="Reveal and copy official alloy store developer support email"
           >
             {copied ? (
               <Check className="h-3.5 w-3.5 text-[#34A853]" aria-hidden="true" />
@@ -83,11 +83,11 @@ export default function ProtectedSupportContact({
         <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#34A853]" aria-hidden="true" />
         <div className="min-w-0 flex-1">
           <h3 className="text-sm font-semibold tracking-tight text-[#F3F3F5]">
-            Protected Developer &amp; Reviewer Support
+            Official Developer &amp; Reviewer Support
           </h3>
           <p className="mt-1 text-sm leading-relaxed text-[#A8A8B2]">
-            To prevent automated spam scraping, our official support address is assembled strictly in
-            your browser when you request it.
+            Use the quick controls below to reveal and copy our official support address to your
+            clipboard or open your email client with a pre-filled subject line.
           </p>
 
           <div className="mt-4 flex flex-wrap items-center gap-3">
