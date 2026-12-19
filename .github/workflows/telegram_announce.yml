@@ -1,0 +1,98 @@
+name: Announce Release on Telegram
+
+on:
+  push:
+    branches: ['main']
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Preview the formatted MarkdownV2 message without posting to Telegram'
+        required: false
+        type: boolean
+        default: false
+      highlights:
+        description: 'Number of release highlights to include (4 or 5)'
+        required: false
+        type: choice
+        options:
+          - '4'
+          - '5'
+        default: '5'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: 'telegram-announce'
+  cancel-in-progress: false
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      startsWith(github.event.head_commit.message, 'release:')
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build MarkdownV2 release announcement
+        id: build_payload
+        env:
+          SITE_BASE_URL: https://alloy-privacy.github.io
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PAYLOAD_PATH: ${{ runner.temp }}/telegram_payload.json
+          HIGHLIGHT_COUNT: ${{ github.event.inputs.highlights || '5' }}
+        run: |
+          if [ -z "${TELEGRAM_CHAT_ID}" ]; then
+            TELEGRAM_CHAT_ID="@alloy_v1"
+          fi
+          export TELEGRAM_CHAT_ID
+          npx --yes tsx scripts/telegram-announce.ts \
+            --output "${PAYLOAD_PATH}" \
+            --highlights "${HIGHLIGHT_COUNT}"
+
+      - name: Send announcement to Telegram
+        if: github.event_name != 'workflow_dispatch' || github.event.inputs.dry_run != true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PAYLOAD_PATH: ${{ runner.temp }}/telegram_payload.json
+        run: |
+          if [ -z "${TELEGRAM_BOT_TOKEN}" ]; then
+            echo "Error: TELEGRAM_BOT_TOKEN secret is not configured." >&2
+            exit 1
+          fi
+          if [ -z "${TELEGRAM_CHAT_ID}" ]; then
+            echo "Error: TELEGRAM_CHAT_ID secret is not configured." >&2
+            exit 1
+          fi
+
+          RAW_RESPONSE=$(curl -s \
+            -w "\n%{http_code}" \
+            -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            -H "Content-Type: application/json" \
+            --data-binary "@${PAYLOAD_PATH}")
+
+          HTTP_CODE=$(printf '%s' "${RAW_RESPONSE}" | tail -n1)
+          RESPONSE_BODY=$(printf '%s' "${RAW_RESPONSE}" | sed '$d')
+
+          echo "Telegram API HTTP status: ${HTTP_CODE}"
+          if [ "${HTTP_CODE}" != "200" ]; then
+            echo "Telegram API error response: ${RESPONSE_BODY}" >&2
+            exit 1
+          fi
+
+          RESPONSE_BODY="${RESPONSE_BODY}" node -e '
+            const data = JSON.parse(process.env.RESPONSE_BODY || "{}");
+            if (!data.ok) {
+              console.error("Telegram API rejected message:", data.description || "Unknown error");
+              process.exit(1);
+            }
+            console.log("Announcement sent successfully. message_id:", data.result?.message_id);
+          '
