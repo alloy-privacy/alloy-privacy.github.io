@@ -37,15 +37,15 @@ export async function generateMetadata({
     return { title: 'Application Not Found' };
   }
 
-  const isComingSoon = app.releaseStatus.startsWith('Coming Soon');
+  const isInDevelopment = app.releaseStatus.startsWith('In Active Development');
 
   return {
-    title: isComingSoon
-      ? `${app.name} (v${app.latestVersion}) — Coming Soon`
-      : `${app.name} (v${app.latestVersion}) — Official Storefront`,
+    title: isInDevelopment
+      ? `${app.name} (v${app.latestVersion}) — Pre-Release Preview`
+      : `${app.name} (v${app.latestVersion}) — Pre-Launch Overview & Specs`,
     description: app.shortDescription,
     openGraph: {
-      title: `${app.name} on ${STUDIO_IDENTITY.brand} — ${isComingSoon ? 'Coming Soon' : 'Official Storefront'}`,
+      title: `${app.name} on ${STUDIO_IDENTITY.brand} — ${isInDevelopment ? 'In Active Development' : 'Ready for Store Launch'}`,
       description: app.shortDescription,
       type: 'website',
     },
@@ -66,7 +66,7 @@ export default async function AppStorefrontPage({ params }: AppStorefrontPagePro
   }
 
   const softwareJsonLd = buildSoftwareApplicationJsonLd(app);
-  const isComingSoon = app.releaseStatus.startsWith('Coming Soon');
+  const isInDevelopment = app.releaseStatus.startsWith('In Active Development');
   const gestureGroups = Array.from(new Set(app.gestures.map((g) => g.surface)));
 
   return (
@@ -87,7 +87,7 @@ export default async function AppStorefrontPage({ params }: AppStorefrontPagePro
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-[#A8A8B2]">
-                <span className={isComingSoon ? 'text-[#F59E0B]' : 'text-[#34A853]'}>
+                <span className={isInDevelopment ? 'text-[#F59E0B]' : 'text-[#34A853]'}>
                   {app.releaseStatus} · v{app.latestVersion}
                 </span>
                 <span aria-hidden="true">·</span>
@@ -108,6 +108,19 @@ export default async function AppStorefrontPage({ params }: AppStorefrontPagePro
                 {app.longDescription}
               </p>
 
+              {app.preReleaseDisclaimer && (
+                <div
+                  role="note"
+                  className="mt-5 max-w-3xl rounded-xl border border-[#F59E0B]/30 bg-[#F59E0B]/[0.07] px-4 py-3 text-xs leading-relaxed text-[#FDE68A] sm:text-sm"
+                >
+                  {app.preReleaseDisclaimer}
+                </div>
+              )}
+
+              <p className="mt-4 font-mono text-xs text-[#8E8E98]">
+                Not Yet Publicly Available · {app.launchPrepNote}
+              </p>
+
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <a
                   href={STUDIO_IDENTITY.telegramUrl}
@@ -116,7 +129,7 @@ export default async function AppStorefrontPage({ params }: AppStorefrontPagePro
                   className="inline-flex items-center gap-2 rounded-lg bg-[#F3F3F5] px-5 py-3 text-xs font-semibold text-[#111113] transition-colors hover:bg-white"
                 >
                   <Send className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Track Launch on Telegram ({STUDIO_IDENTITY.telegramHandle})</span>
+                  <span>Live Links Announced on {STUDIO_IDENTITY.telegramHandle}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
 
@@ -133,9 +146,9 @@ export default async function AppStorefrontPage({ params }: AppStorefrontPagePro
                   className="inline-flex items-center gap-1.5 px-2 py-2 text-xs font-medium text-[#A8A8B2] transition-colors hover:text-[#F3F3F5]"
                 >
                   <span>
-                    {isComingSoon
-                      ? 'Read Launch Preview'
-                      : `Read v${app.latestVersion} Release Notes`}
+                    {isInDevelopment
+                      ? 'View Pre-Release Preview Article'
+                      : `View v${app.latestVersion} Pre-Launch Notes`}
                   </span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>

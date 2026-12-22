@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Lock, Mail, Send, ShieldCheck } from 'lucide-react';
 import ProtectedSupportContact from '@/components/ProtectedSupportContact';
 import {
+  FUTURE_ADVERTISING_CLAUSE,
   MONETIZATION_MODELS,
   STUDIO_APPS,
   STUDIO_IDENTITY,
@@ -12,11 +13,11 @@ import {
 export const metadata: Metadata = {
   title: 'Master Privacy & Data Governance Policy',
   description:
-    'Universal privacy architecture for alloy store software: zero developer servers, local-first device storage, transparent monetization disclosures (free, AdMob, paid, upgrades), and app-specific compliance pages.',
+    'Universal privacy architecture for alloy store software: zero developer servers, local-first device storage, transparent pre-launch monetization disclosures (zero ads in pre-release builds, future third-party advertising, paid listings, optional upgrades), and app-specific compliance pages.',
   openGraph: {
     title: 'alloy store Master Privacy & Data Governance Policy',
     description:
-      'Universal zero-server privacy charter, monetization transparency, and third-party API boundaries across all @alloy software published on alloy store.',
+      'Universal zero-server privacy charter, neutral future advertising transparency, and third-party boundaries across all @alloy software on alloy store.',
     type: 'article',
   },
 };
@@ -189,6 +190,15 @@ export default function MasterPrivacyPage() {
                 ))}
               </div>
             </div>
+
+            <div className="mt-5 rounded-xl border border-[#4C8BF5]/25 bg-[#1E1E21] p-5">
+              <p className="font-mono text-xs uppercase tracking-wider text-[#4C8BF5]">
+                Forward-Looking Advertising Clause
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-[#D4D4DC]">
+                {FUTURE_ADVERTISING_CLAUSE}
+              </p>
+            </div>
           </section>
 
           <section
@@ -213,10 +223,10 @@ export default function MasterPrivacyPage() {
                   User-Initiated Streaming Apps:
                 </strong>{' '}
                 Applications that support direct media streaming (such as Cine Player v1.0.0,
-                coming soon to Palm Store) declare network access strictly for user-initiated
-                encrypted HTTPS, HLS, DASH, or RTSP playback—with zero developer servers, zero
-                behavioral tracking, and transparent monetization disclosures on their dedicated
-                compliance page.
+                currently in active development and planned for Palm Store first) declare network
+                access strictly for user-initiated encrypted HTTPS, HLS, DASH, or RTSP
+                playback—with zero developer servers and transparent pre-release monetization
+                disclosures on their dedicated compliance page.
               </p>
               <p>
                 <strong className="font-semibold text-[#F3F3F5]">
@@ -229,12 +239,13 @@ export default function MasterPrivacyPage() {
               </p>
               <p>
                 <strong className="font-semibold text-[#F3F3F5]">
-                  Future AdMob or Store Billing Integrations:
+                  Future Third-Party Advertising or Store Billing Integrations:
                 </strong>{' '}
-                If a future {STUDIO_IDENTITY.brand} application or update integrates standard Google
-                AdMob ads or official store in-app upgrades, those exact third-party SDK boundaries
-                and consent controls will be explicitly itemized on that app’s dedicated{' '}
-                <span className="font-mono text-[#F3F3F5]">/apps/[app-slug]/privacy</span> page.
+                If a future {STUDIO_IDENTITY.brand} update or channel-specific build enables
+                selected third-party advertising networks or official store in-app upgrades, those
+                exact partner boundaries and consent controls will be explicitly itemized on that
+                app’s dedicated <span className="font-mono text-[#F3F3F5]">/apps/[app-slug]/privacy</span>{' '}
+                page prior to submission.
               </p>
             </div>
           </section>

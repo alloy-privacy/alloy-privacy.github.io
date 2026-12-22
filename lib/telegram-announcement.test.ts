@@ -50,7 +50,7 @@ test('extractLatestReleaseData dynamically pulls newest Newsroom article (Cine P
   const data = extractLatestReleaseData();
   assert.equal(
     data.headline,
-    'Coming Soon: Cine Player v1.0.0 — Universal Video, Streaming & Private Vault on Palm Store'
+    'In Active Development: Cine Player v1.0.0 — Pre-Release Preview (Specs Subject to Change)'
   );
   assert.equal(data.category, 'Releases');
   assert.equal(data.version, 'v1.0.0');
@@ -150,7 +150,7 @@ test('dynamically announces a brand-new @alloy app launch with special character
       {
         slug: 'kana-notes',
         name: 'Kana Notes (Pro+)',
-        releaseStatus: 'Latest Release',
+        releaseStatus: 'Completed • Ready for Store Launch',
         isAirGapped: true,
         tagline: 'Local encrypted markdown notes.',
         shortDescription: '',
@@ -180,7 +180,7 @@ test('dynamically announces a brand-new @alloy app launch with special character
           {
             version: '1.0-beta.2',
             releaseDate: 'February 1, 2027',
-            status: 'Latest Release',
+            status: 'Ready for Launch',
             headline: 'Initial release!',
             compatibility: 'Android 9.0+',
             highlights: [

@@ -64,7 +64,7 @@ export interface AppCatalogHighlight {
 export interface AppVersionEntry {
   version: string;
   releaseDate: string;
-  status: 'Latest Release' | 'Coming Soon' | 'Archived';
+  status: 'Ready for Launch' | 'In Active Development' | 'Archived';
   headline: string;
   compatibility: string;
   highlights: string[];
@@ -74,8 +74,11 @@ export interface AppVersionEntry {
 export interface StudioApp {
   slug: string;
   name: string;
-  releaseStatus: 'Latest Release' | 'Coming Soon • Palm Store Launch Prep';
+  releaseStatus:
+    | 'Completed • Ready for Store Launch'
+    | 'In Active Development • Pre-Release Specs Subject to Change';
   isAirGapped: boolean;
+  preReleaseDisclaimer?: string;
   tagline: string;
   shortDescription: string;
   longDescription: string;
@@ -125,13 +128,16 @@ export interface NewsArticle {
   sections: NewsArticleSection[];
 }
 
+export const FUTURE_ADVERTISING_CLAUSE =
+  'In future versions or distribution builds where advertising is enabled, integrated advertising partners may collect standard device identifiers (such as the Android Advertising ID) and basic diagnostic signals strictly to serve and measure ads in compliance with applicable store policies. All user media libraries, playlists, tags, and Private Vault files remain 100% on-device with zero developer servers.';
+
 export const STUDIO_IDENTITY = {
   brand: 'alloy store',
   signature: '@alloy',
   legalName: 'alloy store',
   tagline: 'Privacy-first engineering. Local-first software.',
   manifesto:
-    'We design and publish focused, zero-server software built exclusively under our own official store accounts. Our apps are currently in final launch preparation—launching first on Palm Store, followed by Google Play—with your media, libraries, and preferences kept strictly on your device.',
+    'We design and build focused, zero-server software under our own official publisher accounts. No @alloy applications are publicly published or available for download yet—initial builds are queued for store submission starting with Palm Store, followed by Google Play, with your media, libraries, and preferences kept strictly on your device.',
   telegramHandle: '@alloy_v1',
   telegramUrl: 'https://t.me/alloy_v1',
   supportEmail: 'haileyesus605@gmail.com',
@@ -168,27 +174,27 @@ export const STUDIO_PRINCIPLES: StudioPrinciple[] = [
     id: 'transparent-monetization',
     index: '04',
     title: 'Transparent Monetization & App Lifecycle',
-    summary: 'Clear disclosure across free, ad-supported, paid, or upgrade releases.',
+    summary: 'Zero ads in current pre-release builds; clear future disclosure.',
     detail:
-      'Depending on the product and future releases, alloy store software may be distributed free, supported by standard Google AdMob ads, sold directly on official app stores, or offer optional in-app upgrades. Any change in a future update is disclosed in advance.',
+      'Current pre-release builds contain zero ads. Depending on the product, future updates, or channel-specific builds (depending on the distribution store), alloy store software may be offered free, supported by selected third-party advertising networks, sold via paid store listings, or offer optional in-app upgrades—always disclosed clearly in advance.',
   },
 ];
 
 export const MONETIZATION_MODELS = [
   {
-    model: 'Free & Air-Gapped Releases',
-    scope: 'e.g., Zema Music Player v1.1',
+    model: 'Free & Air-Gapped Pre-Launch Builds',
+    scope: 'e.g., Zema Music Player v1.1 (Ready for Store Launch)',
     disclosure:
-      'Distributed free of charge with zero advertisements, zero tracking SDKs, and zero network permission. Operates completely offline.',
+      'Current pre-release builds contain zero advertisements, zero tracking SDKs, and zero network permission—operating completely offline. Any future change for a specific store channel or update will be documented on that app’s privacy page prior to rollout.',
   },
   {
-    model: 'Launch-Prep & Standard Ad-Supported Releases',
-    scope: 'e.g., Cine Player v1.0.0 (Ads in preparation)',
+    model: 'Future Advertising-Supported Builds',
+    scope: 'Selected future updates or channel-specific builds',
     disclosure:
-      'Cine Player launches with zero ads in its current launch-prep build; future monetization is not yet finalized and will be disclosed clearly prior to release. Where any app adopts standard Google AdMob or store ads, network access and ad disclosures are itemized on that specific app’s privacy page first.',
+      'Current pre-release builds contain zero ads. Future updates or channel-specific builds (depending on the distribution store) may be supported by selected third-party advertising networks, with standard device identifier and policy disclosures updated before submission.',
   },
   {
-    model: 'Paid Official Store Releases',
+    model: 'Paid Official Store Listings',
     scope: 'Direct store purchase',
     disclosure:
       'Payments and billing receipts are processed solely by the official app store platform (Palm Store, Google Play, Samsung Galaxy Store, Amazon Appstore, or Huawei AppGallery). alloy store never sees or stores payment credentials.',
@@ -197,7 +203,7 @@ export const MONETIZATION_MODELS = [
     model: 'Optional In-App Upgrades',
     scope: 'Store-managed feature unlocks',
     disclosure:
-      'Optional one-time upgrades or entitlements are handled natively through the store billing framework with full release-note and privacy-page disclosure.',
+      'Optional one-time upgrades or entitlements are handled natively through the store billing framework with full changelog and privacy-page disclosure.',
   },
 ] as const;
 
@@ -205,28 +211,28 @@ export const STUDIO_APPS: StudioApp[] = [
   {
     slug: 'zema',
     name: 'Zema Music Player',
-    releaseStatus: 'Latest Release',
+    releaseStatus: 'Completed • Ready for Store Launch',
     isAirGapped: true,
     tagline: '100% air-gapped offline audio studio for Android phones, tablets, and foldables.',
     shortDescription:
       'Zero-internet local music player featuring Smart 2.5s Track Crossfade, Gentle Sleep Timer fade-out & End of Track, Bluetooth AVRCP & headset controls, two-tier HD artwork loading, Ethiopic/Amharic diacritic-safe typography, zero-copy video-as-audio playback, M4A/WAV/Stream-Copy converter, native batch cover art & tag editor, and a 5-band hardware equalizer.',
     longDescription:
-      'Zema Music Player is engineered from the ground up as a silent, local-first audio workstation. With zero INTERNET permission in its manifest, modern Android 10–15+ Scoped Storage compliance, and OS cloud backup explicitly disabled, Zema is structurally incapable of sending telemetry, listening habits, or file metadata off your device. Version 1.1 elevates everyday listening with Smart 2.5s Track Crossfade, a gentle 3-second Sleep Timer fade-out with End of Track support, Bluetooth AVRCP & headset automation, two-tier HD artwork decoding, and Ethiopic/Amharic diacritic-safe typography. Currently in final launch preparation for Palm Store first, followed by Google Play.',
+      'Zema Music Player is engineered from the ground up as a silent, local-first audio workstation. With zero INTERNET permission in its manifest, modern Android 10–15+ Scoped Storage compliance, and OS cloud backup explicitly disabled, Zema is structurally incapable of sending telemetry, listening habits, or file metadata off your device. Engineering for v1.1 is finalized—adding Smart 2.5s Track Crossfade, a gentle 3-second Sleep Timer fade-out with End of Track support, Bluetooth AVRCP & headset automation, two-tier HD artwork decoding, and Ethiopic/Amharic diacritic-safe typography. Builds are queued for store submission and review (Palm Store first, then Google Play) and are not yet publicly available for download.',
     category: 'Music & Audio',
     operatingSystem: 'Android 8.0 – 15+ (Phones, Tablets & Foldables)',
     latestVersion: '1.1',
     releaseDate: '2026-12-18',
-    priceModel: 'Free · Zero Ads · Offline',
+    priceModel: 'Pre-Launch · Zero Ads · Offline',
     networkPosture: '100% Air-Gapped (Zero INTERNET Permission)',
     privacySummary:
-      'Zero INTERNET permission, zero ads, zero analytics, modern Scoped Storage compliance (Android 10–15+), and automatic cloud backup disabled. All libraries, playlists, and conversions stay strictly on-device.',
+      'Zero INTERNET permission, zero ads in the current pre-release build, zero analytics, modern Scoped Storage compliance (Android 10–15+), and automatic cloud backup disabled. All libraries, playlists, and conversions stay strictly on-device.',
     reviewerSummary:
-      'App Store Reviewer Notice: Zema Music Player v1.1 declares NO network or internet permission, collects NO personal or device data, complies with Android 10–15+ Scoped Storage without legacy external storage flags, disables cloud backup/device-transfer extraction, and requests RECORD_AUDIO strictly on-demand solely to render the real-time audio spectrum visualizer from the active music session without microphone recording.',
+      'App Store Reviewer Notice: Zema Music Player v1.1 (Completed • Ready for Store Launch) declares NO network or internet permission, collects NO personal or device data, complies with Android 10–15+ Scoped Storage without legacy external storage flags, disables cloud backup/device-transfer extraction, and requests RECORD_AUDIO strictly on-demand solely to render the real-time audio spectrum visualizer from the active music session without microphone recording.',
     cloudBackupStatus: 'Disabled (OS cloud backup and device-transfer extraction explicitly turned off)',
     monetizationDisclosure:
-      'Zema Music Player v1.1 is released completely free with zero advertisements and zero in-app purchases. If any future release introduces optional store-managed upgrades, paid tiers, or standard ad-supported editions, those changes will be documented explicitly on this page and in the release notes prior to publication.',
+      'The current Zema Music Player v1.1 pre-release build contains zero advertisements and zero in-app purchases. Future updates or channel-specific builds (depending on the distribution store) may be supported by selected third-party advertising networks, paid listings, or optional in-app upgrades. Any change will be documented clearly on this page and in release notes prior to submission.',
     launchPrepNote:
-      'Final launch preparation is underway—Palm Store is our first launch platform, followed by Google Play.',
+      'Engineering is finalized and builds are queued for store submission and review—becoming available once approved on Palm Store first, then Google Play.',
     supportedAudioFormats: ['MP3', 'FLAC', 'WAV', 'OGG', 'Opus', 'M4A', 'AAC', 'ALAC', 'WebM'],
     supportedVideoFormats: ['MP4', 'MKV', 'WebM', 'MOV', '3GP', 'M4V'],
     keyMetrics: [
@@ -548,10 +554,10 @@ export const STUDIO_APPS: StudioApp[] = [
     versionHistory: [
       {
         version: '1.1',
-        releaseDate: 'December 18, 2026',
-        status: 'Latest Release',
+        releaseDate: 'December 18, 2026 · Queued for Store Review',
+        status: 'Ready for Launch',
         headline:
-          'Smart Crossfade, Gentle Sleep Fade-Out, Bluetooth AVRCP & HD Artwork (13 Improvements)',
+          'Completed Build — Smart Crossfade, Gentle Sleep Fade-Out, Bluetooth AVRCP & HD Artwork (13 Improvements)',
         compatibility: 'Android 8.0 – 15+ · Phones, Tablets & Foldables',
         highlights: [
           'Two-Tier Album Artwork Loading: Fast downsampled thumbnails (~160×160px) for fluid list scrolling paired with uncompressed full-resolution original cover art in Now Playing.',
@@ -573,9 +579,9 @@ export const STUDIO_APPS: StudioApp[] = [
       },
       {
         version: '1.0',
-        releaseDate: 'December 18, 2026',
+        releaseDate: 'December 18, 2026 · Internal Pre-Launch Baseline',
         status: 'Archived',
-        headline: 'Initial Flagship Air-Gapped Release',
+        headline: 'Initial Pre-Launch Air-Gapped Milestone',
         compatibility: 'Android 8.0+ · Phones, Tablets & Foldables',
         highlights: [
           '100% air-gapped offline architecture with zero INTERNET permission, zero ads, and cloud backup disabled.',
@@ -595,30 +601,32 @@ export const STUDIO_APPS: StudioApp[] = [
   {
     slug: 'cine-player',
     name: 'Cine Player',
-    releaseStatus: 'Coming Soon • Palm Store Launch Prep',
+    releaseStatus: 'In Active Development • Pre-Release Specs Subject to Change',
     isAirGapped: false,
+    preReleaseDisclaimer:
+      'Disclaimer: Cine Player is currently in active development and is not yet publicly available for download. Listed features, UI, and technical specifications may evolve or change prior to official release.',
     tagline:
-      'Universal video, adaptive streaming, and encrypted private vault media player—coming soon to Palm Store.',
+      'Universal video, adaptive streaming, and encrypted private vault media player—in active development.',
     shortDescription:
-      'In active launch preparation for Palm Store first (followed by Google Play). Universal local video & audio playback, encrypted HTTPS/HLS/DASH/RTSP streaming, dedicated audio mode with zero-permission live 24-bar spectrum, PIN/biometric Private Vault, resizable floating PiP window, precision gesture controls with hold-for-2× speed, multi-band EQ, subtitles, A–B loop, and adaptive foldable/desktop workspace.',
+      'Currently in active development and not yet available for download. Planned for Palm Store first, followed by Google Play. Universal local video & audio playback, encrypted HTTPS/HLS/DASH/RTSP streaming, dedicated audio mode with zero-permission live 24-bar spectrum, PIN/biometric Private Vault, resizable floating PiP window, precision gesture controls with hold-for-2× speed, multi-band EQ, subtitles, A–B loop, and adaptive foldable/desktop workspace.',
     longDescription:
-      'Cine Player brings a unified cinema, streaming, and listening environment to Android phones, tablets, foldables, and desktop windows—built on alloy store’s zero-server privacy model. Play local MP4, MKV, WebM, MOV, AVI, FLAC, Opus, and MP3 files, stream encrypted HTTPS, HLS (.m3u8), DASH (.mpd), and RTSP sources you enter yourself, lock sensitive media inside an isolated app-private vault protected by salted PBKDF2 PIN hashing and biometrics, or detach a resizable floating Picture-in-Picture window while multitasking. Unlike Zema Music Player (which is 100% air-gapped with zero network permission), Cine Player requests INTERNET strictly for user-initiated media streams—with zero developer servers and zero ads in the current launch-prep build.',
+      'Cine Player brings a unified cinema, streaming, and listening environment to Android phones, tablets, foldables, and desktop windows—built on alloy store’s zero-server privacy model. Planned capabilities include local MP4, MKV, WebM, MOV, AVI, FLAC, Opus, and MP3 playback, user-initiated encrypted HTTPS, HLS (.m3u8), DASH (.mpd), and RTSP streaming, an isolated app-private vault protected by salted PBKDF2 PIN hashing and biometrics, and a resizable floating Picture-in-Picture window while multitasking. Unlike Zema Music Player (which is 100% air-gapped with zero network permission), Cine Player requests INTERNET strictly for user-initiated media streams—with zero developer servers and zero ads in the current pre-release build.',
     category: 'Video Players & Editors',
     operatingSystem: 'Android 7.0+ (Phones, Tablets, Foldables & Desktop Windows)',
     latestVersion: '1.0.0',
     releaseDate: '2026-12-22',
-    priceModel: 'Launch Prep · Zero Ads in Current Build',
+    priceModel: 'Pre-Release · Zero Ads in Current Build',
     networkPosture: 'Encrypted HTTPS Streaming Only (User-Initiated Streams)',
     privacySummary:
-      'Zero developer servers, zero ads in the current launch-prep build (future monetization not yet finalized), local-first app-private internal storage, and INTERNET requested strictly for user-initiated HTTPS/HLS/DASH/RTSP streams. RECORD_AUDIO is NOT requested.',
+      'Zero developer servers, zero ads in the current pre-release build (future updates or channel-specific builds may support selected third-party ad networks, paid listings, or optional upgrades), local-first app-private internal storage, and INTERNET requested strictly for user-initiated HTTPS/HLS/DASH/RTSP streams. RECORD_AUDIO is NOT requested.',
     reviewerSummary:
-      'App Store Reviewer Notice: Cine Player v1.0.0 (Launch Prep) operates with ZERO developer servers and collects NO personal user data. INTERNET and ACCESS_NETWORK_STATE are requested strictly to load user-initiated encrypted HTTPS, HLS, DASH, SmoothStreaming, or RTSP media streams (unencrypted HTTP is disabled by default). RECORD_AUDIO is NOT requested—the live 24-bar audio spectrum reads internal playback audio directly without microphone access. Sensitive vault items, history, and settings are kept in isolated app-private internal storage and excluded from OS cloud backups and device-transfer extraction. Zero ads are active in this launch-prep build; future monetization is not yet finalized.',
+      'App Store Reviewer Notice: Cine Player v1.0.0 (In Active Development — Pre-Release) operates with ZERO developer servers and collects NO personal user data. INTERNET and ACCESS_NETWORK_STATE are requested strictly to load user-initiated encrypted HTTPS, HLS, DASH, SmoothStreaming, or RTSP media streams (unencrypted HTTP is disabled by default). RECORD_AUDIO is NOT requested—the live 24-bar audio spectrum reads internal playback audio directly without microphone access. Sensitive vault items, history, and settings are kept in isolated app-private internal storage and excluded from OS cloud backups and device-transfer extraction. Zero ads are active in this pre-release build; future updates or channel-specific builds may integrate selected third-party advertising networks.',
     cloudBackupStatus:
       'Excluded (Vault media, playlists, history, and settings excluded from OS cloud backup & device transfer)',
     monetizationDisclosure:
-      'Cine Player v1.0.0 currently ships with zero ads in its launch-prep build. Future monetization (such as optional ads or store-managed upgrades) is not yet finalized and is currently in preparation—any changes will be transparently disclosed on this page and in release notes before rollout.',
+      'The current Cine Player v1.0.0 pre-release build contains zero ads. Future updates or channel-specific builds (depending on the distribution store) may be supported by selected third-party advertising networks, paid listings, or optional in-app upgrades. Any change will be disclosed transparently on this page and in release notes before submission.',
     launchPrepNote:
-      'In active launch preparation: Coming Soon to Palm Store first, followed by Google Play.',
+      'In active development—not yet submitted or available for download. Planned rollout starts with Palm Store, followed by Google Play.',
     supportedAudioFormats: ['FLAC', 'Opus', 'MP3', 'M4A', 'WAV', 'OGG', 'AAC', 'ALAC', 'WMA', 'AMR'],
     supportedVideoFormats: ['MP4', 'MKV', 'WebM', 'MOV', 'AVI', 'TS', '3GP', 'M4V'],
     supportedStreamProtocols: ['HTTPS (Encrypted by Default)', 'HLS (.m3u8)', 'DASH (.mpd)', 'SmoothStreaming', 'RTSP'],
@@ -937,9 +945,9 @@ export const STUDIO_APPS: StudioApp[] = [
     versionHistory: [
       {
         version: '1.0.0',
-        releaseDate: 'Coming Soon · Launch Prep',
-        status: 'Coming Soon',
-        headline: 'Initial Launch-Prep Release — Palm Store First, Then Google Play',
+        releaseDate: 'In Active Development · Pre-Release',
+        status: 'In Active Development',
+        headline: 'Pre-Release Target — Specs Subject to Change (Palm Store First, Then Google Play)',
         compatibility: 'Android 7.0+ · Phones, Tablets, Foldables & Desktop Windows',
         highlights: [
           'Universal Video & Adaptive Streaming: Smooth local playback (MP4, MKV, WebM, MOV, AVI, TS, 3GP, M4V) plus user-initiated encrypted HTTPS, HLS (.m3u8), DASH (.mpd), SmoothStreaming, and RTSP streams.',
@@ -951,7 +959,7 @@ export const STUDIO_APPS: StudioApp[] = [
           'Adaptive Foldable/Desktop Workspace & M3U8 Playlists: Book & Tabletop hinge postures, wide split desktop layouts, and M3U/M3U8 playlist import/export.',
         ],
         privacyChanges:
-          'Initial privacy baseline: zero developer servers, zero ads in current launch-prep build (future monetization not yet finalized), INTERNET strictly for user-initiated encrypted streams, RECORD_AUDIO not requested, and cloud backup/transfer excluded.',
+          'Initial pre-release baseline: zero developer servers, zero ads in current pre-release build (future updates or channel-specific builds may support selected third-party ad networks, paid listings, or optional upgrades), INTERNET strictly for user-initiated encrypted streams, RECORD_AUDIO not requested, and cloud backup/transfer excluded.',
       },
     ],
     launchArticleSlug: 'cine-player-v1-0-0-coming-soon',
@@ -962,47 +970,47 @@ export const NEWS_ARTICLES: NewsArticle[] = [
   {
     slug: 'cine-player-v1-0-0-coming-soon',
     title:
-      'Coming Soon: Cine Player v1.0.0 — Universal Video, Streaming & Private Vault on Palm Store',
+      'In Active Development: Cine Player v1.0.0 — Pre-Release Preview (Specs Subject to Change)',
     subtitle:
-      'An @alloy release in final launch preparation for Palm Store first, followed by Google Play—combining adaptive HTTPS streaming, zero-permission live audio visuals, and a PBKDF2-protected Private Vault.',
+      'An upcoming @alloy app currently in active development—planned for Palm Store first, followed by Google Play. Listed features, UI, and technical specifications may evolve or change prior to official release.',
     category: 'Releases',
     publishedAt: '2026-12-22',
     publishedLabel: 'December 22, 2026',
     readTime: '4 min read',
     relatedAppSlug: 'cine-player',
     summary:
-      'Cine Player v1.0.0 enters final launch preparation as an upcoming @alloy release on alloy store—launching first on Palm Store, followed by Google Play—with zero developer servers, stream-only encrypted HTTPS access, and a dedicated Private Vault.',
+      'Cine Player v1.0.0 is currently in active development and not yet publicly available for download. Planned for Palm Store first and Google Play next, all listed features, UI, and technical specs remain subject to change before release.',
     keyTakeaways: [
-      'Launch Roadmap: Launching first on Palm Store, followed by Google Play—no external store links are live yet.',
-      'Universal Playback & Streaming: Local MP4/MKV/WebM/AVI/FLAC/Opus/MP3 files plus user-initiated encrypted HTTPS, HLS, DASH, and RTSP streams.',
-      'Private Vault & Zero-Permission Spectrum: PBKDF2 PIN + biometrics with screenshot blocking, plus live 24-bar audio visualization without RECORD_AUDIO.',
-      'Transparent Privacy: Zero developer servers, zero ads in the current launch-prep build (future monetization not yet finalized), and OS backups excluded.',
+      'Pre-Release Disclaimer: Cine Player is in active development—listed features, UI, and technical specifications may evolve or change prior to official release.',
+      'Not Yet Downloadable: No @alloy apps are publicly published yet; live store links will be announced on @alloy_v1 once approved.',
+      'Planned Playback & Vault: Local MP4/MKV/WebM/AVI/FLAC/Opus/MP3 files, user-initiated encrypted HTTPS/HLS/DASH/RTSP streams, PBKDF2 Private Vault, and live 24-bar visualizer without RECORD_AUDIO.',
+      'Neutral Monetization Disclosure: Current pre-release build contains zero ads; future updates or channel-specific builds may support selected third-party ad networks, paid listings, or optional upgrades.',
     ],
     sections: [
       {
-        heading: 'Palm Store First, Followed by Google Play',
+        heading: 'Active Development Status & Pre-Release Disclaimer',
         paragraphs: [
-          'As alloy store moves into final launch preparation across our catalog, Cine Player v1.0.0 is our upcoming universal video and streaming companion designed for Android 7.0+ phones, tablets, foldables, and desktop windows. Our initial launch platform will be Palm Store, followed by Google Play and additional official stores.',
-          'We never publish placeholder or unverified store links. Track official launch dates and verified store URLs solely through this website and our official Telegram channel (@alloy_v1).',
+          'Cine Player v1.0.0 is currently in active development and is not yet publicly published or available for download. Listed features, UI, and technical specifications described on alloy store represent current pre-release engineering targets and may evolve or change prior to official release.',
+          'Once engineering completes and review finishes, our planned rollout begins with Palm Store, followed by Google Play and additional official stores. Live verified store links will be announced immediately upon approval exclusively on this website and our official Telegram channel (@alloy_v1).',
         ],
       },
       {
-        heading: 'Universal Playback, Floating PiP & Precision Gestures',
+        heading: 'Planned Playback, Floating PiP & Precision Gestures',
         paragraphs: [
-          'Cine Player unites local video and audio libraries with adaptive user-initiated streaming (HLS .m3u8, DASH .mpd, SmoothStreaming, and RTSP). Encrypted HTTPS is enforced by default, with unencrypted HTTP disabled.',
-          'Everyday playback is built for speed: switch into Dedicated Audio Mode with a live 24-bar spectrum, pop out a resizable Small/Medium/Large 16:9 Floating PiP window on demand, use edge brightness and volume drags or press-and-hold 2× speed, shape sound with the multi-band equalizer, load SRT/VTT/ASS/SSA subtitles, loop A–B sections, and import or export M3U/M3U8 playlists.',
+          'Cine Player is designed to unite local video and audio libraries with adaptive user-initiated streaming (HLS .m3u8, DASH .mpd, SmoothStreaming, and RTSP). Encrypted HTTPS is enforced by default, with unencrypted HTTP disabled.',
+          'Target everyday controls include Dedicated Audio Mode with a live 24-bar spectrum, a resizable Small/Medium/Large 16:9 Floating PiP window requested on demand, edge brightness and volume drags, press-and-hold 2× speed, a multi-band equalizer, SRT/VTT/ASS/SSA subtitles, A–B section looping, and M3U/M3U8 playlist import/export.',
         ],
       },
       {
         heading: 'How Cine Player’s Privacy Differs from Zema Music Player',
         paragraphs: [
-          'Zema Music Player remains 100% air-gapped with zero INTERNET permission for strictly offline music listening. Because Cine Player lets users open live HTTPS/HLS/DASH/RTSP streams, it requests INTERNET and ACCESS_NETWORK_STATE strictly for those user-initiated connections—with zero developer servers and zero behavioral tracking.',
+          'Zema Music Player v1.1 (completed and ready for store submission) remains 100% air-gapped with zero INTERNET permission for strictly offline music listening. Because Cine Player is built to play live HTTPS/HLS/DASH/RTSP streams, it requests INTERNET and ACCESS_NETWORK_STATE strictly for those user-initiated connections—with zero developer servers.',
         ],
         bullets: [
           'Private Vault uses isolated app-private internal storage hidden from galleries, salted PBKDF2 PIN hashing (100,000 iterations), brute-force lockout protection, optional biometric unlock, auto-lock, and screenshot/recording blocking.',
           'RECORD_AUDIO is NOT requested—the live 24-bar audio visualizer reads internal playback audio directly without touching your microphone.',
           'Sensitive vault files, settings, playback history, and playlists are excluded from OS cloud backups and device-transfer extraction.',
-          'Monetization disclosure: zero ads are active in the current launch-prep build; future monetization is not yet finalized and will be disclosed clearly prior to rollout.',
+          'Monetization disclosure: current pre-release builds contain zero ads, while future updates or channel-specific builds (depending on the distribution store) may be supported by selected third-party advertising networks, paid listings, or optional in-app upgrades.',
         ],
       },
     ],
@@ -1066,14 +1074,14 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     slug: 'zema-music-player-launch',
     title: 'Introducing Zema Music Player v1.0: Air-Gapped Audio Engineering for Android',
     subtitle:
-      'Our flagship release brings zero-internet privacy, zero-copy video-as-audio playback, native batch tag editing, and an adaptive foldable workspace to local audio libraries.',
+      'Our initial pre-launch baseline brings zero-internet privacy, zero-copy video-as-audio playback, native batch tag editing, and an adaptive foldable workspace to local audio libraries.',
     category: 'Releases',
     publishedAt: '2026-12-18',
     publishedLabel: 'December 18, 2026',
     readTime: '4 min read',
     relatedAppSlug: 'zema',
     summary:
-      'Zema Music Player v1.0 launches as an @alloy flagship release on alloy store—built without an INTERNET permission, free of ads and trackers, and engineered for audiophiles who own their music and video files.',
+      'Zema Music Player v1.0 established the internal pre-launch baseline for @alloy’s air-gapped audio player on alloy store—built without an INTERNET permission and queued for future official store submission starting with Palm Store.',
     keyTakeaways: [
       'Zero INTERNET permission and OS cloud backup disabled by design.',
       'Free zero-copy Video-as-Audio playback plus M4A, Lossless WAV, and Stream Copy extraction.',
@@ -1112,16 +1120,16 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     slug: 'alloy-zero-server-privacy-charter',
     title: 'The alloy store Privacy Charter: Zero Developer Servers & Official Channel Verification',
     subtitle:
-      'Our permanent commitment to first-party publishing, transparent monetization boundaries, and verified distribution for every @alloy release.',
+      'Our permanent commitment to first-party publishing, transparent monetization boundaries, and verified pre-launch communication for every @alloy app.',
     category: 'Policy & Security',
     publishedAt: '2026-12-17',
     publishedLabel: 'December 17, 2026',
     readTime: '3 min read',
     summary:
-      'Establishing the universal governance rules that apply across every @alloy application published on alloy store—from zero-server storage to verifying authentic builds via @alloy_v1.',
+      'Establishing the universal governance rules that apply across every @alloy application prepared on alloy store—from zero-server storage to announcing verified live store links via @alloy_v1 once approved.',
     keyTakeaways: [
       'alloy store owns zero backend user-data servers and never sells or white-labels software.',
-      'Every app maintains its own dedicated reviewer-ready /privacy compliance route.',
+      'No @alloy apps are publicly published yet; live store links will appear only after approval.',
       'Official announcements and verified store links are published solely on this site and https://t.me/alloy_v1.',
     ],
     sections: [

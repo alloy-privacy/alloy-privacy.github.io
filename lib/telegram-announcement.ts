@@ -205,7 +205,7 @@ export function extractLatestReleaseData(options?: {
 
   const latestVersionEntry =
     isAppAnnouncement && relatedApp
-      ? (relatedApp.versionHistory.find((entry) => entry.status === 'Latest Release') ??
+      ? (relatedApp.versionHistory.find((entry) => entry.status === 'Ready for Launch') ??
         relatedApp.versionHistory[0])
       : undefined;
 

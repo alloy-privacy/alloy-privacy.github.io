@@ -56,7 +56,7 @@ export default function SiteFooter() {
                 </li>
                 <li>
                   <Link href="/apps/cine-player" className="transition-colors hover:text-[#F3F3F5]">
-                    Cine Player (Coming Soon)
+                    Cine Player (In Development)
                   </Link>
                 </li>
                 <li>
@@ -64,7 +64,7 @@ export default function SiteFooter() {
                     href="/news/cine-player-v1-0-0-coming-soon"
                     className="transition-colors hover:text-[#F3F3F5]"
                   >
-                    Cine Player Teaser
+                    Cine Player Preview
                   </Link>
                 </li>
                 <li>
@@ -72,7 +72,7 @@ export default function SiteFooter() {
                     href="/news/zema-music-player-v1-1-update"
                     className="transition-colors hover:text-[#F3F3F5]"
                   >
-                    Zema v1.1 Release
+                    Zema v1.1 Pre-Launch
                   </Link>
                 </li>
               </ul>

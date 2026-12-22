@@ -29,13 +29,13 @@ import {
 } from '@/lib/studio-data';
 
 export const metadata: Metadata = {
-  title: 'alloy store — Privacy-First Software Studio & Official Storefront',
+  title: 'alloy store — Privacy-First Software Studio & Pre-Launch Hub',
   description:
-    'Official alloy store storefront, newsroom, and compliance hub. Explore Zema Music Player (v1.1, 100% air-gapped) and upcoming Cine Player (v1.0.0, Coming Soon to Palm Store). Launching first on Palm Store, followed by Google Play.',
+    'Official alloy store pre-launch hub, newsroom, and compliance portal. No @alloy apps are publicly published yet. Preview Zema Music Player (v1.1, Completed • Ready for Store Launch) and Cine Player (v1.0.0, In Active Development). Planned rollout: Palm Store first, then Google Play.',
   openGraph: {
-    title: 'alloy store — Privacy-First Software Studio & Official Storefront',
+    title: 'alloy store — Privacy-First Software Studio & Pre-Launch Hub',
     description:
-      'Independent, local-first software published exclusively on alloy store. Launching first on Palm Store, followed by Google Play. Explore Zema Music Player v1.1 and upcoming Cine Player v1.0.0 by @alloy.',
+      'Independent, local-first software queued for official store submission starting with Palm Store, followed by Google Play. Preview Zema Music Player v1.1 and Cine Player v1.0.0 by @alloy.',
     type: 'website',
   },
 };
@@ -65,10 +65,10 @@ function HighlightIcon({ iconKey }: { iconKey: CatalogHighlightIconKey }) {
 export default function HomePage() {
   const organizationJsonLd = buildOrganizationJsonLd();
   const flagshipApp = STUDIO_APPS[0];
-  const comingSoonCount = STUDIO_APPS.filter((app) =>
-    app.releaseStatus.startsWith('Coming Soon')
+  const inDevelopmentCount = STUDIO_APPS.filter((app) =>
+    app.releaseStatus.startsWith('In Active Development')
   ).length;
-  const releasedCount = STUDIO_APPS.length - comingSoonCount;
+  const readyCount = STUDIO_APPS.length - inDevelopmentCount;
 
   return (
     <>
@@ -110,7 +110,7 @@ export default function HomePage() {
                   className="inline-flex items-center gap-2 rounded-lg border border-white/[0.12] bg-[#1E1E21] px-4 py-3 text-sm font-medium text-[#F3F3F5] transition-colors hover:border-white/25 hover:bg-[#252529]"
                 >
                   <Clock className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
-                  <span>Cine Player (Coming Soon)</span>
+                  <span>Cine Player (In Development)</span>
                 </Link>
 
                 <Link
@@ -134,13 +134,15 @@ export default function HomePage() {
                   <ArrowUpRight className="h-3.5 w-3.5 text-[#A8A8B2]" aria-hidden="true" />
                 </a>
                 <span className="font-mono text-[#F59E0B]">
-                  Launch Prep: Palm Store First · Then Google Play
+                  Pre-Launch: No Apps Publicly Published Yet
                 </span>
-                <span className="font-mono text-[#8E8E98]">100% On-Device Data Ownership</span>
+                <span className="font-mono text-[#8E8E98]">
+                  Palm Store First · Then Google Play
+                </span>
               </div>
             </div>
 
-            {/* Docked Flagship Release Telemetry-Free Architectural Card */}
+            {/* Docked Pre-Launch Build Architectural Card */}
             <div className="lg:col-span-5">
               <div className="rounded-2xl border border-white/[0.1] bg-[#1E1E21] p-6 sm:p-7">
                 <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
@@ -149,9 +151,8 @@ export default function HomePage() {
                       <Disc3 className="h-5 w-5 text-[#F3F3F5]" aria-hidden="true" />
                     </div>
                     <div>
-                      <p className="font-mono text-xs text-[#4C8BF5]">
-                        Flagship Release · v{flagshipApp.latestVersion} · By{' '}
-                        {STUDIO_IDENTITY.signature}
+                      <p className="font-mono text-xs text-[#34A853]">
+                        {flagshipApp.releaseStatus} · v{flagshipApp.latestVersion}
                       </p>
                       <h2 className="text-lg font-semibold tracking-tight text-[#F3F3F5]">
                         {flagshipApp.name}
@@ -165,7 +166,8 @@ export default function HomePage() {
                 </div>
 
                 <p className="mt-4 text-sm leading-relaxed text-[#A8A8B2]">
-                  {flagshipApp.tagline}
+                  {flagshipApp.tagline} Engineering is finalized and queued for Palm Store review
+                  first, followed by Google Play.
                 </p>
 
                 <dl className="mt-5 grid grid-cols-2 gap-3 border-y border-white/[0.08] py-4">
@@ -186,7 +188,7 @@ export default function HomePage() {
                     href={`/apps/${flagshipApp.slug}`}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F3F3F5] transition-colors hover:text-[#4C8BF5]"
                   >
-                    <span>Open App Storefront</span>
+                    <span>View App Overview &amp; Specs</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
 
@@ -203,34 +205,35 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Featured Apps Storefront Grid */}
+      {/* Featured Apps Pre-Launch Catalog */}
       <section aria-labelledby="storefront-apps-heading" className="py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="font-mono text-xs uppercase tracking-wider text-[#A8A8B2]">
-                Official App Catalog
+                Pre-Launch App Catalog
               </p>
               <h2
                 id="storefront-apps-heading"
                 className="mt-2 text-2xl font-semibold tracking-tight text-[#F3F3F5] sm:text-3xl"
               >
-                First-party releases on {STUDIO_IDENTITY.brand}
+                Upcoming first-party apps on {STUDIO_IDENTITY.brand}
               </h2>
             </div>
             <p className="font-mono text-xs text-[#8E8E98]">
-              {releasedCount} Flagship Build · {comingSoonCount} Coming Soon · Palm Store First
+              {readyCount} Ready for Store Launch · {inDevelopmentCount} In Active Development · Not
+              Yet Downloadable
             </p>
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-6">
             {STUDIO_APPS.map((app) => {
-              const isComingSoon = app.releaseStatus.startsWith('Coming Soon');
+              const isInDevelopment = app.releaseStatus.startsWith('In Active Development');
               return (
                 <article
                   key={app.slug}
                   className={`rounded-2xl border p-6 sm:p-8 ${
-                    isComingSoon
+                    isInDevelopment
                       ? 'border-[#F59E0B]/25 bg-[#1B1B1F]'
                       : 'border-white/[0.08] bg-[#1E1E21]'
                   }`}
@@ -238,14 +241,12 @@ export default function HomePage() {
                   <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
                     <div className="lg:col-span-7">
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-[#A8A8B2]">
-                        <span className={isComingSoon ? 'text-[#F59E0B]' : 'text-[#34A853]'}>
-                          {isComingSoon
-                            ? `${app.releaseStatus} · v${app.latestVersion}`
-                            : `${app.releaseStatus} · v${app.latestVersion}`}
+                        <span className={isInDevelopment ? 'text-[#F59E0B]' : 'text-[#34A853]'}>
+                          {app.releaseStatus} · v{app.latestVersion}
                         </span>
                         <span aria-hidden="true">·</span>
                         <span className="text-[#4C8BF5]">
-                          An {STUDIO_IDENTITY.signature} release on {STUDIO_IDENTITY.brand}
+                          By {STUDIO_IDENTITY.signature} on {STUDIO_IDENTITY.brand}
                         </span>
                         <span aria-hidden="true">·</span>
                         <span>{app.category}</span>
@@ -266,8 +267,14 @@ export default function HomePage() {
                         {app.shortDescription}
                       </p>
 
+                      {app.preReleaseDisclaimer && (
+                        <p className="mt-4 rounded-lg border border-[#F59E0B]/25 bg-[#F59E0B]/[0.06] px-3.5 py-2.5 text-xs leading-relaxed text-[#FDE68A]">
+                          {app.preReleaseDisclaimer}
+                        </p>
+                      )}
+
                       <p className="mt-3 font-mono text-xs text-[#8E8E98]">
-                        {isComingSoon ? 'In Active Development · ' : 'Distribution Status · '}
+                        {isInDevelopment ? 'Status · ' : 'Submission Status · '}
                         {app.launchPrepNote}
                       </p>
 
@@ -277,7 +284,9 @@ export default function HomePage() {
                           className="inline-flex items-center gap-2 rounded-lg bg-[#F3F3F5] px-4 py-2.5 text-xs font-semibold text-[#111113] transition-colors hover:bg-white"
                         >
                           <span>
-                            {isComingSoon ? 'View Coming Soon Specs' : 'View App Storefront'}
+                            {isInDevelopment
+                              ? 'View Pre-Launch Details'
+                              : 'View App Overview & Specs'}
                           </span>
                           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                         </Link>
@@ -375,21 +384,22 @@ export default function HomePage() {
                 id="verification-heading"
                 className="mt-3 text-2xl font-semibold tracking-tight text-[#F3F3F5]"
               >
-                Final launch preparation: Palm Store first, then Google Play
+                Pre-launch notice: No apps publicly released yet
               </h2>
 
               <p className="mt-3 text-sm leading-relaxed text-[#A8A8B2]">
-                {STUDIO_IDENTITY.brand} apps are currently in final launch preparation—launching
-                first on <strong className="font-semibold text-[#F3F3F5]">Palm Store</strong>,
-                followed by <strong className="font-semibold text-[#F3F3F5]">Google Play</strong>{' '}
-                and other official platforms. No external store listings are live yet; verified
-                store links will be published here only after review and launch complete.
+                No {STUDIO_IDENTITY.signature} applications are publicly published or available for
+                download yet. Initial submissions are queued for{' '}
+                <strong className="font-semibold text-[#F3F3F5]">Palm Store</strong> first, followed
+                by <strong className="font-semibold text-[#F3F3F5]">Google Play</strong> and other
+                official platforms. Verified store links will be published here only after review
+                and approval complete.
               </p>
 
               <p className="mt-3 text-sm leading-relaxed text-[#A8A8B2]">
                 To protect your device against tampered repackages, never install unofficial mirror
-                builds. Our sole official Telegram channel for announcements, launch dates, and
-                verified links is{' '}
+                builds. Our sole official Telegram channel where live store links will be announced
+                immediately upon approval is{' '}
                 <a
                   href={STUDIO_IDENTITY.telegramUrl}
                   target="_blank"

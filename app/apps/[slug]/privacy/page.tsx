@@ -14,7 +14,12 @@ import {
   WifiOff,
 } from 'lucide-react';
 import ProtectedSupportContact from '@/components/ProtectedSupportContact';
-import { getAppBySlug, STUDIO_APPS, STUDIO_IDENTITY } from '@/lib/studio-data';
+import {
+  FUTURE_ADVERTISING_CLAUSE,
+  getAppBySlug,
+  STUDIO_APPS,
+  STUDIO_IDENTITY,
+} from '@/lib/studio-data';
 
 interface AppPrivacyPageProps {
   params: Promise<{ slug: string }>;
@@ -53,7 +58,7 @@ export default async function AppPrivacyPage({ params }: AppPrivacyPageProps) {
     notFound();
   }
 
-  const isComingSoon = app.releaseStatus.startsWith('Coming Soon');
+  const isInDevelopment = app.releaseStatus.startsWith('In Active Development');
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
@@ -63,7 +68,7 @@ export default async function AppPrivacyPage({ params }: AppPrivacyPageProps) {
           className="inline-flex items-center gap-2 text-xs font-medium text-[#A8A8B2] transition-colors hover:text-[#F3F3F5]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Back to {app.name} Storefront</span>
+          <span>Back to {app.name} Overview &amp; Specs</span>
         </Link>
 
         <Link
@@ -89,7 +94,8 @@ export default async function AppPrivacyPage({ params }: AppPrivacyPageProps) {
 
         <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-[#8E8E98]">
           <span>
-            Version Covered: v{app.latestVersion} ({isComingSoon ? 'Launch Prep' : 'Latest Release'})
+            Version Covered: v{app.latestVersion} (
+            {isInDevelopment ? 'In Active Development' : 'Ready for Store Launch'})
           </span>
           <span aria-hidden="true">·</span>
           <span>Effective Date: {app.releaseDate}</span>
@@ -149,9 +155,7 @@ export default async function AppPrivacyPage({ params }: AppPrivacyPageProps) {
                 <div className="border-b border-white/[0.06] pb-3">
                   <dt className="font-mono text-[#8E8E98]">Advertising &amp; Analytics</dt>
                   <dd className="mt-1 font-medium text-[#F3F3F5]">
-                    {app.isAirGapped
-                      ? 'Zero Ads · Zero Trackers'
-                      : 'Zero Ads Currently · Future Plan In Prep'}
+                    Zero Ads in Pre-Release · Future Channel Builds May Support Ads
                   </dd>
                 </div>
                 <div>
@@ -374,10 +378,13 @@ export default async function AppPrivacyPage({ params }: AppPrivacyPageProps) {
               id="future-monetization"
               className="text-xl font-semibold tracking-tight text-[#F3F3F5] sm:text-2xl"
             >
-              4. Monetization Transparency &amp; Policy Updates
+              4. Monetization Transparency &amp; Future Advertising Disclosure
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#A8A8B2]">
               {app.monetizationDisclosure}
+            </p>
+            <p className="mt-4 rounded-xl border border-white/[0.08] bg-[#1E1E21] p-4 text-sm leading-relaxed text-[#D4D4DC]">
+              {FUTURE_ADVERTISING_CLAUSE}
             </p>
           </section>
 

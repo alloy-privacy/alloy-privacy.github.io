@@ -13,6 +13,7 @@ import {
 } from './seo.ts';
 import {
   filterNewsByCategory,
+  FUTURE_ADVERTISING_CLAUSE,
   getAppBySlug,
   getNewsBySlug,
   MONETIZATION_MODELS,
@@ -39,12 +40,12 @@ test('Zema Music Player catalog promotes v1.1 while preserving v1.0 history, air
   const zema = getAppBySlug('zema');
   assert.ok(zema, 'Zema app must exist in catalog');
   assert.equal(zema.latestVersion, '1.1');
-  assert.equal(zema.releaseStatus, 'Latest Release');
+  assert.equal(zema.releaseStatus, 'Completed • Ready for Store Launch');
   assert.equal(zema.isAirGapped, true);
   assert.equal(zema.launchArticleSlug, 'zema-music-player-v1-1-update');
   assert.ok(zema.versionHistory.length >= 2, 'Past releases must be preserved non-destructively');
   assert.equal(zema.versionHistory[0]?.version, '1.1');
-  assert.equal(zema.versionHistory[0]?.status, 'Latest Release');
+  assert.equal(zema.versionHistory[0]?.status, 'Ready for Launch');
   assert.equal(zema.versionHistory[0]?.highlights.length, 13);
   assert.equal(zema.versionHistory[1]?.version, '1.0');
   assert.equal(zema.versionHistory[1]?.status, 'Archived');
@@ -74,11 +75,13 @@ test('Cine Player v1.0.0 is registered as Coming Soon on Palm Store with accurat
   const cine = getAppBySlug('cine-player');
   assert.ok(cine, 'Cine Player must exist in catalog');
   assert.equal(cine.latestVersion, '1.0.0');
-  assert.equal(cine.releaseStatus, 'Coming Soon • Palm Store Launch Prep');
+  assert.equal(cine.releaseStatus, 'In Active Development • Pre-Release Specs Subject to Change');
   assert.equal(cine.isAirGapped, false);
+  assert.ok(cine.preReleaseDisclaimer && /active development/i.test(cine.preReleaseDisclaimer));
+  assert.match(cine.preReleaseDisclaimer, /may evolve or change/i);
   assert.equal(cine.launchArticleSlug, 'cine-player-v1-0-0-coming-soon');
   assert.equal(cine.features.length, 7);
-  assert.equal(cine.versionHistory[0]?.status, 'Coming Soon');
+  assert.equal(cine.versionHistory[0]?.status, 'In Active Development');
 
   const internetPerm = cine.permissions.find((p) => p.permission.includes('INTERNET'));
   assert.ok(internetPerm, 'INTERNET stream disclosure must be present');
@@ -94,7 +97,7 @@ test('Cine Player v1.0.0 is registered as Coming Soon on Palm Store with accurat
   assert.equal(overlayPerm.requirement, 'Optional (On-Demand)');
 
   assert.match(cine.monetizationDisclosure, /zero ads/i);
-  assert.match(cine.monetizationDisclosure, /not yet finalized/i);
+  assert.match(cine.monetizationDisclosure, /third-party advertising networks/i);
 
   // Palm Store launches first, followed by Google Play; only Telegram is live
   const liveUrls = cine.storeDistribution
@@ -265,7 +268,13 @@ test('zero internal leakage across all public studio data exports (Zema & Cine P
     'Prod. by AI',
     'updateCycleCounter',
     'Documents/alloy/Cine Player',
+    // Vendor-neutral advertising policy enforcement
+    'AdMob',
+    'Google AdMob',
   ];
+
+  assert.match(FUTURE_ADVERTISING_CLAUSE, /Android Advertising ID/);
+  assert.match(FUTURE_ADVERTISING_CLAUSE, /100% on-device with zero developer servers/);
 
   for (const pattern of forbiddenInternalPatterns) {
     assert.equal(

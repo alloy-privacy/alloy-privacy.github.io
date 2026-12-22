@@ -25,9 +25,9 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
-const SITE_TITLE = 'alloy store — Privacy-First Software Studio & Official Storefront';
+const SITE_TITLE = 'alloy store — Privacy-First Software Studio & Pre-Launch Hub';
 const SITE_DESCRIPTION =
-  'Official alloy store platform and digital storefront. Zero developer servers, local-first software by @alloy, transparent permissions, and verified first-party releases including Zema Music Player.';
+  'Official alloy store pre-launch hub, newsroom, and compliance portal. Zero developer servers, local-first software by @alloy, transparent permissions, and upcoming first-party apps including Zema Music Player and Cine Player.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(getCanonicalBaseUrl()),
