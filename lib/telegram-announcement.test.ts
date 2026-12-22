@@ -10,10 +10,6 @@ import {
 
 const ALL_RESERVED_CHARS = ['\\', '_', '*', '[', ']', '(', ')', '~', '`', '>', '#', '+', '-', '=', '|', '{', '}', '.', '!'];
 
-/**
- * Verifies every reserved character outside intentional MarkdownV2 spans
- * (*bold*, _italic_, leading > blockquote, [label](url)) is properly escaped.
- */
 function assertNoUnescapedReservedChars(segment: string, context: string): void {
   for (let i = 0; i < segment.length; i += 1) {
     const ch = segment[i];
@@ -41,7 +37,7 @@ test('escapeMarkdownV2 escapes every Telegram reserved character including backs
 });
 
 test('escapeMarkdownV2Url escapes only backslash and closing paren while preserving HTTPS URLs', () => {
-  const url = 'https://alloy-privacy.github.io/news/zema-music-player-v1-1-update';
+  const url = 'https://alloy-privacy.github.io/news/cine-player-v1-0-0-coming-soon';
   assert.equal(escapeMarkdownV2Url(url), url);
   assert.equal(
     escapeMarkdownV2Url('https://example.com/a(b)\\c'),
@@ -50,28 +46,45 @@ test('escapeMarkdownV2Url escapes only backslash and closing paren while preserv
   assert.throws(() => escapeMarkdownV2Url('http://insecure.example.com'));
 });
 
-test('extractLatestReleaseData pulls v1.1 release, article URL, summary, and 5 flagship highlights from studio-data.ts', () => {
+test('extractLatestReleaseData dynamically pulls newest Newsroom article (Cine Player v1.0.0 teaser) with non-air-gapped studio blockquote', () => {
   const data = extractLatestReleaseData();
-  assert.equal(data.appName, 'Zema Music Player');
-  assert.equal(data.version, 'v1.1');
+  assert.equal(
+    data.headline,
+    'Coming Soon: Cine Player v1.0.0 — Universal Video, Streaming & Private Vault on Palm Store'
+  );
+  assert.equal(data.category, 'Releases');
+  assert.equal(data.version, 'v1.0.0');
   assert.equal(
     data.articleUrl,
-    'https://alloy-privacy.github.io/news/zema-music-player-v1-1-update'
+    'https://alloy-privacy.github.io/news/cine-player-v1-0-0-coming-soon'
   );
   assert.equal(data.telegramHandle, '@alloy_v1');
   assert.equal(data.highlights.length, 5);
-  assert.ok(data.highlights.some((h) => /crossfade/i.test(h.title)));
-  assert.ok(data.summary.length > 20);
-  assert.ok(data.summary.endsWith('.'));
+  assert.equal(
+    data.blockquote,
+    'Zero Developer Servers • First-Party Publishing • Transparent Permissions'
+  );
+
+  const message = formatTelegramMarkdownV2(data);
+  assert.equal(message.includes('100% Air'), false);
+  assert.ok(message.includes('> 🔒 _Zero Developer Servers • First\\-Party Publishing • Transparent Permissions_'));
+  assert.ok(message.includes('https://alloy-privacy.github.io/news/cine-player-v1-0-0-coming-soon'));
+  assert.ok(message.length < 4096);
 });
 
-test('formatTelegramMarkdownV2 produces the exact requested layout with zero unescaped characters', () => {
-  const data = extractLatestReleaseData({ highlightLimit: 4 });
+test('formatTelegramMarkdownV2 formats Zema Music Player v1.1 accurately when selected by slug', () => {
+  const data = extractLatestReleaseData({
+    articleSlug: 'zema-music-player-v1-1-update',
+    highlightLimit: 4,
+  });
   const message = formatTelegramMarkdownV2(data);
   const lines = message.split('\n');
 
-  assert.match(lines[0], /^🚀 \*Zema Music Player — v1\\\.1 Released\*$/);
-  assert.equal(lines[1], '_By @alloy • alloy store_');
+  assert.equal(
+    lines[0],
+    '🚀 *Zema Music Player v1\\.1: Smart Crossfade, Gentle Sleep Fade\\-Out, Bluetooth AVRCP & HD Artwork*'
+  );
+  assert.equal(lines[1], '_By @alloy • alloy store • Version Updates_');
   assert.equal(lines[2], '');
   assertNoUnescapedReservedChars(lines[3], 'summary line');
   assert.equal(lines[4], '');
@@ -99,50 +112,82 @@ test('formatTelegramMarkdownV2 produces the exact requested layout with zero une
     parse_mode: 'MarkdownV2',
     disable_web_page_preview: false,
   });
-
-  // Confirm Telegram character limit compliance (4096 chars max)
   assert.ok(message.length < 4096);
 });
 
-test('formatTelegramMarkdownV2 works cleanly for future release data with heavy special characters', () => {
+test('dynamically announces studio Policy & Security newsroom articles without a related app', () => {
+  const policyData = extractLatestReleaseData({
+    articleSlug: 'alloy-zero-server-privacy-charter',
+  });
+  assert.equal(
+    policyData.headline,
+    'The alloy store Privacy Charter: Zero Developer Servers & Official Channel Verification'
+  );
+  assert.equal(policyData.category, 'Policy & Security');
+  assert.equal(policyData.version, undefined);
+  assert.equal(
+    policyData.articleUrl,
+    'https://alloy-privacy.github.io/news/alloy-zero-server-privacy-charter'
+  );
+
+  const message = formatTelegramMarkdownV2(policyData);
+  const lines = message.split('\n');
+  assert.equal(
+    lines[0],
+    '🚀 *The alloy store Privacy Charter: Zero Developer Servers & Official Channel Verification*'
+  );
+  assert.equal(lines[1], '_By @alloy • alloy store • Policy & Security_');
+  assert.ok(message.includes('Read Full Policy & Governance Charter'));
+  assert.ok(message.includes('https://alloy-privacy.github.io/news/alloy-zero-server-privacy-charter'));
+  assert.ok(message.includes('> 🔒 _Zero Developer Servers • First\\-Party Publishing • Transparent Permissions_'));
+  // Ensure takeaway URLs aren't broken into fake "https:" bold titles
+  assert.equal(message.includes('*https:*'), false);
+});
+
+test('dynamically announces a brand-new @alloy app launch with special characters', () => {
   const futureData = extractLatestReleaseData({
     apps: [
       {
-        slug: 'zema',
-        name: 'Zema Music Player (Pro+)',
-        tagline: '',
+        slug: 'kana-notes',
+        name: 'Kana Notes (Pro+)',
+        releaseStatus: 'Latest Release',
+        isAirGapped: true,
+        tagline: 'Local encrypted markdown notes.',
         shortDescription: '',
         longDescription: '',
-        category: 'Music & Audio',
-        operatingSystem: 'Android 8.0 - 15+',
-        latestVersion: '2.0-rc.1',
-        releaseDate: '2027-01-10',
-        priceModel: '',
-        networkPosture: '',
+        category: 'Productivity',
+        operatingSystem: 'Android 9.0+',
+        latestVersion: '1.0-beta.2',
+        releaseDate: '2027-02-01',
+        priceModel: 'Free',
+        networkPosture: '100% Air-Gapped (Zero INTERNET Permission)',
         privacySummary: '',
         reviewerSummary: '',
         cloudBackupStatus: '',
+        monetizationDisclosure: '',
+        launchPrepNote: '',
         supportedAudioFormats: [],
         supportedVideoFormats: [],
         keyMetrics: [],
+        catalogHighlights: [],
         features: [],
         gestures: [],
         permissions: [],
         securitySafeguards: [],
         storeDistribution: [],
-        launchArticleSlug: 'zema-v2-0-release',
+        launchArticleSlug: 'kana-notes-launch',
         versionHistory: [
           {
-            version: '2.0-rc.1',
-            releaseDate: 'January 10, 2027',
+            version: '1.0-beta.2',
+            releaseDate: 'February 1, 2027',
             status: 'Latest Release',
-            headline: 'Next-gen audio engine!',
-            compatibility: 'Android 8.0+',
+            headline: 'Initial release!',
+            compatibility: 'Android 9.0+',
             highlights: [
-              'ReplayGain 2.0 (LUFS): Accurate +/-0.1 dB track_leveling [beta]!',
-              '32-Bit Float Output: Zero clipping #headroom = max.',
-              'CUE+FLAC Sheets: Split lossless images ~instant~.',
-              'Backup | Restore: Encrypted local .json export!',
+              'Zero-Cloud Vault: Encrypted local notes [AES-256]!',
+              'Instant Markdown: Live preview #tags = fast.',
+              'Backup | Restore: Portable .json archive.',
+              'Ethiopic Script Ready: Crisp diacritic line-height.',
             ],
             privacyChanges: '',
           },
@@ -151,15 +196,15 @@ test('formatTelegramMarkdownV2 works cleanly for future release data with heavy 
     ],
     articles: [
       {
-        slug: 'zema-v2-0-release',
-        title: 'Zema v2.0-rc.1: ReplayGain 2.0, 32-Bit Float, CUE+FLAC & Backup',
+        slug: 'kana-notes-launch',
+        title: 'Introducing Kana Notes — Local Markdown for Android',
         subtitle: '',
-        category: 'Version Updates',
-        publishedAt: '2027-01-10',
-        publishedLabel: 'January 10, 2027',
+        category: 'Releases',
+        publishedAt: '2027-02-01',
+        publishedLabel: 'February 1, 2027',
         readTime: '3 min read',
-        relatedAppSlug: 'zema',
-        summary: 'Zema v2.0-rc.1 brings ReplayGain 2.0 (LUFS) + 32-bit float audio! More details inside.',
+        relatedAppSlug: 'kana-notes',
+        summary: 'Kana Notes v1.0-beta.2 brings offline encrypted markdown notes to alloy store!',
         keyTakeaways: [],
         sections: [],
       },
@@ -167,9 +212,11 @@ test('formatTelegramMarkdownV2 works cleanly for future release data with heavy 
   });
 
   const message = formatTelegramMarkdownV2(futureData);
-  assert.ok(message.includes('v2\\.0\\-rc\\.1'));
-  assert.ok(message.includes('https://alloy-privacy.github.io/news/zema-v2-0-release'));
-  assert.ok(message.includes('ReplayGain 2\\.0 \\(LUFS\\)'));
-  assert.ok(message.includes('\\+/\\-0\\.1 dB'));
-  assert.ok(message.includes('\\#headroom \\= max\\.'));
+  assert.ok(message.startsWith('🚀 *Introducing Kana Notes — Local Markdown for Android*\n'));
+  // Version appears in subtitle when omitted from article headline
+  assert.ok(message.includes('_By @alloy • alloy store • Releases • v1\\.0\\-beta\\.2_'));
+  assert.ok(message.includes('https://alloy-privacy.github.io/news/kana-notes-launch'));
+  assert.ok(message.includes('\\[AES\\-256\\]\\!'));
+  assert.ok(message.includes('\\#tags \\= fast\\.'));
+  assert.ok(message.includes('> 🔒 _100% Air\\-Gapped • Zero Ads • Zero Developer Servers_'));
 });

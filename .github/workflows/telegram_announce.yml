@@ -10,6 +10,11 @@ on:
         required: false
         type: boolean
         default: false
+      article_slug:
+        description: 'Optional Newsroom article slug to announce (leave blank for newest article)'
+        required: false
+        type: string
+        default: ''
       highlights:
         description: 'Number of release highlights to include (4 or 5)'
         required: false
@@ -41,21 +46,29 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Build MarkdownV2 release announcement
+      - name: Build dynamic MarkdownV2 announcement
         id: build_payload
         env:
           SITE_BASE_URL: https://alloy-privacy.github.io
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           PAYLOAD_PATH: ${{ runner.temp }}/telegram_payload.json
           HIGHLIGHT_COUNT: ${{ github.event.inputs.highlights || '5' }}
+          ARTICLE_SLUG: ${{ github.event.inputs.article_slug || '' }}
         run: |
           if [ -z "${TELEGRAM_CHAT_ID}" ]; then
             TELEGRAM_CHAT_ID="@alloy_v1"
           fi
           export TELEGRAM_CHAT_ID
-          npx --yes tsx scripts/telegram-announce.ts \
-            --output "${PAYLOAD_PATH}" \
-            --highlights "${HIGHLIGHT_COUNT}"
+          if [ -n "${ARTICLE_SLUG}" ]; then
+            npx --yes tsx scripts/telegram-announce.ts \
+              --output "${PAYLOAD_PATH}" \
+              --highlights "${HIGHLIGHT_COUNT}" \
+              --slug "${ARTICLE_SLUG}"
+          else
+            npx --yes tsx scripts/telegram-announce.ts \
+              --output "${PAYLOAD_PATH}" \
+              --highlights "${HIGHLIGHT_COUNT}"
+          fi
 
       - name: Send announcement to Telegram
         if: github.event_name != 'workflow_dispatch' || github.event.inputs.dry_run != true

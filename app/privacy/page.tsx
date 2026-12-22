@@ -210,12 +210,22 @@ export default function MasterPrivacyPage() {
               </p>
               <p>
                 <strong className="font-semibold text-[#F3F3F5]">
+                  User-Initiated Streaming Apps:
+                </strong>{' '}
+                Applications that support direct media streaming (such as Cine Player v1.0.0,
+                coming soon to Palm Store) declare network access strictly for user-initiated
+                encrypted HTTPS, HLS, DASH, or RTSP playback—with zero developer servers, zero
+                behavioral tracking, and transparent monetization disclosures on their dedicated
+                compliance page.
+              </p>
+              <p>
+                <strong className="font-semibold text-[#F3F3F5]">
                   Official App Store Platforms:
                 </strong>{' '}
                 When you download, purchase, or update an {STUDIO_IDENTITY.brand} application from
-                Samsung Galaxy Store, Amazon Appstore, Huawei AppGallery, or Google Play, the store
-                operator governs billing, update delivery, and platform-level diagnostics under its
-                own privacy policy.
+                Palm Store (our initial launch platform), Google Play, Samsung Galaxy Store, Amazon
+                Appstore, or Huawei AppGallery, the store operator governs billing, update delivery,
+                and platform-level diagnostics under its own privacy policy.
               </p>
               <p>
                 <strong className="font-semibold text-[#F3F3F5]">
@@ -275,19 +285,29 @@ export default function MasterPrivacyPage() {
               <Lock className="h-5 w-5 shrink-0 text-[#34A853]" aria-hidden="true" />
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium text-[#F3F3F5]">
-                  Looking for Zema Music Player’s permission-by-permission disclosure?
+                  Looking for app-by-app permission disclosures?
                 </p>
                 <p className="mt-0.5 text-xs text-[#A8A8B2]">
-                  Formatted directly for Samsung, Amazon, Huawei, and Google Play review teams.
+                  Formatted directly for Palm Store, Google Play, Samsung, Amazon, and Huawei
+                  review teams.
                 </p>
               </div>
-              <Link
-                href="/apps/zema/privacy"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#F3F3F5] px-4 py-2 text-xs font-semibold text-[#111113] transition-colors hover:bg-white"
-              >
-                <span>Open Zema Privacy</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
+              <div className="flex flex-wrap items-center gap-2">
+                <Link
+                  href="/apps/zema/privacy"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#F3F3F5] px-3.5 py-2 text-xs font-semibold text-[#111113] transition-colors hover:bg-white"
+                >
+                  <span>Zema Privacy</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/apps/cine-player/privacy"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.12] bg-[#1E1E21] px-3.5 py-2 text-xs font-medium text-[#F3F3F5] transition-colors hover:border-white/25 hover:bg-[#252529]"
+                >
+                  <span>Cine Player Privacy</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
           </section>
         </div>

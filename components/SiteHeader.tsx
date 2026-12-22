@@ -9,7 +9,8 @@ import { STUDIO_IDENTITY } from '@/lib/studio-data';
 const NAV_LINKS = [
   { href: '/', label: 'Storefront' },
   { href: '/apps/zema', label: 'Zema' },
-  { href: '/news/zema-music-player-v1-1-update', label: 'Newsroom' },
+  { href: '/apps/cine-player', label: 'Cine Player' },
+  { href: '/news/cine-player-v1-0-0-coming-soon', label: 'Newsroom' },
   { href: '/privacy', label: 'Privacy' },
 ] as const;
 
@@ -19,7 +20,7 @@ export default function SiteHeader() {
 
   const isActive = (href: string) => {
     if (href === '/') return pathname === '/';
-    if (href.startsWith('/apps')) return pathname.startsWith('/apps');
+    if (href.startsWith('/apps/')) return pathname.startsWith(href);
     if (href.startsWith('/news')) return pathname.startsWith('/news');
     return pathname === href;
   };

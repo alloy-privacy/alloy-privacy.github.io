@@ -55,19 +55,24 @@ export default function SiteFooter() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/apps/cine-player" className="transition-colors hover:text-[#F3F3F5]">
+                    Cine Player (Coming Soon)
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/news/cine-player-v1-0-0-coming-soon"
+                    className="transition-colors hover:text-[#F3F3F5]"
+                  >
+                    Cine Player Teaser
+                  </Link>
+                </li>
+                <li>
                   <Link
                     href="/news/zema-music-player-v1-1-update"
                     className="transition-colors hover:text-[#F3F3F5]"
                   >
                     Zema v1.1 Release
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/news/zema-music-player-launch"
-                    className="transition-colors hover:text-[#F3F3F5]"
-                  >
-                    v1.0 Launch News
                   </Link>
                 </li>
               </ul>
@@ -89,6 +94,14 @@ export default function SiteFooter() {
                     className="transition-colors hover:text-[#F3F3F5]"
                   >
                     Zema Permissions
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/apps/cine-player/privacy"
+                    className="transition-colors hover:text-[#F3F3F5]"
+                  >
+                    Cine Player Privacy
                   </Link>
                 </li>
                 <li>

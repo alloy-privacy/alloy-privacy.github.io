@@ -3,21 +3,26 @@ import {
   STUDIO_IDENTITY,
   NEWS_ARTICLES,
   type NewsArticle,
+  type NewsCategory,
   type StudioApp,
 } from './studio-data.ts';
 
 export interface ReleaseHighlight {
-  title: string;
+  title?: string;
   description: string;
 }
 
 export interface ReleaseAnnouncementData {
-  appName: string;
-  version: string;
+  headline: string;
+  category: NewsCategory;
+  version?: string;
+  appName?: string;
   signature: string;
   studioName: string;
   summary: string;
   highlights: ReleaseHighlight[];
+  blockquote: string;
+  linkLabel: string;
   articleUrl: string;
   telegramHandle: string;
 }
@@ -46,10 +51,8 @@ const STOP_WORDS = new Set([
   'free',
   'zero',
   'full',
-  'music',
-  'player',
-  'zema',
   'alloy',
+  'store',
   'version',
   'update',
   'release',
@@ -77,7 +80,7 @@ export function escapeMarkdownV2Url(url: string): string {
 function normalizeVersion(version: string): string {
   const trimmed = version.trim();
   if (!trimmed) {
-    throw new Error('Release version must not be empty');
+    return '';
   }
   return /^v/i.test(trimmed) ? `v${trimmed.slice(1)}` : `v${trimmed}`;
 }
@@ -108,35 +111,35 @@ function parseHighlightEntry(raw: string): ReleaseHighlight {
   const cleaned = raw.replace(/\s+/g, ' ').trim();
   const colonIndex = cleaned.indexOf(':');
   if (colonIndex >= 3 && colonIndex <= 64) {
-    const title = cleaned.slice(0, colonIndex).trim();
-    const description = truncateCleanly(cleaned.slice(colonIndex + 1).trim());
-    if (title && description) {
-      return { title, description };
+    const candidateTitle = cleaned.slice(0, colonIndex).trim();
+    const candidateBody = truncateCleanly(cleaned.slice(colonIndex + 1).trim());
+    // Avoid splitting URL schemes (e.g., https://...) as a title/description pair
+    if (candidateTitle && candidateBody && !/^https?$/i.test(candidateTitle)) {
+      return { title: candidateTitle, description: candidateBody };
     }
   }
   return {
-    title: 'Key Update',
     description: truncateCleanly(cleaned),
   };
 }
 
 function selectTopHighlights(
-  versionHighlights: string[],
-  fallbackTakeaways: string[],
+  preferredSource: string[],
+  fallbackSource: string[],
   relevanceContext: string,
   limit = 5
 ): ReleaseHighlight[] {
-  const boundedLimit = Math.min(Math.max(limit, 4), 5);
-  const source = versionHighlights.length > 0 ? versionHighlights : fallbackTakeaways;
+  const boundedLimit = Math.min(Math.max(limit, 1), 5);
+  const source = preferredSource.length > 0 ? preferredSource : fallbackSource;
   if (source.length === 0) {
-    throw new Error('No release highlights available to build Telegram announcement');
+    return [];
   }
 
   const contextTokens = tokenize(relevanceContext);
 
   const scored = source.map((raw, index) => {
     const parsed = parseHighlightEntry(raw);
-    const titleTokens = tokenize(parsed.title);
+    const titleTokens = tokenize(parsed.title ?? parsed.description);
     let overlap = 0;
     for (const token of titleTokens) {
       if (contextTokens.has(token)) {
@@ -158,13 +161,17 @@ function selectTopHighlights(
 }
 
 /**
- * Extracts the latest release article and app metadata directly from studio-data.ts.
+ * Extracts announcement data dynamically from the newest Newsroom article
+ * (or a specific article slug), supporting app updates, new app launches,
+ * and studio policy/security announcements alike.
  */
 export function extractLatestReleaseData(options?: {
   apps?: StudioApp[];
   articles?: NewsArticle[];
+  articleSlug?: string;
   baseUrl?: string;
   studioName?: string;
+  signature?: string;
   telegramHandle?: string;
   highlightLimit?: 4 | 5;
 }): ReleaseAnnouncementData {
@@ -172,85 +179,131 @@ export function extractLatestReleaseData(options?: {
   const articles = options?.articles ?? NEWS_ARTICLES;
   const baseUrl = (options?.baseUrl ?? STUDIO_IDENTITY.defaultBaseUrl).replace(/\/+$/, '');
   const studioName = options?.studioName ?? STUDIO_IDENTITY.legalName;
+  const signature = options?.signature ?? STUDIO_IDENTITY.signature;
   const telegramHandle = options?.telegramHandle ?? STUDIO_IDENTITY.telegramHandle;
   const highlightLimit = options?.highlightLimit ?? 5;
 
-  const latestArticle = articles.find(
-    (article) =>
-      article.relatedAppSlug &&
-      (article.category === 'Version Updates' || article.category === 'Releases')
-  );
-
-  if (!latestArticle || !latestArticle.relatedAppSlug) {
-    throw new Error('Could not find a latest release news article in NEWS_ARTICLES');
+  if (articles.length === 0) {
+    throw new Error('No articles found in NEWS_ARTICLES');
   }
 
-  const app = apps.find((item) => item.slug === latestArticle.relatedAppSlug);
-  if (!app) {
-    throw new Error(`Related app "${latestArticle.relatedAppSlug}" not found in STUDIO_APPS`);
+  const targetArticle = options?.articleSlug
+    ? articles.find((article) => article.slug === options.articleSlug)
+    : articles[0];
+
+  if (!targetArticle) {
+    throw new Error(`Newsroom article not found for slug: "${options?.articleSlug}"`);
   }
+
+  const relatedApp = targetArticle.relatedAppSlug
+    ? apps.find((item) => item.slug === targetArticle.relatedAppSlug)
+    : undefined;
+
+  const isAppAnnouncement =
+    Boolean(relatedApp) &&
+    (targetArticle.category === 'Version Updates' || targetArticle.category === 'Releases');
 
   const latestVersionEntry =
-    app.versionHistory.find((entry) => entry.status === 'Latest Release') ?? app.versionHistory[0];
+    isAppAnnouncement && relatedApp
+      ? (relatedApp.versionHistory.find((entry) => entry.status === 'Latest Release') ??
+        relatedApp.versionHistory[0])
+      : undefined;
 
-  if (!latestVersionEntry) {
-    throw new Error(`No version history entries found for app "${app.slug}"`);
-  }
+  const rawVersion = latestVersionEntry?.version || (isAppAnnouncement ? relatedApp?.latestVersion : undefined);
+  const version = rawVersion ? normalizeVersion(rawVersion) : undefined;
 
-  const version = normalizeVersion(latestVersionEntry.version || app.latestVersion);
-  const summary = extractFirstSentence(latestArticle.summary || latestVersionEntry.headline);
-  const relevanceContext = `${latestArticle.title} ${latestArticle.summary}`;
+  const summary = extractFirstSentence(
+    targetArticle.summary || targetArticle.subtitle || latestVersionEntry?.headline || ''
+  );
+
+  const relevanceContext = `${targetArticle.title} ${targetArticle.summary}`;
+  const preferredHighlights =
+    isAppAnnouncement && latestVersionEntry?.highlights.length
+      ? latestVersionEntry.highlights
+      : targetArticle.keyTakeaways;
+  const fallbackHighlights =
+    targetArticle.keyTakeaways.length > 0
+      ? targetArticle.keyTakeaways
+      : (latestVersionEntry?.highlights ?? []);
+
   const highlights = selectTopHighlights(
-    latestVersionEntry.highlights,
-    latestArticle.keyTakeaways,
+    preferredHighlights,
+    fallbackHighlights,
     relevanceContext,
     highlightLimit
   );
 
-  const articleUrl = `${baseUrl}/news/${latestArticle.slug}`;
+  const isAirGapped = Boolean(relatedApp && /air-gapped/i.test(relatedApp.networkPosture));
+  const blockquote = isAirGapped
+    ? '100% Air-Gapped • Zero Ads • Zero Developer Servers'
+    : 'Zero Developer Servers • First-Party Publishing • Transparent Permissions';
+
+  const linkLabel =
+    targetArticle.category === 'Policy & Security'
+      ? 'Read Full Policy & Governance Charter'
+      : 'Read Full Release Notes & Changelog';
+
+  const articleUrl = `${baseUrl}/news/${targetArticle.slug}`;
 
   return {
-    appName: app.name,
+    headline: targetArticle.title.trim(),
+    category: targetArticle.category,
     version,
-    signature: STUDIO_IDENTITY.signature,
+    appName: relatedApp?.name,
+    signature,
     studioName,
     summary,
     highlights,
+    blockquote,
+    linkLabel,
     articleUrl,
     telegramHandle,
   };
 }
 
 /**
- * Formats release data into the exact Telegram MarkdownV2 announcement template.
+ * Formats any Newsroom release, app launch, or policy announcement into
+ * Telegram MarkdownV2 with full reserved-character escaping.
  */
 export function formatTelegramMarkdownV2(data: ReleaseAnnouncementData): string {
-  const safeAppName = escapeMarkdownV2(data.appName);
-  const safeVersion = escapeMarkdownV2(data.version);
-  const safeAttribution = escapeMarkdownV2(`By ${data.signature} • ${data.studioName}`);
+  const safeHeadline = escapeMarkdownV2(data.headline);
+  const metaParts = [`By ${data.signature}`, data.studioName, data.category];
+  if (data.version && !data.headline.toLowerCase().includes(data.version.toLowerCase())) {
+    metaParts.push(data.version);
+  }
+  const safeMeta = escapeMarkdownV2(metaParts.join(' • '));
   const safeSummary = escapeMarkdownV2(data.summary);
-  const safeLinkLabel = escapeMarkdownV2('Read Full Release Notes & Changelog');
+  const safeLinkLabel = escapeMarkdownV2(data.linkLabel);
   const safeArticleUrl = escapeMarkdownV2Url(data.articleUrl);
   const safeChannel = escapeMarkdownV2(data.telegramHandle);
-  const safeQuote = escapeMarkdownV2('100% Air-Gapped • Zero Ads • Zero Developer Servers');
+  const safeQuote = escapeMarkdownV2(data.blockquote);
 
-  const highlightLines = data.highlights.map(
-    (item) => `• *${escapeMarkdownV2(item.title)}:* ${escapeMarkdownV2(item.description)}`
+  const highlightLines = data.highlights.map((item) =>
+    item.title
+      ? `• *${escapeMarkdownV2(item.title)}:* ${escapeMarkdownV2(item.description)}`
+      : `• ${escapeMarkdownV2(item.description)}`
   );
 
-  return [
-    `🚀 *${safeAppName} — ${safeVersion} Released*`,
-    `_${safeAttribution}_`,
+  const sections = [
+    `🚀 *${safeHeadline}*`,
+    `_${safeMeta}_`,
     '',
     safeSummary,
-    '',
-    ...highlightLines,
+  ];
+
+  if (highlightLines.length > 0) {
+    sections.push('', ...highlightLines);
+  }
+
+  sections.push(
     '',
     `> 🔒 _${safeQuote}_`,
     '',
     `📖 [${safeLinkLabel}](${safeArticleUrl})`,
-    `📢 Channel: ${safeChannel}`,
-  ].join('\n');
+    `📢 Channel: ${safeChannel}`
+  );
+
+  return sections.join('\n');
 }
 
 /**

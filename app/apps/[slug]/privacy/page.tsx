@@ -5,6 +5,7 @@ import {
   ArrowLeft,
   ArrowUpRight,
   CheckCircle2,
+  Globe,
   Lock,
   Mail,
   MicOff,
@@ -35,7 +36,7 @@ export async function generateMetadata({
 
   return {
     title: `${app.name} Privacy Policy & Permissions Compliance`,
-    description: `Official App Store reviewer privacy and permissions disclosure for ${app.name} (v${app.latestVersion}) by ${STUDIO_IDENTITY.signature} on ${STUDIO_IDENTITY.brand}. Zero INTERNET permission, zero data collection, cloud backup disabled, and full permission transparency.`,
+    description: `Official App Store reviewer privacy and permissions disclosure for ${app.name} (v${app.latestVersion}) by ${STUDIO_IDENTITY.signature} on ${STUDIO_IDENTITY.brand}. ${app.privacySummary}`,
     openGraph: {
       title: `${app.name} Privacy & Permissions Compliance | ${STUDIO_IDENTITY.brand}`,
       description: app.privacySummary,
@@ -51,6 +52,8 @@ export default async function AppPrivacyPage({ params }: AppPrivacyPageProps) {
   if (!app) {
     notFound();
   }
+
+  const isComingSoon = app.releaseStatus.startsWith('Coming Soon');
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
@@ -74,7 +77,8 @@ export default async function AppPrivacyPage({ params }: AppPrivacyPageProps) {
       {/* Compliance Header */}
       <header className="mt-6 border-b border-white/[0.08] pb-10">
         <p className="font-mono text-xs uppercase tracking-wider text-[#34A853]">
-          App Store Reviewer Compliance Document · Samsung · Amazon · Huawei · Google Play
+          App Store Reviewer Compliance Document · Palm Store · Google Play · Samsung · Amazon ·
+          Huawei
         </p>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[#F3F3F5] sm:text-4xl lg:text-5xl">
           {app.name} — Privacy &amp; Permissions Disclosure
@@ -84,9 +88,11 @@ export default async function AppPrivacyPage({ params }: AppPrivacyPageProps) {
         </p>
 
         <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-[#8E8E98]">
-          <span>Version Covered: v{app.latestVersion} (Latest Release)</span>
+          <span>
+            Version Covered: v{app.latestVersion} ({isComingSoon ? 'Launch Prep' : 'Latest Release'})
+          </span>
           <span aria-hidden="true">·</span>
-          <span>Effective Date: December 18, 2026</span>
+          <span>Effective Date: {app.releaseDate}</span>
           <span aria-hidden="true">·</span>
           <span>
             Publisher: {STUDIO_IDENTITY.brand} (By {STUDIO_IDENTITY.signature})
@@ -116,15 +122,37 @@ export default async function AppPrivacyPage({ params }: AppPrivacyPageProps) {
                 </div>
                 <div className="border-b border-white/[0.06] pb-3">
                   <dt className="font-mono text-[#8E8E98]">INTERNET Permission</dt>
-                  <dd className="mt-1 font-semibold text-[#34A853]">Not Requested (Air-Gapped)</dd>
+                  <dd
+                    className={`mt-1 font-semibold ${
+                      app.isAirGapped ? 'text-[#34A853]' : 'text-[#4C8BF5]'
+                    }`}
+                  >
+                    {app.isAirGapped
+                      ? 'Not Requested (Air-Gapped)'
+                      : 'User-Initiated HTTPS/HLS/DASH/RTSP Only'}
+                  </dd>
+                </div>
+                <div className="border-b border-white/[0.06] pb-3">
+                  <dt className="font-mono text-[#8E8E98]">RECORD_AUDIO (Microphone)</dt>
+                  <dd className="mt-1 font-semibold text-[#34A853]">
+                    {app.isAirGapped
+                      ? 'Optional (FFT Only — No Mic Recording)'
+                      : 'Not Requested (Internal Audio Visualizer)'}
+                  </dd>
                 </div>
                 <div className="border-b border-white/[0.06] pb-3">
                   <dt className="font-mono text-[#8E8E98]">Cloud Backup &amp; Transfer</dt>
-                  <dd className="mt-1 font-medium text-[#F3F3F5]">Explicitly Disabled</dd>
+                  <dd className="mt-1 font-medium text-[#F3F3F5]">
+                    {app.isAirGapped ? 'Explicitly Disabled' : 'Vault & App Data Excluded'}
+                  </dd>
                 </div>
                 <div className="border-b border-white/[0.06] pb-3">
                   <dt className="font-mono text-[#8E8E98]">Advertising &amp; Analytics</dt>
-                  <dd className="mt-1 font-medium text-[#F3F3F5]">Zero Ads · Zero Trackers</dd>
+                  <dd className="mt-1 font-medium text-[#F3F3F5]">
+                    {app.isAirGapped
+                      ? 'Zero Ads · Zero Trackers'
+                      : 'Zero Ads Currently · Future Plan In Prep'}
+                  </dd>
                 </div>
                 <div>
                   <dt className="font-mono text-[#8E8E98]">
@@ -143,53 +171,104 @@ export default async function AppPrivacyPage({ params }: AppPrivacyPageProps) {
               </dl>
             </div>
 
-            {/* Dedicated Reviewer Clarification for RECORD_AUDIO */}
-            <div className="rounded-xl border border-[#4C8BF5]/30 bg-[#1E1E21] p-5">
-              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#4C8BF5]">
-                <MicOff className="h-4 w-4" aria-hidden="true" />
-                <span>RECORD_AUDIO Clarification</span>
+            {/* Dedicated App-Specific Reviewer Clarification Card */}
+            {app.isAirGapped ? (
+              <div className="rounded-xl border border-[#4C8BF5]/30 bg-[#1E1E21] p-5">
+                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#4C8BF5]">
+                  <MicOff className="h-4 w-4" aria-hidden="true" />
+                  <span>RECORD_AUDIO Clarification</span>
+                </div>
+                <p className="mt-2.5 text-xs leading-relaxed text-[#D4D4DC]">
+                  {app.name} requests <span className="font-mono text-[#F3F3F5]">RECORD_AUDIO</span>{' '}
+                  strictly on-demand ONLY when a user activates the live 24-band audio spectrum
+                  visualizer. It attaches solely to Android’s playback audio session for FFT bar
+                  rendering.
+                </p>
+                <p className="mt-2.5 text-xs leading-relaxed text-[#A8A8B2]">
+                  The microphone is never opened, voice is never recorded, no audio capture is
+                  saved, and the app has zero network permission. All music, equalizer, video-audio,
+                  converter, and tag features work completely if declined.
+                </p>
               </div>
-              <p className="mt-2.5 text-xs leading-relaxed text-[#D4D4DC]">
-                {app.name} requests <span className="font-mono text-[#F3F3F5]">RECORD_AUDIO</span>{' '}
-                strictly on-demand ONLY when a user activates the live 24-band audio spectrum
-                visualizer. It attaches solely to Android’s playback audio session for FFT bar
-                rendering.
-              </p>
-              <p className="mt-2.5 text-xs leading-relaxed text-[#A8A8B2]">
-                The microphone is never opened, voice is never recorded, no audio capture is saved,
-                and the app has zero network permission. All music, equalizer, video-audio,
-                converter, and tag features work completely if declined.
-              </p>
-            </div>
+            ) : (
+              <div className="rounded-xl border border-[#4C8BF5]/30 bg-[#1E1E21] p-5">
+                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#4C8BF5]">
+                  <Lock className="h-4 w-4" aria-hidden="true" />
+                  <span>Vault &amp; Stream Clarification</span>
+                </div>
+                <p className="mt-2.5 text-xs leading-relaxed text-[#D4D4DC]">
+                  <span className="font-mono text-[#F3F3F5]">RECORD_AUDIO</span> is{' '}
+                  <strong className="font-semibold text-[#34A853]">NOT requested</strong>. The live
+                  24-bar audio spectrum reads internal playback audio directly without touching the
+                  microphone.
+                </p>
+                <p className="mt-2.5 text-xs leading-relaxed text-[#A8A8B2]">
+                  <span className="font-mono text-[#F3F3F5]">INTERNET</span> is used strictly when
+                  you open your own HTTPS, HLS, DASH, or RTSP stream URLs. Encrypted HTTPS is
+                  enforced by default, and Private Vault media remains inside isolated app-private
+                  internal storage excluded from OS backups.
+                </p>
+              </div>
+            )}
           </div>
         </aside>
 
         {/* Right Detailed Compliance Register */}
         <div className="space-y-12 lg:col-span-8">
-          {/* Section 1: Network Isolation */}
-          <section aria-labelledby="air-gapped-attestation">
+          {/* Section 1: Network & Data Architecture */}
+          <section aria-labelledby="network-attestation">
             <div className="flex items-center gap-2.5">
-              <WifiOff className="h-5 w-5 text-[#34A853]" aria-hidden="true" />
+              {app.isAirGapped ? (
+                <WifiOff className="h-5 w-5 text-[#34A853]" aria-hidden="true" />
+              ) : (
+                <Globe className="h-5 w-5 text-[#4C8BF5]" aria-hidden="true" />
+              )}
               <h2
-                id="air-gapped-attestation"
+                id="network-attestation"
                 className="text-xl font-semibold tracking-tight text-[#F3F3F5] sm:text-2xl"
               >
-                1. Air-Gapped Offline Architecture &amp; Zero Data Collection
+                {app.isAirGapped
+                  ? '1. Air-Gapped Offline Architecture & Zero Data Collection'
+                  : '1. Zero Developer Servers & User-Initiated Stream Architecture'}
               </h2>
             </div>
-            <p className="mt-3 text-sm leading-relaxed text-[#A8A8B2]">
-              {app.name} v{app.latestVersion} operates 100% offline. Because the application does
-              not declare the Android <span className="font-mono text-[#F3F3F5]">INTERNET</span>{' '}
-              permission, the Android operating system blocks all outbound and inbound network
-              sockets at the kernel level. No telemetry, crash reports, usage metrics, listening
-              history, or device identifiers are collected or transmitted to {STUDIO_IDENTITY.brand}{' '}
-              or any third party.
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-[#A8A8B2]">
-              Automatic OS cloud backup and device-to-device data extraction are explicitly
-              disabled. Your local catalog index, custom playlists, favorites, equalizer presets,
-              and Zema Vault conversions remain exclusively on your physical device.
-            </p>
+
+            {app.isAirGapped ? (
+              <>
+                <p className="mt-3 text-sm leading-relaxed text-[#A8A8B2]">
+                  {app.name} v{app.latestVersion} operates 100% offline. Because the application
+                  does not declare the Android{' '}
+                  <span className="font-mono text-[#F3F3F5]">INTERNET</span> permission, the Android
+                  operating system blocks all outbound and inbound network sockets at the kernel
+                  level. No telemetry, crash reports, usage metrics, listening history, or device
+                  identifiers are collected or transmitted to {STUDIO_IDENTITY.brand} or any third
+                  party.
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-[#A8A8B2]">
+                  Automatic OS cloud backup and device-to-device data extraction are explicitly
+                  disabled. Your local catalog index, custom playlists, favorites, equalizer presets,
+                  and Zema Vault conversions remain exclusively on your physical device.
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="mt-3 text-sm leading-relaxed text-[#A8A8B2]">
+                  {app.name} v{app.latestVersion} operates with zero developer-owned servers and
+                  collects zero personal user data. Unlike Zema Music Player (which is 100%
+                  air-gapped with zero network permissions), {app.name} declares{' '}
+                  <span className="font-mono text-[#F3F3F5]">INTERNET</span> and{' '}
+                  <span className="font-mono text-[#F3F3F5]">ACCESS_NETWORK_STATE</span> strictly so
+                  users can play adaptive network streams they enter themselves (HTTPS, HLS, DASH,
+                  SmoothStreaming, and RTSP). Encrypted HTTPS is enforced by default, with
+                  unencrypted HTTP disabled.
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-[#A8A8B2]">
+                  All media libraries, playback history, playlists, preferences, and Private Vault
+                  files remain inside isolated local on-device storage and are explicitly excluded
+                  from OS cloud backups and device-transfer extraction.
+                </p>
+              </>
+            )}
           </section>
 
           {/* Section 2: Complete Transparent Permission Table */}
@@ -298,11 +377,7 @@ export default async function AppPrivacyPage({ params }: AppPrivacyPageProps) {
               4. Monetization Transparency &amp; Policy Updates
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#A8A8B2]">
-              {app.name} v{app.latestVersion} is released completely free with zero advertisements
-              and zero in-app purchases. In accordance with {STUDIO_IDENTITY.brand}’s Master Privacy
-              Policy, if any future release introduces optional store-managed upgrades, paid tiers,
-              or standard ad-supported editions, those changes will be documented explicitly on this
-              page and in the release notes prior to publication.
+              {app.monetizationDisclosure}
             </p>
           </section>
 
@@ -318,9 +393,9 @@ export default async function AppPrivacyPage({ params }: AppPrivacyPageProps) {
               5. App Store Reviewer &amp; User Support Contact
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#A8A8B2]">
-              Store reviewers (Samsung Galaxy Store, Amazon Appstore, Huawei AppGallery, Google
-              Play) and users with privacy questions can contact the official Data Protection &amp;
-              Developer Contact directly at{' '}
+              Store reviewers (Palm Store, Google Play, Samsung Galaxy Store, Amazon Appstore,
+              Huawei AppGallery) and users with privacy questions can contact the official Data
+              Protection &amp; Developer Contact directly at{' '}
               <a
                 href={`mailto:${STUDIO_IDENTITY.supportEmail}`}
                 className="font-mono text-[#F3F3F5] underline decoration-white/30 underline-offset-4 hover:text-[#4C8BF5]"

@@ -39,7 +39,11 @@ export default function VersionHistoryAccordion({ versions }: VersionHistoryAcco
                 </span>
                 <span
                   className={`font-mono text-xs ${
-                    entry.status === 'Latest Release' ? 'text-[#34A853]' : 'text-[#8E8E98]'
+                    entry.status === 'Latest Release'
+                      ? 'text-[#34A853]'
+                      : entry.status === 'Coming Soon'
+                        ? 'text-[#F59E0B]'
+                        : 'text-[#8E8E98]'
                   }`}
                 >
                   {entry.status}

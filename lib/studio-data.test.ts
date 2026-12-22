@@ -33,12 +33,14 @@ test('anti-scraping support email assembles accurately on demand without leaking
   assert.equal(getRedactedSupportHint().includes('@gmail.com'), false);
 });
 
-test('Zema Music Player catalog ingestion promotes v1.1 while preserving v1.0 history and offline permission disclosures', () => {
+test('Zema Music Player catalog promotes v1.1 while preserving v1.0 history, air-gapped posture, and honest launch prep', () => {
   assert.equal(STUDIO_IDENTITY.defaultBaseUrl, 'https://alloy-privacy.github.io');
 
   const zema = getAppBySlug('zema');
   assert.ok(zema, 'Zema app must exist in catalog');
   assert.equal(zema.latestVersion, '1.1');
+  assert.equal(zema.releaseStatus, 'Latest Release');
+  assert.equal(zema.isAirGapped, true);
   assert.equal(zema.launchArticleSlug, 'zema-music-player-v1-1-update');
   assert.ok(zema.versionHistory.length >= 2, 'Past releases must be preserved non-destructively');
   assert.equal(zema.versionHistory[0]?.version, '1.1');
@@ -60,19 +62,56 @@ test('Zema Music Player catalog ingestion promotes v1.1 while preserving v1.0 hi
     .map((store) => store.url)
     .filter((url): url is string => url !== null);
   assert.deepEqual(liveUrls, ['https://t.me/alloy_v1']);
-  for (const store of zema.storeDistribution) {
-    if (store.url === null) {
-      assert.equal(store.status, 'Pending Verification');
-      assert.match(store.regionNote, /Pending Verification/i);
-    } else {
-      assert.equal(store.status, 'Verified Official');
-    }
-  }
+  assert.equal(zema.storeDistribution[1]?.name, 'Palm Store');
+  assert.equal(zema.storeDistribution[1]?.status, 'Launch Prep — Coming First');
+  assert.equal(zema.storeDistribution[1]?.url, null);
+  assert.equal(zema.storeDistribution[2]?.name, 'Google Play');
+  assert.equal(zema.storeDistribution[2]?.status, 'Pending Verification');
+  assert.equal(zema.storeDistribution[2]?.url, null);
 });
 
-test('newsroom lists v1.1 release first while keeping v1.0 launch announcement intact', () => {
-  assert.equal(NEWS_ARTICLES[0]?.slug, 'zema-music-player-v1-1-update');
-  assert.equal(NEWS_ARTICLES[0]?.category, 'Version Updates');
+test('Cine Player v1.0.0 is registered as Coming Soon on Palm Store with accurate stream-only and no-mic privacy disclosures', () => {
+  const cine = getAppBySlug('cine-player');
+  assert.ok(cine, 'Cine Player must exist in catalog');
+  assert.equal(cine.latestVersion, '1.0.0');
+  assert.equal(cine.releaseStatus, 'Coming Soon • Palm Store Launch Prep');
+  assert.equal(cine.isAirGapped, false);
+  assert.equal(cine.launchArticleSlug, 'cine-player-v1-0-0-coming-soon');
+  assert.equal(cine.features.length, 7);
+  assert.equal(cine.versionHistory[0]?.status, 'Coming Soon');
+
+  const internetPerm = cine.permissions.find((p) => p.permission.includes('INTERNET'));
+  assert.ok(internetPerm, 'INTERNET stream disclosure must be present');
+  assert.equal(internetPerm.requirement, 'Required');
+  assert.match(internetPerm.purpose, /HTTPS/i);
+
+  const recordAudioPerm = cine.permissions.find((p) => p.permission === 'RECORD_AUDIO');
+  assert.ok(recordAudioPerm, 'RECORD_AUDIO not-requested disclosure must be present');
+  assert.equal(recordAudioPerm.requirement, 'Not Requested');
+
+  const overlayPerm = cine.permissions.find((p) => p.permission === 'SYSTEM_ALERT_WINDOW');
+  assert.ok(overlayPerm, 'SYSTEM_ALERT_WINDOW PiP disclosure must be present');
+  assert.equal(overlayPerm.requirement, 'Optional (On-Demand)');
+
+  assert.match(cine.monetizationDisclosure, /zero ads/i);
+  assert.match(cine.monetizationDisclosure, /not yet finalized/i);
+
+  // Palm Store launches first, followed by Google Play; only Telegram is live
+  const liveUrls = cine.storeDistribution
+    .map((store) => store.url)
+    .filter((url): url is string => url !== null);
+  assert.deepEqual(liveUrls, ['https://t.me/alloy_v1']);
+  assert.equal(cine.storeDistribution[1]?.name, 'Palm Store');
+  assert.equal(cine.storeDistribution[1]?.status, 'Launch Prep — Coming First');
+  assert.equal(cine.storeDistribution[1]?.url, null);
+  assert.equal(cine.storeDistribution[2]?.name, 'Google Play');
+  assert.equal(cine.storeDistribution[2]?.status, 'Pending Verification');
+  assert.equal(cine.storeDistribution[2]?.url, null);
+});
+
+test('newsroom lists Cine Player teaser first while preserving Zema v1.1, v1.0 launch, and privacy charter', () => {
+  assert.equal(NEWS_ARTICLES[0]?.slug, 'cine-player-v1-0-0-coming-soon');
+  assert.equal(NEWS_ARTICLES[0]?.category, 'Releases');
 
   const v11Article = getNewsBySlug('zema-music-player-v1-1-update');
   assert.ok(v11Article, 'v1.1 release article must exist');
@@ -81,6 +120,10 @@ test('newsroom lists v1.1 release first while keeping v1.0 launch announcement i
   const launch = getNewsBySlug('zema-music-player-launch');
   assert.ok(launch, 'v1.0 launch announcement must remain intact');
   assert.equal(launch.category, 'Releases');
+
+  const charter = getNewsBySlug('alloy-zero-server-privacy-charter');
+  assert.ok(charter, 'Privacy charter article must remain intact');
+  assert.equal(charter.category, 'Policy & Security');
 
   const all = filterNewsByCategory(NEWS_ARTICLES, 'All');
   assert.equal(all.length, NEWS_ARTICLES.length);
@@ -92,6 +135,19 @@ test('newsroom lists v1.1 release first while keeping v1.0 launch announcement i
   const policyOnly = filterNewsByCategory(NEWS_ARTICLES, 'Policy & Security');
   assert.ok(policyOnly.length >= 1);
   assert.ok(policyOnly.every((item) => item.category === 'Policy & Security'));
+});
+
+test('only https://t.me/alloy_v1 is marked as a live external URL across all apps', () => {
+  for (const app of STUDIO_APPS) {
+    const liveUrls = app.storeDistribution
+      .map((s) => s.url)
+      .filter((url): url is string => url !== null);
+    assert.deepEqual(
+      liveUrls,
+      ['https://t.me/alloy_v1'],
+      `App ${app.slug} must not list any unverified store URL as live`
+    );
+  }
 });
 
 test('JSON-LD schemas contain valid Schema.org entities and official Telegram sameAs', () => {
@@ -110,16 +166,22 @@ test('JSON-LD schemas contain valid Schema.org entities and official Telegram sa
   assert.equal(software.author.name, '@alloy');
   assert.equal(software.publisher.name, 'alloy store');
 
-  const v11 = getNewsBySlug('zema-music-player-v1-1-update')!;
-  const article = buildArticleJsonLd(v11);
+  const cine = getAppBySlug('cine-player')!;
+  const cineSoftware = buildSoftwareApplicationJsonLd(cine);
+  assert.equal(cineSoftware['@type'], 'SoftwareApplication');
+  assert.equal(cineSoftware.name, 'Cine Player');
+  assert.equal(cineSoftware.softwareVersion, '1.0.0');
+
+  const teaser = getNewsBySlug('cine-player-v1-0-0-coming-soon')!;
+  const article = buildArticleJsonLd(teaser);
   assert.equal(article['@type'], 'Article');
-  assert.equal(article.headline, v11.title);
+  assert.equal(article.headline, teaser.title);
 
   const serialized = serializeJsonLd({ test: '</script><script>alert(1)</script>' });
   assert.equal(serialized.includes('</script>'), false);
 });
 
-test('zero internal leakage across all public studio data exports', () => {
+test('zero internal leakage across all public studio data exports (Zema & Cine Player)', () => {
   const serializedPublicData = JSON.stringify({
     STUDIO_IDENTITY,
     STUDIO_PRINCIPLES,
@@ -129,6 +191,7 @@ test('zero internal leakage across all public studio data exports', () => {
   });
 
   const forbiddenInternalPatterns = [
+    // Zema confidential identifiers
     'zema_library.db',
     'com.aistudio',
     'ZemaPlaybackService',
@@ -155,6 +218,53 @@ test('zero internal leakage across all public studio data exports', () => {
     'build.gradle',
     'CMakeLists',
     'local-repo-converted',
+    // Cine Player confidential identifiers
+    'xqvrtm',
+    'com.example',
+    'cine_player_alloy.db',
+    'cine_player_settings',
+    'cine_player_pip',
+    'backup_rules.xml',
+    'data_extraction_rules.xml',
+    'network_security_config.xml',
+    'CinePlayerDatabase',
+    'CinePlayerDao',
+    'CinePlayerViewModel',
+    'CinePlayerApplication',
+    'PrivateVaultManager',
+    'FloatingPipOverlayManager',
+    'AudioWaveformTap',
+    'AudioFxController',
+    'PinCrypto',
+    'BiometricHelper',
+    'MediaRepository',
+    'ThumbnailLoader',
+    'InputGuard',
+    'M3uParser',
+    'ChannelAdProvider',
+    'AdProvider',
+    'TeeAudioProcessor',
+    'MediaRecordEntity',
+    'PlaylistItemCrossRef',
+    'FLAG_SECURE',
+    'usesCleartextTraffic',
+    'private_vault',
+    'filesDir',
+    '.nomedia',
+    'Jetpack Compose',
+    'ExoPlayer',
+    'Media3',
+    'my-upload-key.jks',
+    'debug.keystore',
+    'proguard-rules',
+    'libs.versions.toml',
+    'RELEASE_KEYSTORE_BASE64',
+    'play-store-aab',
+    'palm-store-apk',
+    'converted-repo',
+    'Prod. by AI',
+    'updateCycleCounter',
+    'Documents/alloy/Cine Player',
   ];
 
   for (const pattern of forbiddenInternalPatterns) {

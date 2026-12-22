@@ -18,11 +18,13 @@ function main() {
   const baseUrl = process.env.SITE_BASE_URL || undefined;
   const chatId = process.env.TELEGRAM_CHAT_ID || '@alloy_v1';
   const payloadPath = readArgValue('--output') || process.env.PAYLOAD_PATH;
+  const slugArg = readArgValue('--slug') || process.env.ARTICLE_SLUG || undefined;
   const limitArg = readArgValue('--highlights');
   const highlightLimit: 4 | 5 = limitArg === '4' ? 4 : 5;
 
   const releaseData = extractLatestReleaseData({
     baseUrl,
+    articleSlug: slugArg ? slugArg.trim() || undefined : undefined,
     highlightLimit,
   });
 
@@ -35,8 +37,12 @@ function main() {
     writeFileSync(resolved, JSON.stringify(payload), 'utf8');
   }
 
-  console.log('=== Telegram Release Announcement Preview ===');
-  console.log(`Version: ${releaseData.version}`);
+  console.log('=== Telegram Announcement Preview ===');
+  console.log(`Headline: ${releaseData.headline}`);
+  console.log(`Category: ${releaseData.category}`);
+  if (releaseData.version) {
+    console.log(`Version: ${releaseData.version}`);
+  }
   console.log(`Article URL: ${releaseData.articleUrl}`);
   console.log(`Character Count: ${messageText.length}`);
   console.log('--- MarkdownV2 Body ---');

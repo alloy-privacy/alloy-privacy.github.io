@@ -1,5 +1,15 @@
 export type NewsCategory = 'Releases' | 'Version Updates' | 'Policy & Security';
 
+export type CatalogHighlightIconKey =
+  | 'wifi-off'
+  | 'globe'
+  | 'sliders'
+  | 'sparkles'
+  | 'check'
+  | 'shield'
+  | 'pip'
+  | 'hand';
+
 export interface StudioPrinciple {
   id: string;
   index: string;
@@ -10,7 +20,7 @@ export interface StudioPrinciple {
 
 export interface StoreChannel {
   name: string;
-  status: 'Verified Official' | 'Pending Verification';
+  status: 'Verified Official' | 'Launch Prep — Coming First' | 'Pending Verification';
   regionNote: string;
   url: string | null;
   verificationNote: string;
@@ -25,7 +35,12 @@ export interface AppPermissionEntry {
 }
 
 export interface AppGestureEntry {
-  surface: 'Cover Art' | 'Portrait Mini-Player' | 'Landscape Minimized Orb';
+  surface:
+    | 'Cover Art'
+    | 'Portrait Mini-Player'
+    | 'Landscape Minimized Orb'
+    | 'Video Stage'
+    | 'Floating PiP';
   gesture: string;
   action: string;
 }
@@ -40,10 +55,16 @@ export interface AppFeatureEntry {
   span?: 'wide' | 'standard';
 }
 
+export interface AppCatalogHighlight {
+  title: string;
+  description: string;
+  iconKey: CatalogHighlightIconKey;
+}
+
 export interface AppVersionEntry {
   version: string;
   releaseDate: string;
-  status: 'Latest Release' | 'Archived';
+  status: 'Latest Release' | 'Coming Soon' | 'Archived';
   headline: string;
   compatibility: string;
   highlights: string[];
@@ -53,6 +74,8 @@ export interface AppVersionEntry {
 export interface StudioApp {
   slug: string;
   name: string;
+  releaseStatus: 'Latest Release' | 'Coming Soon • Palm Store Launch Prep';
+  isAirGapped: boolean;
   tagline: string;
   shortDescription: string;
   longDescription: string;
@@ -65,9 +88,14 @@ export interface StudioApp {
   privacySummary: string;
   reviewerSummary: string;
   cloudBackupStatus: string;
+  monetizationDisclosure: string;
+  launchPrepNote: string;
   supportedAudioFormats: string[];
   supportedVideoFormats: string[];
+  supportedStreamProtocols?: string[];
+  supportedSubtitles?: string[];
   keyMetrics: Array<{ label: string; value: string }>;
+  catalogHighlights: AppCatalogHighlight[];
   features: AppFeatureEntry[];
   gestures: AppGestureEntry[];
   permissions: AppPermissionEntry[];
@@ -101,9 +129,9 @@ export const STUDIO_IDENTITY = {
   brand: 'alloy store',
   signature: '@alloy',
   legalName: 'alloy store',
-  tagline: 'Air-gapped engineering. Local-first software.',
+  tagline: 'Privacy-first engineering. Local-first software.',
   manifesto:
-    'We design and publish focused, zero-server software built exclusively under our own official store accounts. Your media, libraries, and preferences remain inside your device—never harvested, never brokered, and never routed through developer servers.',
+    'We design and publish focused, zero-server software built exclusively under our own official store accounts. Our apps are currently in final launch preparation—launching first on Palm Store, followed by Google Play—with your media, libraries, and preferences kept strictly on your device.',
   telegramHandle: '@alloy_v1',
   telegramUrl: 'https://t.me/alloy_v1',
   supportEmail: 'haileyesus605@gmail.com',
@@ -118,7 +146,7 @@ export const STUDIO_PRINCIPLES: StudioPrinciple[] = [
     title: 'Exclusive First-Party Publishing',
     summary: 'Published strictly under official alloy store accounts.',
     detail:
-      'alloy store develops and distributes software solely under its own verified publisher accounts. We never white-label, resell, or transfer our applications to third-party entities.',
+      'alloy store develops and distributes software solely under its own verified publisher accounts—launching first on Palm Store, followed by Google Play and additional official stores. We never white-label, resell, or transfer our applications to third-party entities.',
   },
   {
     id: 'zero-servers',
@@ -126,7 +154,7 @@ export const STUDIO_PRINCIPLES: StudioPrinciple[] = [
     title: 'Zero Developer Servers & Local-First Storage',
     summary: 'Your data lives inside your device—not on our infrastructure.',
     detail:
-      'alloy store owns and rents zero backend servers or external databases for collecting user data. Playlists, listening libraries, tags, and settings remain strictly inside private on-device storage.',
+      'alloy store owns and rents zero backend servers or external databases for collecting user data. Playlists, vaults, listening libraries, tags, and settings remain strictly inside private on-device storage.',
   },
   {
     id: 'justified-permissions',
@@ -134,7 +162,7 @@ export const STUDIO_PRINCIPLES: StudioPrinciple[] = [
     title: 'Zero Unjustified Permissions',
     summary: 'Every single device permission is transparently documented.',
     detail:
-      'We exclude hidden background telemetry services, undocumented SDKs, and speculative permissions. Each permission an app requests is mapped clearly on its dedicated compliance page.',
+      'We exclude hidden background telemetry services, undocumented SDKs, and speculative permissions. Each permission an app requests—or intentionally omits—is mapped clearly on its dedicated compliance page.',
   },
   {
     id: 'transparent-monetization',
@@ -154,16 +182,16 @@ export const MONETIZATION_MODELS = [
       'Distributed free of charge with zero advertisements, zero tracking SDKs, and zero network permission. Operates completely offline.',
   },
   {
-    model: 'Standard Ad-Supported Releases',
-    scope: 'Selected future free apps or updates',
+    model: 'Launch-Prep & Standard Ad-Supported Releases',
+    scope: 'e.g., Cine Player v1.0.0 (Ads in preparation)',
     disclosure:
-      'Where an app is supported by standard Google AdMob advertising, network access and advertising disclosures are explicitly documented on that specific app’s privacy page prior to release.',
+      'Cine Player launches with zero ads in its current launch-prep build; future monetization is not yet finalized and will be disclosed clearly prior to release. Where any app adopts standard Google AdMob or store ads, network access and ad disclosures are itemized on that specific app’s privacy page first.',
   },
   {
     model: 'Paid Official Store Releases',
     scope: 'Direct store purchase',
     disclosure:
-      'Payments and billing receipts are processed solely by the official app store platform (Google Play, Samsung Galaxy Store, Amazon Appstore, or Huawei AppGallery). alloy store never sees or stores payment credentials.',
+      'Payments and billing receipts are processed solely by the official app store platform (Palm Store, Google Play, Samsung Galaxy Store, Amazon Appstore, or Huawei AppGallery). alloy store never sees or stores payment credentials.',
   },
   {
     model: 'Optional In-App Upgrades',
@@ -177,11 +205,13 @@ export const STUDIO_APPS: StudioApp[] = [
   {
     slug: 'zema',
     name: 'Zema Music Player',
+    releaseStatus: 'Latest Release',
+    isAirGapped: true,
     tagline: '100% air-gapped offline audio studio for Android phones, tablets, and foldables.',
     shortDescription:
       'Zero-internet local music player featuring Smart 2.5s Track Crossfade, Gentle Sleep Timer fade-out & End of Track, Bluetooth AVRCP & headset controls, two-tier HD artwork loading, Ethiopic/Amharic diacritic-safe typography, zero-copy video-as-audio playback, M4A/WAV/Stream-Copy converter, native batch cover art & tag editor, and a 5-band hardware equalizer.',
     longDescription:
-      'Zema Music Player is engineered from the ground up as a silent, local-first audio workstation. With zero INTERNET permission in its manifest, modern Android 10–15+ Scoped Storage compliance, and OS cloud backup explicitly disabled, Zema is structurally incapable of sending telemetry, listening habits, or file metadata off your device. Version 1.1 elevates everyday listening with Smart 2.5s Track Crossfade, a gentle 3-second Sleep Timer fade-out with End of Track support, Bluetooth AVRCP & headset automation, two-tier HD artwork decoding, and Ethiopic/Amharic diacritic-safe typography.',
+      'Zema Music Player is engineered from the ground up as a silent, local-first audio workstation. With zero INTERNET permission in its manifest, modern Android 10–15+ Scoped Storage compliance, and OS cloud backup explicitly disabled, Zema is structurally incapable of sending telemetry, listening habits, or file metadata off your device. Version 1.1 elevates everyday listening with Smart 2.5s Track Crossfade, a gentle 3-second Sleep Timer fade-out with End of Track support, Bluetooth AVRCP & headset automation, two-tier HD artwork decoding, and Ethiopic/Amharic diacritic-safe typography. Currently in final launch preparation for Palm Store first, followed by Google Play.',
     category: 'Music & Audio',
     operatingSystem: 'Android 8.0 – 15+ (Phones, Tablets & Foldables)',
     latestVersion: '1.1',
@@ -193,6 +223,10 @@ export const STUDIO_APPS: StudioApp[] = [
     reviewerSummary:
       'App Store Reviewer Notice: Zema Music Player v1.1 declares NO network or internet permission, collects NO personal or device data, complies with Android 10–15+ Scoped Storage without legacy external storage flags, disables cloud backup/device-transfer extraction, and requests RECORD_AUDIO strictly on-demand solely to render the real-time audio spectrum visualizer from the active music session without microphone recording.',
     cloudBackupStatus: 'Disabled (OS cloud backup and device-transfer extraction explicitly turned off)',
+    monetizationDisclosure:
+      'Zema Music Player v1.1 is released completely free with zero advertisements and zero in-app purchases. If any future release introduces optional store-managed upgrades, paid tiers, or standard ad-supported editions, those changes will be documented explicitly on this page and in the release notes prior to publication.',
+    launchPrepNote:
+      'Final launch preparation is underway—Palm Store is our first launch platform, followed by Google Play.',
     supportedAudioFormats: ['MP3', 'FLAC', 'WAV', 'OGG', 'Opus', 'M4A', 'AAC', 'ALAC', 'WebM'],
     supportedVideoFormats: ['MP4', 'MKV', 'WebM', 'MOV', '3GP', 'M4V'],
     keyMetrics: [
@@ -200,6 +234,32 @@ export const STUDIO_APPS: StudioApp[] = [
       { label: 'Hardware EQ', value: '5-Band + 24-Band FFT' },
       { label: 'Smart Playback', value: 'Crossfade · Sleep Fade' },
       { label: 'Workspace', value: 'Portrait & 3-Pane Split' },
+    ],
+    catalogHighlights: [
+      {
+        title: 'Zero Network Access',
+        description:
+          'No INTERNET permission declared. Cloud backup and device-transfer extraction disabled.',
+        iconKey: 'wifi-off',
+      },
+      {
+        title: '5-Band EQ & 24-Band FFT',
+        description:
+          'Hardware equalizer with 6 presets, Bass Boost, Virtualizer, and 60fps spectrum visualizer.',
+        iconKey: 'sliders',
+      },
+      {
+        title: 'Video-Audio & Converter',
+        description:
+          'Zero-copy background audio from video folders plus M4A, Lossless WAV, and Stream Copy export.',
+        iconKey: 'sparkles',
+      },
+      {
+        title: 'Native Batch TagLib',
+        description:
+          'Atomic corruption-safe cover art and metadata editor across MP3, FLAC, M4A, Opus, WAV, and more.',
+        iconKey: 'check',
+      },
     ],
     features: [
       {
@@ -209,7 +269,12 @@ export const STUDIO_APPS: StudioApp[] = [
         subtitle: 'Structurally incapable of network transmission',
         description:
           'Zema Music Player omits the Android INTERNET permission entirely and adheres strictly to modern Android 10–15+ Scoped Storage standards. There are no ads, no analytics SDKs, no remote crash reporters, and OS cloud backup is disabled so playlists, favorites, and listening history stay strictly on your hardware.',
-        specs: ['Zero INTERNET Permission', 'Android 10–15+ Scoped Storage', 'Cloud Backup Disabled', 'Protected Non-Destructive Playlists'],
+        specs: [
+          'Zero INTERNET Permission',
+          'Android 10–15+ Scoped Storage',
+          'Cloud Backup Disabled',
+          'Protected Non-Destructive Playlists',
+        ],
         span: 'wide',
       },
       {
@@ -219,7 +284,11 @@ export const STUDIO_APPS: StudioApp[] = [
         subtitle: 'Free and active on install',
         description:
           'Play audio directly from device video folders in the background with video decoding disabled—eliminating duplicate files while retaining full equalizer, playback speed, pitch control, and a dedicated morphing video mini-player.',
-        specs: ['MP4 / MKV / WebM / MOV / 3GP / M4V', 'Zero Duplicate Storage', 'Full DSP & Lockscreen Controls'],
+        specs: [
+          'MP4 / MKV / WebM / MOV / 3GP / M4V',
+          'Zero Duplicate Storage',
+          'Full DSP & Lockscreen Controls',
+        ],
         span: 'standard',
       },
       {
@@ -229,7 +298,12 @@ export const STUDIO_APPS: StudioApp[] = [
         subtitle: 'Sequential batch queue with inline preview & trim',
         description:
           'Audition clips inline before converting, set precise start/end trim boundaries and custom filenames, and process sequential queues into M4A (AAC 128–320 kbps), Lossless Studio WAV, or Original Stream Copy directly into the Zema Vault.',
-        specs: ['M4A (128 / 192 / 256 / 320 kbps)', 'Lossless WAV PCM', 'Original Stream Copy', 'Auto-Indexed to Library'],
+        specs: [
+          'M4A (128 / 192 / 256 / 320 kbps)',
+          'Lossless WAV PCM',
+          'Original Stream Copy',
+          'Auto-Indexed to Library',
+        ],
         span: 'standard',
       },
       {
@@ -239,7 +313,12 @@ export const STUDIO_APPS: StudioApp[] = [
         subtitle: 'Atomic staged writes with keyboard-aware layout',
         description:
           'Inspect and edit single tracks or sequential batches across MP3, FLAC, OGG, Opus, M4A, WAV, AIFF, WMA, Matroska, and DSD. Update core and extended tags, embedded cover art, and custom fields (such as ISRC) with corruption-safe atomic replacement and keyboard-aware inputs that keep Save buttons visible.',
-        specs: ['Single & Sequential Batch Edit', 'Embedded Artwork Add/Replace/Remove', 'Keyboard-Aware Inputs', 'Atomic Rollback Safety'],
+        specs: [
+          'Single & Sequential Batch Edit',
+          'Embedded Artwork Add/Replace/Remove',
+          'Keyboard-Aware Inputs',
+          'Atomic Rollback Safety',
+        ],
         span: 'wide',
       },
       {
@@ -249,7 +328,12 @@ export const STUDIO_APPS: StudioApp[] = [
         subtitle: 'Studio-calibrated acoustics and smooth 60fps visuals',
         description:
           'Shape sound in real time across 60Hz, 230Hz, 910Hz, 3.6kHz, and 14kHz with a smooth frequency curve, 6 calibrated presets (Flat, Warm Bass, Acoustic, Studio Vocal, Electronic, Late Night) plus Custom, Bass Boost (0–100%), Stereo Virtualizer (0–100%), and a zero-jitter 60fps 24-band spectrum visualizer.',
-        specs: ['5-Band Hardware EQ', '6 Calibrated Presets + Custom', 'Bass Boost & Virtualizer', 'Smooth 60fps 24-Band Visualizer'],
+        specs: [
+          '5-Band Hardware EQ',
+          '6 Calibrated Presets + Custom',
+          'Bass Boost & Virtualizer',
+          'Smooth 60fps 24-Band Visualizer',
+        ],
         span: 'wide',
       },
       {
@@ -259,7 +343,12 @@ export const STUDIO_APPS: StudioApp[] = [
         subtitle: 'Upgraded in v1.1 for effortless everyday listening',
         description:
           'Features gapless playback, optional 2.5s Smart Track Crossfade (with a 30s short-track safeguard), Gentle 3s Sleep Timer fade-out (15m/30m/45m/60m & End of Track), Smart Headset & Bluetooth AVRCP controls (Pause on disconnect & optional Auto-resume), two-tier HD artwork loading, Ethiopic/Amharic diacritic-safe typography with marquee titles, tactile haptics, and 48dp accessible touch targets.',
-        specs: ['2.5s Smart Crossfade', '3s Sleep Fade & End of Track', 'Bluetooth AVRCP & Auto-Resume', 'Ethiopic-Safe Type & Two-Tier HD Art'],
+        specs: [
+          '2.5s Smart Crossfade',
+          '3s Sleep Fade & End of Track',
+          'Bluetooth AVRCP & Auto-Resume',
+          'Ethiopic-Safe Type & Two-Tier HD Art',
+        ],
         span: 'standard',
       },
     ],
@@ -320,64 +409,81 @@ export const STUDIO_APPS: StudioApp[] = [
         permission: 'INTERNET',
         scope: 'All Android Versions',
         requirement: 'Not Requested',
-        purpose: 'Explicitly omitted from the application manifest. Zema never connects to the internet.',
-        safeguard: 'OS-enforced network isolation guarantees zero data transmission, zero telemetry, and zero remote ad calls.',
+        purpose:
+          'Explicitly omitted from the application manifest. Zema never connects to the internet.',
+        safeguard:
+          'OS-enforced network isolation guarantees zero data transmission, zero telemetry, and zero remote ad calls.',
       },
       {
         permission: 'READ_MEDIA_AUDIO / READ_EXTERNAL_STORAGE',
         scope: 'Android 13+ (Audio) · Android 12 and below (Storage)',
         requirement: 'Required',
-        purpose: 'Scans and indexes local audio files, folders, album artwork, and embedded track metadata on your device.',
-        safeguard: 'Fully compliant with Android 10–15+ Scoped Storage; all scanned catalog entries stay exclusively inside private local device storage and are never uploaded.',
+        purpose:
+          'Scans and indexes local audio files, folders, album artwork, and embedded track metadata on your device.',
+        safeguard:
+          'Fully compliant with Android 10–15+ Scoped Storage; all scanned catalog entries stay exclusively inside private local device storage and are never uploaded.',
       },
       {
         permission: 'READ_MEDIA_VIDEO',
         scope: 'Android 13+',
         requirement: 'Optional (On-Demand)',
-        purpose: 'Allows scanning local device video folders strictly for zero-copy Video-as-Audio background playback and local Video-to-Audio extraction.',
-        safeguard: 'Video decoding is bypassed during background audio playback; extracted audio is written locally to the Zema Vault.',
+        purpose:
+          'Allows scanning local device video folders strictly for zero-copy Video-as-Audio background playback and local Video-to-Audio extraction.',
+        safeguard:
+          'Video decoding is bypassed during background audio playback; extracted audio is written locally to the Zema Vault.',
       },
       {
         permission: 'WRITE_EXTERNAL_STORAGE',
         scope: 'Android 10 and below only',
         requirement: 'Legacy Android Only',
-        purpose: 'Saves extracted audio files and updated metadata tags back to local storage on legacy Android operating systems.',
-        safeguard: 'Strictly scoped to legacy OS versions; Android 10–15+ relies exclusively on modern MediaStore and Storage Access Framework (SAF) with atomic file replacement.',
+        purpose:
+          'Saves extracted audio files and updated metadata tags back to local storage on legacy Android operating systems.',
+        safeguard:
+          'Strictly scoped to legacy OS versions; Android 10–15+ relies exclusively on modern MediaStore and Storage Access Framework (SAF) with atomic file replacement.',
       },
       {
         permission: 'FOREGROUND_SERVICE & FOREGROUND_SERVICE_MEDIA_PLAYBACK',
         scope: 'All Android Versions',
         requirement: 'Required',
-        purpose: 'Maintains uninterrupted audio, video-audio, and Bluetooth AVRCP playback while the screen is locked or while using other apps.',
-        safeguard: 'Background media service is strictly isolated from external third-party app binding.',
+        purpose:
+          'Maintains uninterrupted audio, video-audio, and Bluetooth AVRCP playback while the screen is locked or while using other apps.',
+        safeguard:
+          'Background media service is strictly isolated from external third-party app binding.',
       },
       {
         permission: 'POST_NOTIFICATIONS',
         scope: 'Android 13+',
         requirement: 'Optional (On-Demand)',
-        purpose: 'Displays native Android media playback controls (play, pause, seek, skip) in the notification shade and lock screen.',
-        safeguard: 'Used solely for active playback controls—never for marketing or promotional notifications.',
+        purpose:
+          'Displays native Android media playback controls (play, pause, seek, skip) in the notification shade and lock screen.',
+        safeguard:
+          'Used solely for active playback controls—never for marketing or promotional notifications.',
       },
       {
         permission: 'WAKE_LOCK',
         scope: 'All Android Versions',
         requirement: 'Required',
-        purpose: 'Prevents audio stutter or playback interruption during active listening while the display is turned off.',
+        purpose:
+          'Prevents audio stutter or playback interruption during active listening while the display is turned off.',
         safeguard: 'Automatically released as soon as audio playback pauses or finishes.',
       },
       {
         permission: 'MODIFY_AUDIO_SETTINGS',
         scope: 'All Android Versions',
         requirement: 'Required',
-        purpose: 'Attaches the 5-band hardware equalizer, bass boost, and stereo virtualizer to Zema’s active audio playback session.',
-        safeguard: 'Affects only active audio session signal processing; makes no persistent system-wide changes.',
+        purpose:
+          'Attaches the 5-band hardware equalizer, bass boost, and stereo virtualizer to Zema’s active audio playback session.',
+        safeguard:
+          'Affects only active audio session signal processing; makes no persistent system-wide changes.',
       },
       {
         permission: 'RECORD_AUDIO',
         scope: 'All Android Versions',
         requirement: 'Optional (On-Demand)',
-        purpose: 'Requested strictly on-demand ONLY if the user enables the Live 24-Band Audio Spectrum Visualizer. Android’s native Visualizer API requires this permission solely to read FFT frequency magnitudes from the active playback session.',
-        safeguard: 'Zema NEVER activates the device microphone, NEVER records voice or ambient sound, NEVER writes audio captures to storage, and has zero INTERNET permission. Declining this permission leaves all music, video-audio, equalizer, converter, and tag editing features 100% functional.',
+        purpose:
+          'Requested strictly on-demand ONLY if the user enables the Live 24-Band Audio Spectrum Visualizer. Android’s native Visualizer API requires this permission solely to read FFT frequency magnitudes from the active playback session.',
+        safeguard:
+          'Zema NEVER activates the device microphone, NEVER records voice or ambient sound, NEVER writes audio captures to storage, and has zero INTERNET permission. Declining this permission leaves all music, video-audio, equalizer, converter, and tag editing features 100% functional.',
       },
     ],
     securitySafeguards: [
@@ -399,9 +505,17 @@ export const STUDIO_APPS: StudioApp[] = [
           'Always verify authentic alloy store announcements and store listing updates directly on @alloy_v1.',
       },
       {
+        name: 'Palm Store',
+        status: 'Launch Prep — Coming First',
+        regionNote: 'Initial Launch Platform — Final launch preparation underway',
+        url: null,
+        verificationNote:
+          'First official store target. Not yet live—a verified store link will be published here once the launch listing goes live.',
+      },
+      {
         name: 'Google Play',
         status: 'Pending Verification',
-        regionNote: 'Official Store Listing: Pending Verification — Track updates on @alloy_v1',
+        regionNote: 'Planned second rollout after Palm Store — Track updates on @alloy_v1',
         url: null,
         verificationNote:
           'Not yet live. A verified store link will be published here only after review and approval complete.',
@@ -436,7 +550,8 @@ export const STUDIO_APPS: StudioApp[] = [
         version: '1.1',
         releaseDate: 'December 18, 2026',
         status: 'Latest Release',
-        headline: 'Smart Crossfade, Gentle Sleep Fade-Out, Bluetooth AVRCP & HD Artwork (13 Improvements)',
+        headline:
+          'Smart Crossfade, Gentle Sleep Fade-Out, Bluetooth AVRCP & HD Artwork (13 Improvements)',
         compatibility: 'Android 8.0 – 15+ · Phones, Tablets & Foldables',
         highlights: [
           'Two-Tier Album Artwork Loading: Fast downsampled thumbnails (~160×160px) for fluid list scrolling paired with uncompressed full-resolution original cover art in Now Playing.',
@@ -477,9 +592,421 @@ export const STUDIO_APPS: StudioApp[] = [
     ],
     launchArticleSlug: 'zema-music-player-v1-1-update',
   },
+  {
+    slug: 'cine-player',
+    name: 'Cine Player',
+    releaseStatus: 'Coming Soon • Palm Store Launch Prep',
+    isAirGapped: false,
+    tagline:
+      'Universal video, adaptive streaming, and encrypted private vault media player—coming soon to Palm Store.',
+    shortDescription:
+      'In active launch preparation for Palm Store first (followed by Google Play). Universal local video & audio playback, encrypted HTTPS/HLS/DASH/RTSP streaming, dedicated audio mode with zero-permission live 24-bar spectrum, PIN/biometric Private Vault, resizable floating PiP window, precision gesture controls with hold-for-2× speed, multi-band EQ, subtitles, A–B loop, and adaptive foldable/desktop workspace.',
+    longDescription:
+      'Cine Player brings a unified cinema, streaming, and listening environment to Android phones, tablets, foldables, and desktop windows—built on alloy store’s zero-server privacy model. Play local MP4, MKV, WebM, MOV, AVI, FLAC, Opus, and MP3 files, stream encrypted HTTPS, HLS (.m3u8), DASH (.mpd), and RTSP sources you enter yourself, lock sensitive media inside an isolated app-private vault protected by salted PBKDF2 PIN hashing and biometrics, or detach a resizable floating Picture-in-Picture window while multitasking. Unlike Zema Music Player (which is 100% air-gapped with zero network permission), Cine Player requests INTERNET strictly for user-initiated media streams—with zero developer servers and zero ads in the current launch-prep build.',
+    category: 'Video Players & Editors',
+    operatingSystem: 'Android 7.0+ (Phones, Tablets, Foldables & Desktop Windows)',
+    latestVersion: '1.0.0',
+    releaseDate: '2026-12-22',
+    priceModel: 'Launch Prep · Zero Ads in Current Build',
+    networkPosture: 'Encrypted HTTPS Streaming Only (User-Initiated Streams)',
+    privacySummary:
+      'Zero developer servers, zero ads in the current launch-prep build (future monetization not yet finalized), local-first app-private internal storage, and INTERNET requested strictly for user-initiated HTTPS/HLS/DASH/RTSP streams. RECORD_AUDIO is NOT requested.',
+    reviewerSummary:
+      'App Store Reviewer Notice: Cine Player v1.0.0 (Launch Prep) operates with ZERO developer servers and collects NO personal user data. INTERNET and ACCESS_NETWORK_STATE are requested strictly to load user-initiated encrypted HTTPS, HLS, DASH, SmoothStreaming, or RTSP media streams (unencrypted HTTP is disabled by default). RECORD_AUDIO is NOT requested—the live 24-bar audio spectrum reads internal playback audio directly without microphone access. Sensitive vault items, history, and settings are kept in isolated app-private internal storage and excluded from OS cloud backups and device-transfer extraction. Zero ads are active in this launch-prep build; future monetization is not yet finalized.',
+    cloudBackupStatus:
+      'Excluded (Vault media, playlists, history, and settings excluded from OS cloud backup & device transfer)',
+    monetizationDisclosure:
+      'Cine Player v1.0.0 currently ships with zero ads in its launch-prep build. Future monetization (such as optional ads or store-managed upgrades) is not yet finalized and is currently in preparation—any changes will be transparently disclosed on this page and in release notes before rollout.',
+    launchPrepNote:
+      'In active launch preparation: Coming Soon to Palm Store first, followed by Google Play.',
+    supportedAudioFormats: ['FLAC', 'Opus', 'MP3', 'M4A', 'WAV', 'OGG', 'AAC', 'ALAC', 'WMA', 'AMR'],
+    supportedVideoFormats: ['MP4', 'MKV', 'WebM', 'MOV', 'AVI', 'TS', '3GP', 'M4V'],
+    supportedStreamProtocols: ['HTTPS (Encrypted by Default)', 'HLS (.m3u8)', 'DASH (.mpd)', 'SmoothStreaming', 'RTSP'],
+    supportedSubtitles: ['SRT', 'VTT', 'ASS', 'SSA'],
+    keyMetrics: [
+      { label: 'Network Scope', value: 'User-Initiated Streams' },
+      { label: 'Microphone Access', value: 'Not Requested (Internal FFT)' },
+      { label: 'Private Vault', value: 'PBKDF2 PIN + Biometrics' },
+      { label: 'Release Target', value: 'Palm Store First' },
+    ],
+    catalogHighlights: [
+      {
+        title: 'Stream-Only Network',
+        description:
+          'Zero developer servers. INTERNET used strictly for user-initiated HTTPS, HLS, DASH, and RTSP streams.',
+        iconKey: 'globe',
+      },
+      {
+        title: 'Private Vault Security',
+        description:
+          'Isolated app-private storage with salted PBKDF2 PIN, biometrics, auto-lock, and screenshot blocking.',
+        iconKey: 'shield',
+      },
+      {
+        title: 'Floating PiP & Gestures',
+        description:
+          'Resizable 16:9 floating overlay, hold-for-2× speed, edge brightness/volume drags, and double-tap seek.',
+        iconKey: 'pip',
+      },
+      {
+        title: 'Zero-Permission Spectrum',
+        description:
+          'Dedicated audio mode with live 24-bar visualizer directly from playback audio—no microphone permission.',
+        iconKey: 'sliders',
+      },
+    ],
+    features: [
+      {
+        id: 'universal-streaming',
+        index: '01',
+        title: 'Universal Video & Adaptive Network Streaming',
+        subtitle: 'Local library plus user-initiated encrypted streams',
+        description:
+          'Play local video and audio files smoothly alongside adaptive network streams you provide yourself—including HLS (.m3u8), DASH (.mpd), SmoothStreaming, and RTSP. Encrypted HTTPS is enforced by default, with unencrypted HTTP disabled to protect playback sessions on public networks.',
+        specs: [
+          'MP4 / MKV / WebM / MOV / AVI / TS',
+          'HLS / DASH / SmoothStreaming / RTSP',
+          'Encrypted HTTPS by Default',
+          'Zero Developer Streaming Servers',
+        ],
+        span: 'wide',
+      },
+      {
+        id: 'audio-mode-spectrum',
+        index: '02',
+        title: 'Dedicated Audio Mode & Zero-Permission Spectrum',
+        subtitle: 'No microphone permission ever requested',
+        description:
+          'Switch seamlessly into a focused background listening interface for FLAC, Opus, MP3, M4A, WAV, and video soundtracks. The live 24-bar audio spectrum visualizer reads internal playback PCM directly—so RECORD_AUDIO is never requested or needed.',
+        specs: [
+          'FLAC / Opus / MP3 / M4A / WAV / AAC',
+          'RECORD_AUDIO Not Requested',
+          'Live 24-Bar Internal Visualizer',
+          'Lock-Screen & Notification Controls',
+        ],
+        span: 'standard',
+      },
+      {
+        id: 'private-vault',
+        index: '03',
+        title: 'Encrypted-Grade Private Vault Protection',
+        subtitle: 'Isolated app-private internal storage',
+        description:
+          'Move sensitive local clips into an isolated vault hidden from system galleries and excluded from OS cloud backups. Access is protected by salted PBKDF2 PIN hashing (100,000 iterations), exponential brute-force lockout protection, optional biometric unlock, screenshot and screen-recording blocking while viewing vault items, and automatic locking when backgrounded.',
+        specs: [
+          'Salted PBKDF2 PIN (100,000 Iterations)',
+          'Exponential Brute-Force Lockout',
+          'Biometric Unlock & Auto-Lock',
+          'Screenshot & Recording Blocking',
+        ],
+        span: 'standard',
+      },
+      {
+        id: 'floating-pip',
+        index: '04',
+        title: 'Resizable Floating Picture-in-Picture Overlay',
+        subtitle: 'On-demand multitasking window',
+        description:
+          'Keep videos playing in a draggable floating 16:9 window above other apps with Small, Medium, and Large size presets and instant playback controls. Overlay permission is requested strictly on demand only when you launch Floating PiP.',
+        specs: [
+          'Small / Medium / Large 16:9 Presets',
+          'Draggable Edge-Safe Placement',
+          'On-Demand Overlay Permission',
+          'One-Tap Return to Full Screen',
+        ],
+        span: 'wide',
+      },
+      {
+        id: 'precision-gestures',
+        index: '05',
+        title: 'Precision Gesture Controls & Hold-for-2× Speed',
+        subtitle: 'Responsive touch control for video and audio',
+        description:
+          'Enjoy smooth horizontal swipe seeking, left-edge brightness and right-edge volume drags, double-tap ±10-second jumps, press-and-hold 2× fast playback, and pinch-to-zoom framing without cluttering the viewport.',
+        specs: [
+          'Press-and-Hold for 2× Speed',
+          'Edge Brightness & Volume Sliders',
+          'Double-Tap ±10s Seek',
+          'Pinch-to-Zoom & Fit Modes',
+        ],
+        span: 'wide',
+      },
+      {
+        id: 'eq-subtitles-ab',
+        index: '06',
+        title: 'Multi-Band EQ, Subtitles, A–B Loop & Sleep Timer',
+        subtitle: 'Studio-grade playback controls built in',
+        description:
+          'Fine-tune audio with a multi-band equalizer and playback speed presets, load external .SRT, .VTT, and .ASS/.SSA subtitle tracks with clean synchronization, repeat sections precisely with A–B looping, and wind down with built-in sleep timers.',
+        specs: [
+          'Multi-Band Equalizer',
+          'SRT / VTT / ASS / SSA Subtitles',
+          'Precision A–B Section Loop',
+          'Built-In Sleep Timer',
+        ],
+        span: 'standard',
+      },
+      {
+        id: 'adaptive-workspace-m3u',
+        index: '07',
+        title: 'Adaptive Desktop, Tablet, Foldable Workspace & M3U8 Playlists',
+        subtitle: 'Seamless continuity across every screen posture',
+        description:
+          'Automatically adapts from portrait phones to unfolded foldables (supporting both Book and Tabletop hinge postures), tablets, and desktop windows with side-by-side browsing and playback. Import and export standard M3U/M3U8 playlists stored inside a dedicated playlist folder in your device’s Documents directory.',
+        specs: [
+          'Book & Tabletop Foldable Postures',
+          'Tablet & Desktop Split Workspace',
+          'M3U / M3U8 Import & Export',
+          'Local-First Playlist Storage',
+        ],
+        span: 'wide',
+      },
+    ],
+    gestures: [
+      {
+        surface: 'Video Stage',
+        gesture: 'Press & Hold',
+        action: 'Temporarily accelerate playback to 2× speed until released',
+      },
+      {
+        surface: 'Video Stage',
+        gesture: 'Left-Edge Vertical Drag',
+        action: 'Adjust screen brightness smoothly with instant readout',
+      },
+      {
+        surface: 'Video Stage',
+        gesture: 'Right-Edge Vertical Drag',
+        action: 'Adjust media volume smoothly with instant readout',
+      },
+      {
+        surface: 'Video Stage',
+        gesture: 'Horizontal Drag / Double-Tap Sides',
+        action: 'Precision scrub seek or jump backward/forward by 10 seconds',
+      },
+      {
+        surface: 'Cover Art',
+        gesture: 'Swipe Left / Right',
+        action: 'Switch seamlessly to the next or previous item in your queue',
+      },
+      {
+        surface: 'Cover Art',
+        gesture: 'Double-Tap Center / Vertical Drag',
+        action: 'Toggle Play / Pause immediately or adjust audio listening volume',
+      },
+      {
+        surface: 'Floating PiP',
+        gesture: 'Drag Anywhere / Tap Presets',
+        action: 'Reposition the floating window or cycle Small, Medium, and Large 16:9 sizes',
+      },
+      {
+        surface: 'Floating PiP',
+        gesture: 'Tap Expand / Close',
+        action: 'Return directly to the full player or dismiss the floating overlay cleanly',
+      },
+    ],
+    permissions: [
+      {
+        permission: 'INTERNET & ACCESS_NETWORK_STATE',
+        scope: 'All Android Versions',
+        requirement: 'Required',
+        purpose:
+          'Connects strictly to user-initiated media stream URLs (HTTPS, HLS, DASH, SmoothStreaming, RTSP) and detects connectivity changes to pause or retry streams gracefully.',
+        safeguard:
+          'Zero developer servers, zero analytics, and encrypted HTTPS enforced by default with unencrypted HTTP disabled. If you play only local files, Cine Player sends zero network requests.',
+      },
+      {
+        permission: 'RECORD_AUDIO',
+        scope: 'All Android Versions',
+        requirement: 'Not Requested',
+        purpose:
+          'Explicitly NOT declared. Cine Player’s live 24-bar audio spectrum visualizer reads internal playback PCM samples directly without accessing your device microphone.',
+        safeguard:
+          'OS-enforced microphone isolation guarantees the app can never record voice or ambient room audio.',
+      },
+      {
+        permission: 'READ_MEDIA_VIDEO / READ_MEDIA_AUDIO / READ_MEDIA_VISUAL_USER_SELECTED',
+        scope: 'Android 13+ (Selected Visual Media on Android 14+)',
+        requirement: 'Required',
+        purpose:
+          'Discovers and plays local videos and audio tracks stored on your device, including partial selected-media access on Android 14+.',
+        safeguard:
+          'Strictly local-first scoped access. Media catalogs and thumbnails stay inside private on-device storage and are never uploaded.',
+      },
+      {
+        permission: 'READ_EXTERNAL_STORAGE',
+        scope: 'Android 12 and below only',
+        requirement: 'Legacy Android Only',
+        purpose:
+          'Provides read-only access to local media files and external subtitle tracks on legacy Android versions prior to granular media permissions.',
+        safeguard: 'Automatically inactive on Android 13 and newer operating systems.',
+      },
+      {
+        permission: 'SYSTEM_ALERT_WINDOW',
+        scope: 'All Android Versions',
+        requirement: 'Optional (On-Demand)',
+        purpose:
+          'Requested only when the user explicitly opens the resizable floating Picture-in-Picture (PiP) overlay window above other apps.',
+        safeguard:
+          'Never requested at launch. Declining leaves full-screen, background audio, streaming, and Private Vault features completely functional.',
+      },
+      {
+        permission: 'FOREGROUND_SERVICE & FOREGROUND_SERVICE_MEDIA_PLAYBACK',
+        scope: 'All Android Versions',
+        requirement: 'Required',
+        purpose:
+          'Keeps audio, video-audio, and user-initiated streams playing reliably when the screen turns off or while multitasking.',
+        safeguard: 'Scoped exclusively to active user-initiated media playback sessions.',
+      },
+      {
+        permission: 'WAKE_LOCK',
+        scope: 'All Android Versions',
+        requirement: 'Required',
+        purpose:
+          'Prevents display sleep during video playback and avoids audio dropouts when listening with the screen off.',
+        safeguard: 'Released automatically when playback pauses or finishes.',
+      },
+      {
+        permission: 'POST_NOTIFICATIONS',
+        scope: 'Android 13+',
+        requirement: 'Optional (On-Demand)',
+        purpose:
+          'Shows native media transport controls (play, pause, seek, skip) in the notification shade and lock screen.',
+        safeguard: 'Used solely for active playback controls—never for promotional spam.',
+      },
+    ],
+    securitySafeguards: [
+      'Zero developer servers, zero behavioral analytics, and zero telemetry collection.',
+      'Encrypted HTTPS enforced by default for network streams; unencrypted HTTP cleartext traffic is disabled.',
+      'Private Vault items stay in isolated app-private internal storage hidden from system gallery apps and excluded from OS cloud backups and device transfers.',
+      'Vault PIN secured with salted PBKDF2 hashing (100,000 iterations), exponential brute-force lockout protection, and optional biometric unlock.',
+      'Screenshot and screen-recording blocking activates automatically while viewing Private Vault content, plus auto-lock when backgrounded.',
+      'Live 24-bar audio visualizer operates on internal playback audio—RECORD_AUDIO microphone permission is never requested.',
+      'Floating Picture-in-Picture overlay permission is requested strictly on demand when the user chooses to pop out a video.',
+      'Zero ads active in the current launch-prep build; any future monetization updates will be disclosed transparently before release.',
+    ],
+    storeDistribution: [
+      {
+        name: 'Official alloy store Telegram Channel (@alloy_v1)',
+        status: 'Verified Official',
+        regionNote: 'Sole verified release announcements & launch-prep updates',
+        url: 'https://t.me/alloy_v1',
+        verificationNote:
+          'Follow @alloy_v1 for exact Palm Store launch dates, release notes, and verified official store links.',
+      },
+      {
+        name: 'Palm Store',
+        status: 'Launch Prep — Coming First',
+        regionNote: 'Initial Launch Platform — Final launch preparation underway',
+        url: null,
+        verificationNote:
+          'Coming soon as Cine Player’s very first launch platform. A verified link will be published here as soon as the listing goes live.',
+      },
+      {
+        name: 'Google Play',
+        status: 'Pending Verification',
+        regionNote: 'Planned second rollout after Palm Store — Track updates on @alloy_v1',
+        url: null,
+        verificationNote:
+          'Not yet live. A verified store link will be published here only after review and approval complete.',
+      },
+      {
+        name: 'Samsung Galaxy Store',
+        status: 'Pending Verification',
+        regionNote: 'Official Store Listing: Pending Verification — Track updates on @alloy_v1',
+        url: null,
+        verificationNote:
+          'Not yet live. A verified store link will be published here only after review and approval complete.',
+      },
+      {
+        name: 'Amazon Appstore',
+        status: 'Pending Verification',
+        regionNote: 'Official Store Listing: Pending Verification — Track updates on @alloy_v1',
+        url: null,
+        verificationNote:
+          'Not yet live. A verified store link will be published here only after review and approval complete.',
+      },
+      {
+        name: 'Huawei AppGallery',
+        status: 'Pending Verification',
+        regionNote: 'Official Store Listing: Pending Verification — Track updates on @alloy_v1',
+        url: null,
+        verificationNote:
+          'Not yet live. A verified store link will be published here only after review and approval complete.',
+      },
+    ],
+    versionHistory: [
+      {
+        version: '1.0.0',
+        releaseDate: 'Coming Soon · Launch Prep',
+        status: 'Coming Soon',
+        headline: 'Initial Launch-Prep Release — Palm Store First, Then Google Play',
+        compatibility: 'Android 7.0+ · Phones, Tablets, Foldables & Desktop Windows',
+        highlights: [
+          'Universal Video & Adaptive Streaming: Smooth local playback (MP4, MKV, WebM, MOV, AVI, TS, 3GP, M4V) plus user-initiated encrypted HTTPS, HLS (.m3u8), DASH (.mpd), SmoothStreaming, and RTSP streams.',
+          'Dedicated Audio Mode & Zero-Permission Spectrum: Background listening for FLAC, Opus, MP3, M4A, WAV, and video audio with a live 24-bar visualizer that never requests microphone access.',
+          'Private Vault Security: Isolated app-private internal storage hidden from galleries, salted PBKDF2 PIN (100,000 iterations), exponential brute-force lockout, optional biometrics, auto-lock, and screenshot blocking.',
+          'Resizable Floating Picture-in-Picture Overlay: Draggable 16:9 floating window with Small, Medium, and Large presets backed by on-demand overlay permission.',
+          'Precision Gestures & Hold-for-2× Speed: Left-edge brightness drag, right-edge volume drag, double-tap ±10s seek, pinch-to-zoom, and hold-for-2× playback speed.',
+          'Multi-Band EQ, Subtitles, A–B Loop & Sleep Timer: External SRT/VTT/ASS/SSA subtitle support, multi-band equalizer, section looping, and sleep timers.',
+          'Adaptive Foldable/Desktop Workspace & M3U8 Playlists: Book & Tabletop hinge postures, wide split desktop layouts, and M3U/M3U8 playlist import/export.',
+        ],
+        privacyChanges:
+          'Initial privacy baseline: zero developer servers, zero ads in current launch-prep build (future monetization not yet finalized), INTERNET strictly for user-initiated encrypted streams, RECORD_AUDIO not requested, and cloud backup/transfer excluded.',
+      },
+    ],
+    launchArticleSlug: 'cine-player-v1-0-0-coming-soon',
+  },
 ];
 
 export const NEWS_ARTICLES: NewsArticle[] = [
+  {
+    slug: 'cine-player-v1-0-0-coming-soon',
+    title:
+      'Coming Soon: Cine Player v1.0.0 — Universal Video, Streaming & Private Vault on Palm Store',
+    subtitle:
+      'An @alloy release in final launch preparation for Palm Store first, followed by Google Play—combining adaptive HTTPS streaming, zero-permission live audio visuals, and a PBKDF2-protected Private Vault.',
+    category: 'Releases',
+    publishedAt: '2026-12-22',
+    publishedLabel: 'December 22, 2026',
+    readTime: '4 min read',
+    relatedAppSlug: 'cine-player',
+    summary:
+      'Cine Player v1.0.0 enters final launch preparation as an upcoming @alloy release on alloy store—launching first on Palm Store, followed by Google Play—with zero developer servers, stream-only encrypted HTTPS access, and a dedicated Private Vault.',
+    keyTakeaways: [
+      'Launch Roadmap: Launching first on Palm Store, followed by Google Play—no external store links are live yet.',
+      'Universal Playback & Streaming: Local MP4/MKV/WebM/AVI/FLAC/Opus/MP3 files plus user-initiated encrypted HTTPS, HLS, DASH, and RTSP streams.',
+      'Private Vault & Zero-Permission Spectrum: PBKDF2 PIN + biometrics with screenshot blocking, plus live 24-bar audio visualization without RECORD_AUDIO.',
+      'Transparent Privacy: Zero developer servers, zero ads in the current launch-prep build (future monetization not yet finalized), and OS backups excluded.',
+    ],
+    sections: [
+      {
+        heading: 'Palm Store First, Followed by Google Play',
+        paragraphs: [
+          'As alloy store moves into final launch preparation across our catalog, Cine Player v1.0.0 is our upcoming universal video and streaming companion designed for Android 7.0+ phones, tablets, foldables, and desktop windows. Our initial launch platform will be Palm Store, followed by Google Play and additional official stores.',
+          'We never publish placeholder or unverified store links. Track official launch dates and verified store URLs solely through this website and our official Telegram channel (@alloy_v1).',
+        ],
+      },
+      {
+        heading: 'Universal Playback, Floating PiP & Precision Gestures',
+        paragraphs: [
+          'Cine Player unites local video and audio libraries with adaptive user-initiated streaming (HLS .m3u8, DASH .mpd, SmoothStreaming, and RTSP). Encrypted HTTPS is enforced by default, with unencrypted HTTP disabled.',
+          'Everyday playback is built for speed: switch into Dedicated Audio Mode with a live 24-bar spectrum, pop out a resizable Small/Medium/Large 16:9 Floating PiP window on demand, use edge brightness and volume drags or press-and-hold 2× speed, shape sound with the multi-band equalizer, load SRT/VTT/ASS/SSA subtitles, loop A–B sections, and import or export M3U/M3U8 playlists.',
+        ],
+      },
+      {
+        heading: 'How Cine Player’s Privacy Differs from Zema Music Player',
+        paragraphs: [
+          'Zema Music Player remains 100% air-gapped with zero INTERNET permission for strictly offline music listening. Because Cine Player lets users open live HTTPS/HLS/DASH/RTSP streams, it requests INTERNET and ACCESS_NETWORK_STATE strictly for those user-initiated connections—with zero developer servers and zero behavioral tracking.',
+        ],
+        bullets: [
+          'Private Vault uses isolated app-private internal storage hidden from galleries, salted PBKDF2 PIN hashing (100,000 iterations), brute-force lockout protection, optional biometric unlock, auto-lock, and screenshot/recording blocking.',
+          'RECORD_AUDIO is NOT requested—the live 24-bar audio visualizer reads internal playback audio directly without touching your microphone.',
+          'Sensitive vault files, settings, playback history, and playlists are excluded from OS cloud backups and device-transfer extraction.',
+          'Monetization disclosure: zero ads are active in the current launch-prep build; future monetization is not yet finalized and will be disclosed clearly prior to rollout.',
+        ],
+      },
+    ],
+  },
   {
     slug: 'zema-music-player-v1-1-update',
     title:
@@ -602,7 +1129,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
         heading: 'First-Party Accountability',
         paragraphs: [
           'Software trust erodes when apps quietly change ownership or bundle undocumented third-party tracking SDKs. alloy store publishes exclusively under its own official store accounts and never builds, sells, or white-labels software for external entities.',
-          'Each product page links directly to a dedicated compliance route formatted for both everyday users and official store reviewers at Samsung Galaxy Store, Amazon Appstore, Huawei AppGallery, and Google Play.',
+          'Each product page links directly to a dedicated compliance route formatted for both everyday users and official store reviewers at Palm Store, Google Play, Samsung Galaxy Store, Amazon Appstore, and Huawei AppGallery.',
         ],
       },
       {

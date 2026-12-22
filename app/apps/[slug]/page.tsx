@@ -7,6 +7,7 @@ import {
   ArrowUpRight,
   CheckCircle2,
   Clock,
+  Globe,
   Hand,
   Lock,
   Send,
@@ -36,11 +37,15 @@ export async function generateMetadata({
     return { title: 'Application Not Found' };
   }
 
+  const isComingSoon = app.releaseStatus.startsWith('Coming Soon');
+
   return {
-    title: `${app.name} (v${app.latestVersion}) — Official Storefront`,
+    title: isComingSoon
+      ? `${app.name} (v${app.latestVersion}) — Coming Soon`
+      : `${app.name} (v${app.latestVersion}) — Official Storefront`,
     description: app.shortDescription,
     openGraph: {
-      title: `${app.name} on ${STUDIO_IDENTITY.brand} — Official Storefront`,
+      title: `${app.name} on ${STUDIO_IDENTITY.brand} — ${isComingSoon ? 'Coming Soon' : 'Official Storefront'}`,
       description: app.shortDescription,
       type: 'website',
     },
@@ -61,7 +66,8 @@ export default async function AppStorefrontPage({ params }: AppStorefrontPagePro
   }
 
   const softwareJsonLd = buildSoftwareApplicationJsonLd(app);
-  const gestureGroups = ['Cover Art', 'Portrait Mini-Player', 'Landscape Minimized Orb'] as const;
+  const isComingSoon = app.releaseStatus.startsWith('Coming Soon');
+  const gestureGroups = Array.from(new Set(app.gestures.map((g) => g.surface)));
 
   return (
     <>
@@ -81,7 +87,9 @@ export default async function AppStorefrontPage({ params }: AppStorefrontPagePro
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-[#A8A8B2]">
-                <span className="text-[#34A853]">Latest Release · v{app.latestVersion}</span>
+                <span className={isComingSoon ? 'text-[#F59E0B]' : 'text-[#34A853]'}>
+                  {app.releaseStatus} · v{app.latestVersion}
+                </span>
                 <span aria-hidden="true">·</span>
                 <span className="text-[#4C8BF5]">
                   By {STUDIO_IDENTITY.signature} on {STUDIO_IDENTITY.brand}
@@ -108,7 +116,7 @@ export default async function AppStorefrontPage({ params }: AppStorefrontPagePro
                   className="inline-flex items-center gap-2 rounded-lg bg-[#F3F3F5] px-5 py-3 text-xs font-semibold text-[#111113] transition-colors hover:bg-white"
                 >
                   <Send className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Verified Links on Telegram ({STUDIO_IDENTITY.telegramHandle})</span>
+                  <span>Track Launch on Telegram ({STUDIO_IDENTITY.telegramHandle})</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
 
@@ -124,7 +132,11 @@ export default async function AppStorefrontPage({ params }: AppStorefrontPagePro
                   href={`/news/${app.launchArticleSlug}`}
                   className="inline-flex items-center gap-1.5 px-2 py-2 text-xs font-medium text-[#A8A8B2] transition-colors hover:text-[#F3F3F5]"
                 >
-                  <span>Read v{app.latestVersion} Release Notes</span>
+                  <span>
+                    {isComingSoon
+                      ? 'Read Launch Preview'
+                      : `Read v${app.latestVersion} Release Notes`}
+                  </span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </div>
@@ -132,13 +144,23 @@ export default async function AppStorefrontPage({ params }: AppStorefrontPagePro
 
             <div className="lg:col-span-4">
               <div className="rounded-xl border border-white/[0.08] bg-[#1E1E21] p-5">
-                <div className="flex items-center gap-2 font-mono text-xs text-[#34A853]">
-                  <WifiOff className="h-4 w-4" aria-hidden="true" />
-                  <span>Air-Gapped Spec Sheet</span>
+                <div
+                  className={`flex items-center gap-2 font-mono text-xs ${
+                    app.isAirGapped ? 'text-[#34A853]' : 'text-[#4C8BF5]'
+                  }`}
+                >
+                  {app.isAirGapped ? (
+                    <WifiOff className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <Globe className="h-4 w-4" aria-hidden="true" />
+                  )}
+                  <span>
+                    {app.isAirGapped ? 'Air-Gapped Spec Sheet' : 'Privacy & Streaming Spec Sheet'}
+                  </span>
                 </div>
                 <dl className="mt-4 space-y-3 text-xs">
                   <div className="border-b border-white/[0.06] pb-2.5">
-                    <dt className="font-mono text-[#8E8E98]">Network Permission</dt>
+                    <dt className="font-mono text-[#8E8E98]">Network Posture</dt>
                     <dd className="mt-0.5 font-medium text-[#F3F3F5]">{app.networkPosture}</dd>
                   </div>
                   <div className="border-b border-white/[0.06] pb-2.5">
@@ -154,7 +176,19 @@ export default async function AppStorefrontPage({ params }: AppStorefrontPagePro
                     <dd className="mt-1 font-mono text-[11px] leading-relaxed text-[#A8A8B2]">
                       Audio: {app.supportedAudioFormats.join(' · ')}
                       <br />
-                      Video-Audio: {app.supportedVideoFormats.join(' · ')}
+                      Video: {app.supportedVideoFormats.join(' · ')}
+                      {app.supportedStreamProtocols && app.supportedStreamProtocols.length > 0 && (
+                        <>
+                          <br />
+                          Streams: {app.supportedStreamProtocols.join(' · ')}
+                        </>
+                      )}
+                      {app.supportedSubtitles && app.supportedSubtitles.length > 0 && (
+                        <>
+                          <br />
+                          Subtitles: {app.supportedSubtitles.join(' · ')}
+                        </>
+                      )}
                     </dd>
                   </div>
                 </dl>
@@ -206,7 +240,9 @@ export default async function AppStorefrontPage({ params }: AppStorefrontPagePro
             id="features-heading"
             className="mt-2 text-2xl font-semibold tracking-tight text-[#F3F3F5] sm:text-3xl"
           >
-            Engineered for local ownership, acoustics, and multi-device speed
+            {app.isAirGapped
+              ? 'Engineered for local ownership, acoustics, and multi-device speed'
+              : 'Engineered for universal playback, secure streaming, and private storage'}
           </h2>
 
           <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-12">
@@ -253,7 +289,9 @@ export default async function AppStorefrontPage({ params }: AppStorefrontPagePro
             id="gestures-heading"
             className="mt-2 text-2xl font-semibold tracking-tight text-[#F3F3F5] sm:text-3xl"
           >
-            Cover-art, mini-player, and landscape orb gesture guide
+            {app.isAirGapped
+              ? 'Cover-art, mini-player, and landscape orb gesture guide'
+              : 'Video stage, cover-art, and floating PiP gesture guide'}
           </h2>
 
           <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -299,7 +337,7 @@ export default async function AppStorefrontPage({ params }: AppStorefrontPagePro
                 id="distribution-heading"
                 className="mt-2 text-2xl font-semibold tracking-tight text-[#F3F3F5] sm:text-3xl"
               >
-                Official store channels &amp; authenticity verification
+                Official store channels &amp; launch roadmap
               </h2>
             </div>
             <Link
@@ -314,20 +352,27 @@ export default async function AppStorefrontPage({ params }: AppStorefrontPagePro
           <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {app.storeDistribution.map((store, idx) => {
               const isVerified = store.status === 'Verified Official';
+              const isLaunchFirst = store.status === 'Launch Prep — Coming First';
               return (
                 <div
                   key={store.name}
                   className={`flex flex-col justify-between rounded-xl border p-5 ${
                     idx === 0
                       ? 'border-[#34A853]/30 bg-[#222226] md:col-span-2 lg:col-span-2'
-                      : 'border-white/[0.08] bg-[#1E1E21]'
+                      : isLaunchFirst
+                        ? 'border-[#F59E0B]/35 bg-[#22201C]'
+                        : 'border-white/[0.08] bg-[#1E1E21]'
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span
                         className={`font-mono text-[11px] ${
-                          isVerified ? 'text-[#34A853]' : 'text-[#A8A8B2]'
+                          isVerified
+                            ? 'text-[#34A853]'
+                            : isLaunchFirst
+                              ? 'text-[#F59E0B]'
+                              : 'text-[#A8A8B2]'
                         }`}
                       >
                         {store.status}
@@ -335,7 +380,12 @@ export default async function AppStorefrontPage({ params }: AppStorefrontPagePro
                       {isVerified ? (
                         <ShieldCheck className="h-4 w-4 text-[#34A853]" aria-hidden="true" />
                       ) : (
-                        <Clock className="h-4 w-4 text-[#8E8E98]" aria-hidden="true" />
+                        <Clock
+                          className={`h-4 w-4 ${
+                            isLaunchFirst ? 'text-[#F59E0B]' : 'text-[#8E8E98]'
+                          }`}
+                          aria-hidden="true"
+                        />
                       )}
                     </div>
                     <h3 className="mt-2 text-sm font-semibold text-[#F3F3F5]">{store.name}</h3>
@@ -391,7 +441,7 @@ export default async function AppStorefrontPage({ params }: AppStorefrontPagePro
             </div>
             <p className="font-mono text-xs text-[#8E8E98]">
               Non-destructive release record · {app.versionHistory.length}{' '}
-              {app.versionHistory.length === 1 ? 'Release' : 'Releases'} Archived
+              {app.versionHistory.length === 1 ? 'Entry' : 'Releases'} Recorded
             </p>
           </div>
 
@@ -407,8 +457,9 @@ export default async function AppStorefrontPage({ params }: AppStorefrontPagePro
                   Transparent App Store Permissions Compliance
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-[#A8A8B2]">
-                  Review every declared Android permission—including why INTERNET is omitted and why
-                  optional RECORD_AUDIO never uses your microphone.
+                  {app.isAirGapped
+                    ? 'Review every declared Android permission—including why INTERNET is omitted and why optional RECORD_AUDIO never uses your microphone.'
+                    : 'Review every declared Android permission—including why INTERNET is restricted to user-initiated encrypted streams, why RECORD_AUDIO is not requested, and how the Private Vault protects local media.'}
                 </p>
               </div>
             </div>

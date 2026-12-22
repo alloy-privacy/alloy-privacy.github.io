@@ -91,12 +91,14 @@ export default function NewsroomFeed({ articles }: NewsroomFeedProps) {
               <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/[0.06] pt-4">
                 <Link
                   href={`/news/${article.slug}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F3F3F5] transition-colors hover:text-[#4C8BF5]"
+                  className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-[#F3F3F5] transition-colors hover:text-[#4C8BF5]"
                 >
                   <span>Read full article</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
-                <span className="font-mono text-[11px] text-[#8E8E98]">/news/{article.slug}</span>
+                <span className="truncate font-mono text-[11px] text-[#8E8E98]">
+                  /news/{article.slug}
+                </span>
               </div>
             </article>
           ))}

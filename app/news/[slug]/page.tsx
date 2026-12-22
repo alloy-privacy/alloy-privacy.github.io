@@ -158,8 +158,15 @@ export default async function NewsArticlePage({ params }: NewsArticlePageProps) 
             <div className="sticky top-24 space-y-6">
               {relatedApp && (
                 <div className="rounded-xl border border-white/[0.1] bg-[#1E1E21] p-6">
-                  <p className="font-mono text-xs text-[#34A853]">
-                    Featured Release · v{relatedApp.latestVersion} · By {STUDIO_IDENTITY.signature}
+                  <p
+                    className={`font-mono text-xs ${
+                      relatedApp.releaseStatus.startsWith('Coming Soon')
+                        ? 'text-[#F59E0B]'
+                        : 'text-[#34A853]'
+                    }`}
+                  >
+                    {relatedApp.releaseStatus} · v{relatedApp.latestVersion} · By{' '}
+                    {STUDIO_IDENTITY.signature}
                   </p>
                   <h2 className="mt-1.5 text-lg font-semibold text-[#F3F3F5]">
                     {relatedApp.name}
