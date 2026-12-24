@@ -11,6 +11,7 @@ export default function SiteFooter() {
           <div className="lg:col-span-5">
             <Link
               href="/"
+              prefetch={false}
               className="inline-flex items-baseline gap-2.5 transition-opacity hover:opacity-85"
             >
               <span className="font-display text-2xl font-semibold tracking-tight text-[#F3F3F5]">
@@ -45,23 +46,24 @@ export default function SiteFooter() {
               </h2>
               <ul className="mt-3 space-y-2.5 text-sm text-[#A8A8B2]">
                 <li>
-                  <Link href="/" className="transition-colors hover:text-[#F3F3F5]">
+                  <Link href="/" prefetch={false} className="transition-colors hover:text-[#F3F3F5]">
                     Studio Home
                   </Link>
                 </li>
                 <li>
-                  <Link href="/apps/zema" className="transition-colors hover:text-[#F3F3F5]">
+                  <Link href="/apps/zema" prefetch={false} className="transition-colors hover:text-[#F3F3F5]">
                     Zema Music Player
                   </Link>
                 </li>
                 <li>
-                  <Link href="/apps/cine-player" className="transition-colors hover:text-[#F3F3F5]">
+                  <Link href="/apps/cine-player" prefetch={false} className="transition-colors hover:text-[#F3F3F5]">
                     Cine Player (In Development)
                   </Link>
                 </li>
                 <li>
                   <Link
                     href="/news/cine-player-v1-0-0-coming-soon"
+                    prefetch={false}
                     className="transition-colors hover:text-[#F3F3F5]"
                   >
                     Cine Player Preview
@@ -69,10 +71,11 @@ export default function SiteFooter() {
                 </li>
                 <li>
                   <Link
-                    href="/news/zema-music-player-v1-1-update"
+                    href="/news/zema-music-player-v1-2-update"
+                    prefetch={false}
                     className="transition-colors hover:text-[#F3F3F5]"
                   >
-                    Zema v1.1 Pre-Launch
+                    Zema v1.2 Pre-Launch
                   </Link>
                 </li>
               </ul>
@@ -84,13 +87,14 @@ export default function SiteFooter() {
               </h2>
               <ul className="mt-3 space-y-2.5 text-sm text-[#A8A8B2]">
                 <li>
-                  <Link href="/privacy" className="transition-colors hover:text-[#F3F3F5]">
+                  <Link href="/privacy" prefetch={false} className="transition-colors hover:text-[#F3F3F5]">
                     Master Privacy Policy
                   </Link>
                 </li>
                 <li>
                   <Link
                     href="/apps/zema/privacy"
+                    prefetch={false}
                     className="transition-colors hover:text-[#F3F3F5]"
                   >
                     Zema Permissions
@@ -99,6 +103,7 @@ export default function SiteFooter() {
                 <li>
                   <Link
                     href="/apps/cine-player/privacy"
+                    prefetch={false}
                     className="transition-colors hover:text-[#F3F3F5]"
                   >
                     Cine Player Privacy
@@ -107,6 +112,7 @@ export default function SiteFooter() {
                 <li>
                   <Link
                     href="/news/alloy-zero-server-privacy-charter"
+                    prefetch={false}
                     className="transition-colors hover:text-[#F3F3F5]"
                   >
                     Verification Charter

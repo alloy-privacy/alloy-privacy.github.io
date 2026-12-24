@@ -203,9 +203,23 @@ export function extractLatestReleaseData(options?: {
     Boolean(relatedApp) &&
     (targetArticle.category === 'Version Updates' || targetArticle.category === 'Releases');
 
+  const titleAndSlugLower = `${targetArticle.title} ${targetArticle.slug}`.toLowerCase();
+  const matchedVersionEntry =
+    isAppAnnouncement && relatedApp
+      ? relatedApp.versionHistory.find((entry) => {
+          const normalized = normalizeVersion(entry.version).toLowerCase();
+          const slugified = normalized.replace(/\./g, '-');
+          return (
+            titleAndSlugLower.includes(normalized) ||
+            titleAndSlugLower.includes(slugified)
+          );
+        })
+      : undefined;
+
   const latestVersionEntry =
     isAppAnnouncement && relatedApp
-      ? (relatedApp.versionHistory.find((entry) => entry.status === 'Ready for Launch') ??
+      ? (matchedVersionEntry ??
+        relatedApp.versionHistory.find((entry) => entry.status === 'Ready for Launch') ??
         relatedApp.versionHistory[0])
       : undefined;
 

@@ -46,8 +46,56 @@ test('escapeMarkdownV2Url escapes only backslash and closing paren while preserv
   assert.throws(() => escapeMarkdownV2Url('http://insecure.example.com'));
 });
 
-test('extractLatestReleaseData dynamically pulls newest Newsroom article (Cine Player v1.0.0 teaser) with non-air-gapped studio blockquote', () => {
+test('extractLatestReleaseData dynamically pulls newest Newsroom article (Zema Music Player v1.2) with air-gapped blockquote', () => {
   const data = extractLatestReleaseData();
+  assert.equal(
+    data.headline,
+    'Zema Music Player v1.2: Synced Lyrics, Smart Playlists, 5 Home Widgets & ReplayGain'
+  );
+  assert.equal(data.category, 'Version Updates');
+  assert.equal(data.version, 'v1.2');
+  assert.equal(
+    data.articleUrl,
+    'https://alloy-privacy.github.io/news/zema-music-player-v1-2-update'
+  );
+  assert.equal(data.telegramHandle, '@alloy_v1');
+  assert.equal(data.highlights.length, 5);
+  assert.equal(
+    data.blockquote,
+    '100% Air-Gapped • Zero Ads • Zero Developer Servers'
+  );
+
+  const message = formatTelegramMarkdownV2(data);
+  const lines = message.split('\n');
+  assert.equal(
+    lines[0],
+    '🚀 *Zema Music Player v1\\.2: Synced Lyrics, Smart Playlists, 5 Home Widgets & ReplayGain*'
+  );
+  assert.equal(lines[1], '_By @alloy • alloy store • Version Updates_');
+  assert.equal(lines[2], '');
+  assertNoUnescapedReservedChars(lines[3], 'summary line');
+  assert.ok(message.includes('> 🔒 _100% Air\\-Gapped • Zero Ads • Zero Developer Servers_'));
+  assert.ok(
+    message.includes(
+      '📖 [Read Full Release Notes & Changelog](https://alloy-privacy.github.io/news/zema-music-player-v1-2-update)'
+    )
+  );
+  assert.ok(message.includes('📢 Channel: @alloy\\_v1'));
+  assert.ok(message.length < 4096);
+
+  const payload = buildTelegramPayload('@alloy_v1', message);
+  assert.deepEqual(payload, {
+    chat_id: '@alloy_v1',
+    text: message,
+    parse_mode: 'MarkdownV2',
+    disable_web_page_preview: false,
+  });
+});
+
+test('extractLatestReleaseData formats Cine Player v1.0.0 teaser accurately when selected by slug', () => {
+  const data = extractLatestReleaseData({
+    articleSlug: 'cine-player-v1-0-0-coming-soon',
+  });
   assert.equal(
     data.headline,
     'In Active Development: Cine Player v1.0.0 — Pre-Release Preview (Specs Subject to Change)'
@@ -58,8 +106,6 @@ test('extractLatestReleaseData dynamically pulls newest Newsroom article (Cine P
     data.articleUrl,
     'https://alloy-privacy.github.io/news/cine-player-v1-0-0-coming-soon'
   );
-  assert.equal(data.telegramHandle, '@alloy_v1');
-  assert.equal(data.highlights.length, 5);
   assert.equal(
     data.blockquote,
     'Zero Developer Servers • First-Party Publishing • Transparent Permissions'
@@ -72,7 +118,7 @@ test('extractLatestReleaseData dynamically pulls newest Newsroom article (Cine P
   assert.ok(message.length < 4096);
 });
 
-test('formatTelegramMarkdownV2 formats Zema Music Player v1.1 accurately when selected by slug', () => {
+test('formatTelegramMarkdownV2 formats archived Zema Music Player v1.1 accurately when selected by slug', () => {
   const data = extractLatestReleaseData({
     articleSlug: 'zema-music-player-v1-1-update',
     highlightLimit: 4,
@@ -104,14 +150,6 @@ test('formatTelegramMarkdownV2 formats Zema Music Player v1.1 accurately when se
     '📖 [Read Full Release Notes & Changelog](https://alloy-privacy.github.io/news/zema-music-player-v1-1-update)'
   );
   assert.equal(lines[13], '📢 Channel: @alloy\\_v1');
-
-  const payload = buildTelegramPayload('@alloy_v1', message);
-  assert.deepEqual(payload, {
-    chat_id: '@alloy_v1',
-    text: message,
-    parse_mode: 'MarkdownV2',
-    disable_web_page_preview: false,
-  });
   assert.ok(message.length < 4096);
 });
 

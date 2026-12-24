@@ -34,21 +34,29 @@ test('anti-scraping support email assembles accurately on demand without leaking
   assert.equal(getRedactedSupportHint().includes('@gmail.com'), false);
 });
 
-test('Zema Music Player catalog promotes v1.1 while preserving v1.0 history, air-gapped posture, and honest launch prep', () => {
+test('Zema Music Player catalog promotes v1.2 while preserving v1.1 and v1.0 history, air-gapped posture, and honest launch prep', () => {
   assert.equal(STUDIO_IDENTITY.defaultBaseUrl, 'https://alloy-privacy.github.io');
 
   const zema = getAppBySlug('zema');
   assert.ok(zema, 'Zema app must exist in catalog');
-  assert.equal(zema.latestVersion, '1.1');
+  assert.equal(zema.latestVersion, '1.2');
   assert.equal(zema.releaseStatus, 'Completed • Ready for Store Launch');
   assert.equal(zema.isAirGapped, true);
-  assert.equal(zema.launchArticleSlug, 'zema-music-player-v1-1-update');
-  assert.ok(zema.versionHistory.length >= 2, 'Past releases must be preserved non-destructively');
-  assert.equal(zema.versionHistory[0]?.version, '1.1');
+  assert.equal(zema.launchArticleSlug, 'zema-music-player-v1-2-update');
+  assert.equal(zema.features.length, 8);
+  assert.ok(zema.versionHistory.length >= 3, 'Past releases must be preserved non-destructively');
+  assert.equal(zema.versionHistory[0]?.version, '1.2');
   assert.equal(zema.versionHistory[0]?.status, 'Ready for Launch');
-  assert.equal(zema.versionHistory[0]?.highlights.length, 13);
-  assert.equal(zema.versionHistory[1]?.version, '1.0');
+  assert.equal(zema.versionHistory[0]?.highlights.length, 14);
+  assert.equal(zema.versionHistory[1]?.version, '1.1');
   assert.equal(zema.versionHistory[1]?.status, 'Archived');
+  assert.equal(zema.versionHistory[1]?.highlights.length, 13);
+  assert.equal(zema.versionHistory[2]?.version, '1.0');
+  assert.equal(zema.versionHistory[2]?.status, 'Archived');
+
+  const writeStoragePerm = zema.permissions.find((p) => p.permission === 'WRITE_EXTERNAL_STORAGE');
+  assert.ok(writeStoragePerm, 'WRITE_EXTERNAL_STORAGE disclosure must be present');
+  assert.equal(writeStoragePerm.scope, 'Android 9 and below only');
 
   const internetPerm = zema.permissions.find((p) => p.permission === 'INTERNET');
   assert.ok(internetPerm, 'INTERNET permission disclosure must be present');
@@ -112,12 +120,21 @@ test('Cine Player v1.0.0 is registered as Coming Soon on Palm Store with accurat
   assert.equal(cine.storeDistribution[2]?.url, null);
 });
 
-test('newsroom lists Cine Player teaser first while preserving Zema v1.1, v1.0 launch, and privacy charter', () => {
-  assert.equal(NEWS_ARTICLES[0]?.slug, 'cine-player-v1-0-0-coming-soon');
-  assert.equal(NEWS_ARTICLES[0]?.category, 'Releases');
+test('newsroom lists Zema v1.2 update first while preserving Cine Player teaser, Zema v1.1, v1.0 launch, and privacy charter', () => {
+  assert.equal(NEWS_ARTICLES[0]?.slug, 'zema-music-player-v1-2-update');
+  assert.equal(NEWS_ARTICLES[0]?.category, 'Version Updates');
+  assert.equal(
+    NEWS_ARTICLES[0]?.title,
+    'Zema Music Player v1.2: Synced Lyrics, Smart Playlists, 5 Home Widgets & ReplayGain'
+  );
+  assert.equal(NEWS_ARTICLES[0]?.publishedAt, '2026-12-23');
+
+  const cineArticle = getNewsBySlug('cine-player-v1-0-0-coming-soon');
+  assert.ok(cineArticle, 'Cine Player teaser article must exist');
+  assert.equal(cineArticle.category, 'Releases');
 
   const v11Article = getNewsBySlug('zema-music-player-v1-1-update');
-  assert.ok(v11Article, 'v1.1 release article must exist');
+  assert.ok(v11Article, 'v1.1 release article must remain intact');
   assert.equal(v11Article.category, 'Version Updates');
 
   const launch = getNewsBySlug('zema-music-player-launch');
@@ -165,7 +182,7 @@ test('JSON-LD schemas contain valid Schema.org entities and official Telegram sa
   const software = buildSoftwareApplicationJsonLd(zema);
   assert.equal(software['@type'], 'SoftwareApplication');
   assert.equal(software.name, 'Zema Music Player');
-  assert.equal(software.softwareVersion, '1.1');
+  assert.equal(software.softwareVersion, '1.2');
   assert.equal(software.author.name, '@alloy');
   assert.equal(software.publisher.name, 'alloy store');
 
@@ -268,6 +285,78 @@ test('zero internal leakage across all public studio data exports (Zema & Cine P
     'Prod. by AI',
     'updateCycleCounter',
     'Documents/alloy/Cine Player',
+    // Zema v1.2 confidential identifiers
+    'k7m9xp',
+    'baseVersionCode',
+    'CI_VERSION_CODE',
+    'GITHUB_RUN_NUMBER',
+    'Zema-Signed-Release',
+    'converted-repo__3__',
+    'values-v27/themes.xml',
+    'themes.xml',
+    'file_paths.xml',
+    'zema_widget_',
+    'widget_zema_',
+    'ic_zema_note',
+    'zema_preferences',
+    'zema_widget_state',
+    'ZemaBackupManager',
+    'ZemaBackupSettings',
+    'ZemaBackupPayload',
+    'ZemaMediaWidgetProvider',
+    'ZemaMiniWidgetProvider',
+    'ZemaControlsWidgetProvider',
+    'ZemaWideWidgetProvider',
+    'ZemaQuickWidgetProvider',
+    'ZemaWidgetRenderer',
+    'LyricsEngine',
+    'ZemaLyricsOverlay',
+    'VideoToAudioEngine',
+    'AudioDspEngine',
+    'ZemaEqPresets',
+    'ZemaSessionCommands',
+    'ZemaPreferencesRepository',
+    'MediaCodec',
+    'MediaExtractor',
+    'MediaMuxer',
+    'BufferInfo',
+    'SAMPLE_FLAG_SYNC',
+    'SAMPLE_FLAG_PARTIAL_FRAME',
+    'SAMPLE_FLAG_ENCRYPTED',
+    'BUFFER_FLAG_KEY_FRAME',
+    'BUFFER_FLAG_PARTIAL_FRAME',
+    'skipSilenceEnabled',
+    'moveMediaItem',
+    'SwipeToDismissBox',
+    'animateItem()',
+    'renamePlaylist',
+    'UnstableApi',
+    'MANAGE_EXTERNAL_STORAGE',
+    'RELATIVE_PATH',
+    'IS_PENDING',
+    'tools:node',
+    'toUri()',
+    'scale()',
+    'dataDir',
+    'noBackupFilesDir',
+    'SMART_MOST_PLAYED_ID',
+    'SMART_RECENTLY_PLAYED_ID',
+    'SMART_RECENTLY_ADDED_ID',
+    'SMART_NEVER_PLAYED_ID',
+    'EXTRA_OPEN_EQUALIZER',
+    'ClipData',
+    'ACTION_SEND',
+    'ACTION_SEND_MULTIPLE',
+    'LoudnessEnhancer',
+    'REPLAYGAIN_TRACK_GAIN',
+    'REPLAYGAIN_ALBUM_GAIN',
+    'R128_TRACK_GAIN',
+    'R128_ALBUM_GAIN',
+    'SYLT',
+    'UNSYNCEDLYRICS',
+    'USLT',
+    'Music/alloy/Zema Music Player',
+    'alloy/Zema Music Player/lyrics',
     // Vendor-neutral advertising policy enforcement
     'AdMob',
     'Google AdMob',

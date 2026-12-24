@@ -76,6 +76,7 @@ export default async function AppStorefrontPage({ params }: AppStorefrontPagePro
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
         <Link
           href="/"
+          prefetch={false}
           className="inline-flex items-center gap-2 text-xs font-medium text-[#A8A8B2] transition-colors hover:text-[#F3F3F5]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
@@ -135,7 +136,8 @@ export default async function AppStorefrontPage({ params }: AppStorefrontPagePro
 
                 <Link
                   href={`/apps/${app.slug}/privacy`}
-                  className="inline-flex items-center gap-2 rounded-lg border border-white/[0.12] bg-[#1E1E21] px-4 py-3 text-xs font-medium text-[#F3F3F5] transition-colors hover:border-white/25 hover:bg-[#252529]"
+                  prefetch={false}
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/[0.12] bg-[#1E1E21] px-4 py-3 text-xs font-medium text-[#F3F3F5] transition-colors hover:border-white/25 hover:bg-[#2D2D2F]"
                 >
                   <Lock className="h-3.5 w-3.5 text-[#34A853]" aria-hidden="true" />
                   <span>Privacy &amp; Permissions Compliance</span>
@@ -143,6 +145,7 @@ export default async function AppStorefrontPage({ params }: AppStorefrontPagePro
 
                 <Link
                   href={`/news/${app.launchArticleSlug}`}
+                  prefetch={false}
                   className="inline-flex items-center gap-1.5 px-2 py-2 text-xs font-medium text-[#A8A8B2] transition-colors hover:text-[#F3F3F5]"
                 >
                   <span>
@@ -355,6 +358,7 @@ export default async function AppStorefrontPage({ params }: AppStorefrontPagePro
             </div>
             <Link
               href={`/apps/${app.slug}/privacy`}
+              prefetch={false}
               className="inline-flex items-center gap-1.5 font-mono text-xs text-[#4C8BF5] hover:underline"
             >
               <span>Inspect Reviewer Compliance Page</span>
@@ -478,6 +482,7 @@ export default async function AppStorefrontPage({ params }: AppStorefrontPagePro
             </div>
             <Link
               href={`/apps/${app.slug}/privacy`}
+              prefetch={false}
               className="inline-flex items-center gap-2 rounded-lg bg-[#F3F3F5] px-4 py-2.5 text-xs font-semibold text-[#111113] transition-colors hover:bg-white"
             >
               <span>Open /apps/{app.slug}/privacy</span>

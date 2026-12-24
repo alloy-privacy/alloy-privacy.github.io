@@ -65,6 +65,7 @@ export default async function AppPrivacyPage({ params }: AppPrivacyPageProps) {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Link
           href={`/apps/${app.slug}`}
+          prefetch={false}
           className="inline-flex items-center gap-2 text-xs font-medium text-[#A8A8B2] transition-colors hover:text-[#F3F3F5]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
@@ -73,6 +74,7 @@ export default async function AppPrivacyPage({ params }: AppPrivacyPageProps) {
 
         <Link
           href="/privacy"
+          prefetch={false}
           className="font-mono text-xs text-[#A8A8B2] transition-colors hover:text-[#F3F3F5]"
         >
           {STUDIO_IDENTITY.brand} Master Privacy Policy

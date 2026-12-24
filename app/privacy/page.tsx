@@ -118,7 +118,8 @@ export default function MasterPrivacyPage() {
                   <Link
                     key={app.slug}
                     href={`/apps/${app.slug}/privacy`}
-                    className="flex items-center justify-between rounded-lg border border-white/[0.08] bg-[#161618] px-3.5 py-2.5 text-xs font-medium text-[#F3F3F5] transition-colors hover:border-white/25 hover:bg-[#252529]"
+                    prefetch={false}
+                    className="flex items-center justify-between rounded-lg border border-white/[0.08] bg-[#161618] px-3.5 py-2.5 text-xs font-medium text-[#F3F3F5] transition-colors hover:border-white/25 hover:bg-[#2D2D2F]"
                   >
                     <span>{app.name} Privacy</span>
                     <ArrowRight className="h-3.5 w-3.5 text-[#4C8BF5]" aria-hidden="true" />
@@ -214,7 +215,7 @@ export default function MasterPrivacyPage() {
             <div className="mt-4 space-y-4 text-sm leading-relaxed text-[#A8A8B2]">
               <p>
                 <strong className="font-semibold text-[#F3F3F5]">Air-Gapped Apps:</strong>{' '}
-                Applications designated as 100% Air-Gapped (such as Zema Music Player v1.1) declare
+                Applications designated as 100% Air-Gapped (such as Zema Music Player v1.2) declare
                 zero network permissions and integrate zero third-party analytics, advertising, or
                 crash-reporting SDKs.
               </p>
@@ -306,6 +307,7 @@ export default function MasterPrivacyPage() {
               <div className="flex flex-wrap items-center gap-2">
                 <Link
                   href="/apps/zema/privacy"
+                  prefetch={false}
                   className="inline-flex items-center gap-1.5 rounded-lg bg-[#F3F3F5] px-3.5 py-2 text-xs font-semibold text-[#111113] transition-colors hover:bg-white"
                 >
                   <span>Zema Privacy</span>
@@ -313,7 +315,8 @@ export default function MasterPrivacyPage() {
                 </Link>
                 <Link
                   href="/apps/cine-player/privacy"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.12] bg-[#1E1E21] px-3.5 py-2 text-xs font-medium text-[#F3F3F5] transition-colors hover:border-white/25 hover:bg-[#252529]"
+                  prefetch={false}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.12] bg-[#1E1E21] px-3.5 py-2 text-xs font-medium text-[#F3F3F5] transition-colors hover:border-white/25 hover:bg-[#2D2D2F]"
                 >
                   <span>Cine Player Privacy</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

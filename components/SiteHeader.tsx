@@ -10,7 +10,7 @@ const NAV_LINKS = [
   { href: '/', label: 'Storefront' },
   { href: '/apps/zema', label: 'Zema' },
   { href: '/apps/cine-player', label: 'Cine Player' },
-  { href: '/news/cine-player-v1-0-0-coming-soon', label: 'Newsroom' },
+  { href: '/news/zema-music-player-v1-2-update', label: 'Newsroom' },
   { href: '/privacy', label: 'Privacy' },
 ] as const;
 
@@ -26,10 +26,11 @@ export default function SiteHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#161618]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#252526]">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
+          prefetch={false}
           className="inline-flex items-baseline gap-2 whitespace-nowrap transition-opacity hover:opacity-85"
           aria-label="alloy store Official Storefront Home"
         >
@@ -51,6 +52,7 @@ export default function SiteHeader() {
               <Link
                 key={link.href}
                 href={link.href}
+                prefetch={false}
                 className={`whitespace-nowrap text-sm font-medium transition-colors ${
                   active
                     ? 'text-[#F3F3F5]'
@@ -80,7 +82,7 @@ export default function SiteHeader() {
         <button
           type="button"
           onClick={() => setMobileMenuOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center rounded-lg border border-white/[0.1] p-2 text-[#F3F3F5] transition-colors hover:bg-[#1E1E21] md:hidden cursor-pointer"
+          className="inline-flex items-center justify-center rounded-lg border border-white/[0.1] bg-[#2D2D2F] p-2 text-[#F3F3F5] transition-colors hover:bg-[#363639] md:hidden cursor-pointer"
           aria-expanded={mobileMenuOpen}
           aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
         >
@@ -93,7 +95,7 @@ export default function SiteHeader() {
       </div>
 
       {mobileMenuOpen && (
-        <div className="border-t border-white/[0.08] bg-[#161618] px-4 pb-5 pt-3 md:hidden">
+        <div className="border-t border-white/[0.08] bg-[#252526] px-4 pb-5 pt-3 md:hidden">
           <nav className="flex flex-col gap-1" aria-label="Mobile Navigation">
             {NAV_LINKS.map((link) => {
               const active = isActive(link.href);
@@ -101,11 +103,12 @@ export default function SiteHeader() {
                 <Link
                   key={link.href}
                   href={link.href}
+                  prefetch={false}
                   onClick={() => setMobileMenuOpen(false)}
                   className={`rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                     active
-                      ? 'bg-[#1E1E21] text-[#F3F3F5]'
-                      : 'text-[#A8A8B2] hover:bg-[#1E1E21] hover:text-[#F3F3F5]'
+                      ? 'bg-[#2D2D2F] text-[#F3F3F5]'
+                      : 'text-[#A8A8B2] hover:bg-[#2D2D2F] hover:text-[#F3F3F5]'
                   }`}
                 >
                   {link.label}

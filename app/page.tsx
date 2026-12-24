@@ -31,11 +31,11 @@ import {
 export const metadata: Metadata = {
   title: 'alloy store — Privacy-First Software Studio & Pre-Launch Hub',
   description:
-    'Official alloy store pre-launch hub, newsroom, and compliance portal. No @alloy apps are publicly published yet. Preview Zema Music Player (v1.1, Completed • Ready for Store Launch) and Cine Player (v1.0.0, In Active Development). Planned rollout: Palm Store first, then Google Play.',
+    'Official alloy store pre-launch hub, newsroom, and compliance portal. No @alloy apps are publicly published yet. Preview Zema Music Player (v1.2, Completed • Ready for Store Launch) and Cine Player (v1.0.0, In Active Development). Planned rollout: Palm Store first, then Google Play.',
   openGraph: {
     title: 'alloy store — Privacy-First Software Studio & Pre-Launch Hub',
     description:
-      'Independent, local-first software queued for official store submission starting with Palm Store, followed by Google Play. Preview Zema Music Player v1.1 and Cine Player v1.0.0 by @alloy.',
+      'Independent, local-first software queued for official store submission starting with Palm Store, followed by Google Play. Preview Zema Music Player v1.2 and Cine Player v1.0.0 by @alloy.',
     type: 'website',
   },
 };
@@ -107,7 +107,8 @@ export default function HomePage() {
 
                 <Link
                   href="/apps/cine-player"
-                  className="inline-flex items-center gap-2 rounded-lg border border-white/[0.12] bg-[#1E1E21] px-4 py-3 text-sm font-medium text-[#F3F3F5] transition-colors hover:border-white/25 hover:bg-[#252529]"
+                  prefetch={false}
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/[0.12] bg-[#1E1E21] px-4 py-3 text-sm font-medium text-[#F3F3F5] transition-colors hover:border-white/25 hover:bg-[#252526]"
                 >
                   <Clock className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
                   <span>Cine Player (In Development)</span>
@@ -115,6 +116,7 @@ export default function HomePage() {
 
                 <Link
                   href="/privacy"
+                  prefetch={false}
                   className="inline-flex items-center gap-2 px-1 py-2 text-sm font-medium text-[#A8A8B2] transition-colors hover:text-[#F3F3F5]"
                 >
                   <ShieldCheck className="h-4 w-4 text-[#34A853]" aria-hidden="true" />
@@ -186,6 +188,7 @@ export default function HomePage() {
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
                   <Link
                     href={`/apps/${flagshipApp.slug}`}
+                    prefetch={false}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F3F3F5] transition-colors hover:text-[#4C8BF5]"
                   >
                     <span>View App Overview &amp; Specs</span>
@@ -194,6 +197,7 @@ export default function HomePage() {
 
                   <Link
                     href={`/apps/${flagshipApp.slug}/privacy`}
+                    prefetch={false}
                     className="font-mono text-xs text-[#A8A8B2] transition-colors hover:text-[#F3F3F5]"
                   >
                     /apps/{flagshipApp.slug}/privacy
@@ -257,6 +261,7 @@ export default function HomePage() {
                       <h3 className="mt-3 text-2xl font-semibold tracking-tight text-[#F3F3F5] sm:text-3xl">
                         <Link
                           href={`/apps/${app.slug}`}
+                          prefetch={false}
                           className="transition-colors hover:text-white"
                         >
                           {app.name}
@@ -281,6 +286,7 @@ export default function HomePage() {
                       <div className="mt-6 flex flex-wrap items-center gap-3">
                         <Link
                           href={`/apps/${app.slug}`}
+                          prefetch={false}
                           className="inline-flex items-center gap-2 rounded-lg bg-[#F3F3F5] px-4 py-2.5 text-xs font-semibold text-[#111113] transition-colors hover:bg-white"
                         >
                           <span>
@@ -293,7 +299,8 @@ export default function HomePage() {
 
                         <Link
                           href={`/apps/${app.slug}/privacy`}
-                          className="inline-flex items-center gap-2 rounded-lg border border-white/[0.12] bg-[#161618] px-4 py-2.5 text-xs font-medium text-[#F3F3F5] transition-colors hover:border-white/25 hover:bg-[#252529]"
+                          prefetch={false}
+                          className="inline-flex items-center gap-2 rounded-lg border border-white/[0.12] bg-[#161618] px-4 py-2.5 text-xs font-medium text-[#F3F3F5] transition-colors hover:border-white/25 hover:bg-[#2D2D2F]"
                         >
                           <Lock className="h-3.5 w-3.5 text-[#34A853]" aria-hidden="true" />
                           <span>Permissions &amp; Privacy Page</span>
@@ -425,6 +432,7 @@ export default function HomePage() {
 
                 <Link
                   href="/privacy"
+                  prefetch={false}
                   className="inline-flex items-center gap-1.5 px-2 py-2 text-xs font-medium text-[#A8A8B2] transition-colors hover:text-[#F3F3F5]"
                 >
                   <span>Read Governance Charter</span>

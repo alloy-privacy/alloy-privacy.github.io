@@ -79,6 +79,7 @@ export default function NewsroomFeed({ articles }: NewsroomFeedProps) {
                 <h3 className="mt-3 text-lg font-semibold leading-snug tracking-tight text-[#F3F3F5]">
                   <Link
                     href={`/news/${article.slug}`}
+                    prefetch={false}
                     className="transition-colors hover:text-white"
                   >
                     {article.title}
@@ -91,6 +92,7 @@ export default function NewsroomFeed({ articles }: NewsroomFeedProps) {
               <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/[0.06] pt-4">
                 <Link
                   href={`/news/${article.slug}`}
+                  prefetch={false}
                   className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-[#F3F3F5] transition-colors hover:text-[#4C8BF5]"
                 >
                   <span>Read full article</span>
